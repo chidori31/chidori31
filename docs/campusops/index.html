@@ -3,15 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CampusOps · Updates · chidori31</title>
+  <title>CampusOps · PATCH, null and conflicting serials · chidori31</title>
   <meta name="description" content="Replay four PATCH requests on a device record. Compare an omitted field, an explicit null, a rejected status and a conflicting serial number.">
   <link rel="canonical" href="https://chidori31.github.io/chidori31/campusops/">
   <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/campusops/">
   <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/campusops/">
   <link rel="alternate" hreflang="x-default" href="https://chidori31.github.io/chidori31/campusops/">
   <meta property="og:type" content="article">
+  <meta property="og:site_name" content="chidori31">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:url" content="https://chidori31.github.io/chidori31/campusops/">
-  <meta property="og:title" content="CampusOps · Updates · chidori31">
+  <meta property="og:title" content="CampusOps · PATCH, null and conflicting serials · chidori31">
   <meta property="og:description" content="Replay four PATCH requests on a device record. Compare an omitted field, an explicit null, a rejected status and a conflicting serial number.">
   <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/cards/campusops-en.png">
   <meta property="og:image:width" content="1200">
@@ -129,6 +132,8 @@
 <li><a class="guide-step" href="#patch-conflict">Add a conflicting serial <span aria-hidden="true">↑</span></a><p>Now the same request also sets the serial to LAB-2. The API returns 409. The subsequent read shows both the old serial and the assigned owner.</p></li>
       </ol>
       <p class="lesson">The two changes must succeed together. An invalid required field follows a different path and returns 422 before an update can be applied.</p>
+
+
 
 
     </section>

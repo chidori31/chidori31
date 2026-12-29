@@ -263,3 +263,30 @@ test('the sitemap lists the two indexes and each localized case exactly once', (
   assert.deepEqual(urls.sort(), expected.sort())
   assert.throws(() => render('en', 'missing'), RangeError)
 })
+
+test('every page has its own title, description and language for link previews', () => {
+  const pageTitles = new Set()
+  const summaries = new Set()
+  for (const [lang, locale, alternate] of [['en', 'en_US', 'ru_RU'], ['ru', 'ru_RU', 'en_US']]) {
+    for (const slug of ['', ...slugs]) {
+      const page = render(lang, slug)
+      const heading = page.match(/<title>([^<]+)<\/title>/)[1]
+      const summary = page.match(/<meta name="description" content="([^"]+)">/)[1]
+      assert.ok(page.includes(`property="og:title" content="${heading}"`))
+      assert.ok(page.includes(`property="og:description" content="${summary}"`))
+      assert.ok(page.includes(`property="og:locale" content="${locale}"`))
+      assert.ok(page.includes(`property="og:locale:alternate" content="${alternate}"`))
+      assert.ok(!pageTitles.has(heading) && !summaries.has(summary))
+      pageTitles.add(heading)
+      summaries.add(summary)
+    }
+  }
+})
+
+test('standalone guides link to a reviewed example for further reading', () => {
+  for (const lang of ['en', 'ru']) {
+    assert.ok(render(lang, 'runbend').includes('github.com/chidori31/runbend/pull/3"'))
+    assert.match(render(lang, 'syncguard'), /SyncGuard\/blob\/main\/README(?:\.en)?\.md#(?:try-the-rules-without-docker|сверка-без-docker)"/)
+    assert.match(render(lang, 'documents'), /release\/document-intelligence\/README(?:\.en)?\.md#(?:compare-a-specific-pair|как-выбрать-документы-для-сравнения)"/)
+  }
+})

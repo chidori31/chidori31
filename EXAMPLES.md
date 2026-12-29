@@ -104,3 +104,9 @@ To check link copying and saved images on a temporary loopback server, run the f
 ```sh
 node --input-type=module -e "import { checkSharing } from './src/sharing.browser.mjs'; import { chromium } from 'playwright'; await checkSharing(chromium)"
 ```
+
+## Search and link previews
+
+The [sitemap](https://chidori31.github.io/chidori31/sitemap.xml) lists the English and Russian pages. Each project has one address per language. The fragment at the end of a shared URL selects a scenario on that page.
+
+The short text file beside the sitemap is the public [IndexNow verification file](https://www.indexnow.org/documentation) for this site directory. It contains only the public identifier. Building these pages makes no submissions.

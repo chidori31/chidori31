@@ -3,15 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CampusOps · Обновления · chidori31</title>
+  <title>CampusOps · PATCH, null и конфликт серийных номеров · chidori31</title>
   <meta name="description" content="Сравните четыре запроса PATCH для одного ноутбука. Проверьте разницу между пропуском поля и null, затем проверьте данные после конфликта серийного номера.">
   <link rel="canonical" href="https://chidori31.github.io/chidori31/ru/campusops/">
   <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/campusops/">
   <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/campusops/">
   <link rel="alternate" hreflang="x-default" href="https://chidori31.github.io/chidori31/campusops/">
   <meta property="og:type" content="article">
+  <meta property="og:site_name" content="chidori31">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://chidori31.github.io/chidori31/ru/campusops/">
-  <meta property="og:title" content="CampusOps · Обновления · chidori31">
+  <meta property="og:title" content="CampusOps · PATCH, null и конфликт серийных номеров · chidori31">
   <meta property="og:description" content="Сравните четыре запроса PATCH для одного ноутбука. Проверьте разницу между пропуском поля и null, затем проверьте данные после конфликта серийного номера.">
   <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/cards/campusops-ru.png">
   <meta property="og:image:width" content="1200">
@@ -129,6 +132,8 @@
 <li><a class="guide-step" href="#patch-conflict">Добавьте занятый номер <span aria-hidden="true">↑</span></a><p>Теперь тот же запрос пытается присвоить номер LAB-2. API отвечает 409. Следующее чтение показывает прежний номер и прежнего владельца.</p></li>
       </ol>
       <p class="lesson">Оба изменения должны примениться вместе. Для недопустимого значения обязательного поля API возвращает 422 ещё до попытки применить изменения.</p>
+
+
 
 
     </section>

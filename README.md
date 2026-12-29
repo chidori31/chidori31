@@ -28,6 +28,6 @@ Would the result hold? In the [next 11 comparable Vite runs](https://chidori31.g
 
 The CI replay is a projection based on recorded timings. All other examples use synthetic data. Select a result in the [gallery](https://chidori31.github.io/chidori31/) to copy its direct link or save a PNG.
 
-[Try a first contribution in TypeScript](https://github.com/chidori31/runbend/issues/2). Add a small parallel workflow and check its timing in a CLI test. All you need is Node.js and invented data.
+[A contribution to Runbend](https://github.com/chidori31/runbend/pull/3) shows how a 12-second cut can beat a 40-second cut. The [example and CLI test](https://github.com/chidori31/runbend/pull/3/files) use four synthetic jobs and the same step name three times.
 
 Found a case that a tool gets wrong? Open an issue in its repository with a small, anonymized example and the result you expected.

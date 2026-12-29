@@ -40,20 +40,20 @@ export function render(lang, only = '') {
   const number = n => new Intl.NumberFormat(ru ? 'ru-RU' : 'en-US').format(n)
   const money = n => number(n) + ' ₽'
   const sec = t('s', ' с')
-  const title = t('CI and data checks', 'Проверка CI и данных')
+  const title = t('GitHub Actions, Python and TypeScript demos', 'Демо GitHub Actions, Python и TypeScript')
   const description = guide?.description ?? t(
     'Eight projects by chidori31. Replay a Vite build, reconcile orders, check a contract or follow a queue. Try 30 cases with links to the code.',
     'Восемь проектов chidori31. Разберите сборку Vite, сверьте заказы, сравните сроки и проверьте работу очереди. 30 примеров со ссылками на код.'
   )
   const projects = [
-    ['runbend', 'Runbend', t('CI timings', 'Время сборки')],
-    ['syncguard', 'SyncGuard', t('Order reconciliation', 'Сверка заказов')],
-    ['documents', 'Document Intelligence', t('Source lines', 'Строки документа')],
-    ['buyer', t('Buyer cabinet', 'Кабинет покупателя'), t('CSV export', 'Выгрузка CSV')],
-    ['training', 'Training', t('Waitlist', 'Очередь')],
-    ['campusops', 'CampusOps', t('Updates', 'Обновления')],
-    ['news', 'University News', t('Draft review', 'Черновик')],
-    ['vsm', t('VSM Training', 'ВСМ'), t('Group progress', 'Группа')],
+    ['runbend', 'Runbend', t('Vite and the GitHub Actions critical path', 'Критический путь Vite в GitHub Actions')],
+    ['syncguard', 'SyncGuard', t('Reconcile Bitrix24 deals with 1C orders', 'Сверка сделок Битрикс24 с заказами 1С')],
+    ['documents', 'Document Intelligence', t('Compare delivery terms', 'Сроки в договоре и приложении')],
+    ['buyer', t('Buyer cabinet', 'Кабинет покупателя'), t('Filter an order and export CSV', 'Фильтр заказа и выгрузка CSV')],
+    ['training', 'Training', t('Booking, waitlists and calendar downloads', 'Запись, очередь и экспорт в календарь')],
+    ['campusops', 'CampusOps', t('PATCH, null and conflicting serials', 'PATCH, null и конфликт серийных номеров')],
+    ['news', 'University News', t('Preview Telegram, MAX and VK posts', 'Анонсы для Telegram, MAX и VK')],
+    ['vsm', t('VSM Training', 'ВСМ'), t('Review group progress and scores', 'Прогресс группы и проверка попыток')],
   ]
   const index = projects.findIndex(([id]) => id === only)
   const selected = projects[index]
@@ -337,7 +337,9 @@ export function render(lang, only = '') {
       </ol>
       <p class="lesson">${guide.lesson}</p>
 ${only === 'buyer' ? link(site + '/buyer-cabinet/#paid/pending', t('View the missing item', 'Открыть товар вне счёта')) : ''}
-${only === 'runbend' ? link(repo + '/runbend/issues/2', t('Try a first contribution', 'Задача для первого вклада')) : ''}
+${only === 'runbend' ? link(repo + '/runbend/pull/3', t('See how 12 seconds can beat 40 in a community example', 'Как 12 секунд могут дать больше, чем 40. Пример из PR')) : ''}
+${only === 'syncguard' ? link(repo + '/SyncGuard/blob/main/' + t('README.en.md#try-the-rules-without-docker', 'README.md#сверка-без-docker'), t('Try seven checks in Python without Docker', 'Семь проверок на Python без Docker')) : ''}
+${only === 'documents' ? link(di + t('README.en.md#compare-a-specific-pair', 'README.md#как-выбрать-документы-для-сравнения'), t('Compare the contract with a revised annex', 'Сравнить договор с новой редакцией приложения')) : ''}
     </section>
     <nav class="related" aria-label="${t('More projects','Другие проекты')}">
       <a href="../">← ${t('All projects', 'Все проекты')}</a>
@@ -356,6 +358,9 @@ ${only === 'runbend' ? link(repo + '/runbend/issues/2', t('Try a first contribut
   <link rel="alternate" hreflang="ru" href="${base}ru/${suffix}">
   <link rel="alternate" hreflang="x-default" href="${base}${suffix}">
   <meta property="og:type" content="${only ? 'article' : 'website'}">
+  <meta property="og:site_name" content="chidori31">
+  <meta property="og:locale" content="${t('en_US', 'ru_RU')}">
+  <meta property="og:locale:alternate" content="${t('ru_RU', 'en_US')}">
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${heading} · chidori31">
   <meta property="og:description" content="${description}">
