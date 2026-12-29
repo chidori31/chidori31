@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка CI и данных · chidori31</title>
+  <meta name="description" content="Разберите сборку Vite, проверьте сбой 1С на учебных данных, сравните сроки поставки и скачайте часть заявки. Четыре проекта chidori31.">
+  <link rel="canonical" href="https://chidori31.github.io/chidori31/ru/">
+  <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/">
+  <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chidori31.github.io/chidori31/ru/">
+  <meta property="og:title" content="Проверка CI и данных · chidori31">
+  <meta property="og:description" content="Разберите сборку Vite, проверьте сбой 1С на учебных данных, сравните сроки поставки и скачайте часть заявки. Четыре проекта chidori31.">
+  <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/preview.png">
+  <meta property="og:image:alt" content="Runbend · SyncGuard · Document Intelligence · Buyer cabinet">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f8fb">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/app.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#runbend">К проектам</a>
+  <header class="wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a id="language" lang="en" hreflang="en" href="../">English</a>
+    <a class="github" href="https://github.com/chidori31">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Инструменты<br>для <em>CI и данных.</em></h1>
+      <div class="index">
+        <p>Сравните результаты разных сценариев и откройте код проекта. Все четыре примера работают в браузере.</p>
+        <nav aria-label="Проекты"><a href="#runbend"><span>01</span>Runbend</a>
+<a href="#syncguard"><span>02</span>SyncGuard</a>
+<a href="#documents"><span>03</span>Document Intelligence</a>
+<a href="#buyer"><span>04</span>Кабинет покупателя</a></nav>
+      </div>
+    </div>
+    <section class="project" id="runbend" aria-labelledby="runbend-title">
+      <div class="copy">
+        <p class="project-label"><span>01</span> Runbend</p>
+        <h2 id="runbend-title">Какую задачу CI ускорить первой?</h2>
+        <p>Сократите вдвое одну задачу или общий шаг шести задач в записи сборки Vite. Сравните экономию машинного времени с тем, на сколько раньше закончится сборка.</p>
+        <div class="actions"><a class="button" href="https://chidori31.github.io/runbend/">Открыть Runbend <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/runbend">Код <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">TypeScript · GitHub Actions · MIT</p>
+        <div class="source"><a class="" href="https://github.com/chidori31/runbend/blob/main/docs/field-notes.md">Проверить расчёт <span aria-hidden="true">↗</span></a> · Модель сохраняет задержки старта.</div>
+      </div>
+      <div class="lab ci" data-replay>
+      <nav class="chooser" aria-label="Ускорить вдвое задачу, две задачи или шаг">
+        <a href="#ci-mac" aria-controls="ci-mac">macOS</a>
+<a href="#ci-win" aria-controls="ci-win">Windows</a>
+<a href="#ci-both" aria-controls="ci-both">Обе</a>
+<a href="#ci-step" aria-controls="ci-step">Test serve</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="ci-mac">
+          <h3 class="mode">macOS</h3>
+          <div class="small-head"><span>vitejs/vite · CI</span><a class="" href="https://chidori31.github.io/runbend/#demo=vite&amp;job=161260266265&amp;cut=50">Все задачи <span aria-hidden="true">↗</span></a></div>
+        <div class="times" data-summary>
+          <div><small>Запись</small><strong>6:16</strong></div>
+          <div><small>Прогноз</small><strong>3:38</strong></div>
+          <div><small>Выигрыш</small><strong>158 с</strong></div>
+        </div>
+        <div class="tracks">
+          <div class="track"><span>macOS</span><div class="rail" aria-hidden="true"><i style="left:3.99%;width:94.15%"><b style="width:50.00%"></b></i></div><span>3:12</span></div>
+<div class="track"><span>Windows</span><div class="rail" aria-hidden="true"><i style="left:3.72%;width:52.39%"><b style="width:100.00%"></b></i></div><span>3:31</span></div>
+<div class="track"><span>Ubuntu¹</span><div class="rail" aria-hidden="true"><i style="left:4.79%;width:45.48%"><b style="width:100.00%"></b></i></div><span>3:09</span></div>
+        </div>
+        <div class="caption"><span>3 из 9 задач · ¹Node 22</span><span>Сумма по задачам −177 с</span></div>
+          <p class="note">Последней финиширует Windows в 3:31. Ещё 3 с ожидания и 4 с проверки дают 3:38.</p>
+        </div>
+<div class="screen" id="ci-win">
+          <h3 class="mode">Windows</h3>
+          <div class="small-head"><span>vitejs/vite · CI</span><a class="" href="https://chidori31.github.io/runbend/#demo=vite&amp;job=161260266313&amp;cut=50">Все задачи <span aria-hidden="true">↗</span></a></div>
+        <div class="times" data-summary>
+          <div><small>Запись</small><strong>6:16</strong></div>
+          <div><small>Прогноз</small><strong>6:16</strong></div>
+          <div><small>Выигрыш</small><strong>0 с</strong></div>
+        </div>
+        <div class="tracks">
+          <div class="track"><span>macOS</span><div class="rail" aria-hidden="true"><i style="left:3.99%;width:94.15%"><b style="width:100.00%"></b></i></div><span>6:09</span></div>
+<div class="track"><span>Windows</span><div class="rail" aria-hidden="true"><i style="left:3.72%;width:52.39%"><b style="width:50.25%"></b></i></div><span>1:53</span></div>
+<div class="track"><span>Ubuntu¹</span><div class="rail" aria-hidden="true"><i style="left:4.79%;width:45.48%"><b style="width:100.00%"></b></i></div><span>3:09</span></div>
+        </div>
+        <div class="caption"><span>3 из 9 задач · ¹Node 22</span><span>Сумма по задачам −98 с</span></div>
+          <p class="note">Windows экономит 98 с. Финальная проверка по-прежнему ждёт macOS.</p>
+        </div>
+<div class="screen" id="ci-both">
+          <h3 class="mode">Обе</h3>
+          <div class="small-head"><span>vitejs/vite · CI</span><a class="" href="https://chidori31.github.io/runbend/#demo=vite&amp;job=161260266265,161260266313&amp;cut=50">Все задачи <span aria-hidden="true">↗</span></a></div>
+        <div class="times" data-summary>
+          <div><small>Запись</small><strong>6:16</strong></div>
+          <div><small>Прогноз</small><strong>3:19</strong></div>
+          <div><small>Выигрыш</small><strong>177 с</strong></div>
+        </div>
+        <div class="tracks">
+          <div class="track"><span>macOS</span><div class="rail" aria-hidden="true"><i style="left:3.99%;width:94.15%"><b style="width:50.00%"></b></i></div><span>3:12</span></div>
+<div class="track"><span>Windows</span><div class="rail" aria-hidden="true"><i style="left:3.72%;width:52.39%"><b style="width:50.25%"></b></i></div><span>1:53</span></div>
+<div class="track"><span>Ubuntu¹</span><div class="rail" aria-hidden="true"><i style="left:4.79%;width:45.48%"><b style="width:100.00%"></b></i></div><span>3:09</span></div>
+        </div>
+        <div class="caption"><span>3 из 9 задач · ¹Node 22</span><span>Сумма по задачам −275 с</span></div>
+          <p class="note">macOS заканчивает в 3:12. Последняя задача Ubuntu завершается всего на 3 с раньше.</p>
+        </div>
+<div class="screen" id="ci-step">
+          <h3 class="mode">Test serve</h3>
+          <div class="small-head"><span>vitejs/vite · CI</span><a class="" href="https://chidori31.github.io/runbend/#demo=vite&amp;step=Test+serve&amp;cut=50">Все задачи <span aria-hidden="true">↗</span></a></div>
+        <div class="times" data-summary>
+          <div><small>Запись</small><strong>6:16</strong></div>
+          <div><small>Прогноз</small><strong>5:25</strong></div>
+          <div><small>Выигрыш</small><strong>51 с</strong></div>
+        </div>
+        <div class="tracks">
+          <div class="track"><span>macOS</span><div class="rail" aria-hidden="true"><i style="left:3.99%;width:94.15%"><b style="width:85.59%"></b></i></div><span>5:18</span></div>
+<div class="track"><span>Windows</span><div class="rail" aria-hidden="true"><i style="left:3.72%;width:52.39%"><b style="width:86.80%"></b></i></div><span>3:05</span></div>
+<div class="track"><span>Ubuntu¹</span><div class="rail" aria-hidden="true"><i style="left:4.79%;width:45.48%"><b style="width:84.80%"></b></i></div><span>2:43</span></div>
+        </div>
+        <div class="caption"><span>3 из 9 задач · ¹Node 22</span><span>Сумма по задачам −172 с</span></div>
+          <p class="note">Ускорили шаг вдвое в шести задачах. Из 172 с сэкономленной работы на время сборки повлияла 51 с.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+<section class="project" id="syncguard" aria-labelledby="syncguard-title">
+      <div class="copy">
+        <p class="project-label"><span>02</span> SyncGuard</p>
+        <h2 id="syncguard-title">Что покажет сверка при сбое 1С?</h2>
+        <p>Проследите за тремя сделками Битрикс24 до сбоя 1С, во время него и после восстановления. Данные учебные. Результаты получены на локальном стенде с симуляторами REST и OData.</p>
+        <div class="actions"><a class="button" href="https://github.com/chidori31/SyncGuard/blob/main/README.md">Запуск в Docker <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/SyncGuard">Код <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">Python · FastAPI · PostgreSQL · MIT</p>
+        <div class="source"><a class="" href="https://github.com/chidori31/SyncGuard/blob/main/docs/images/missing-order.png">Разбор сделки 5821 <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="lab checks" data-replay>
+      <nav class="chooser" aria-label="Состояния сверки">
+        <a href="#checks-baseline" aria-controls="checks-baseline">Расхождения</a>
+<a href="#checks-outage" aria-controls="checks-outage">Сбой 1С</a>
+<a href="#checks-healthy" aria-controls="checks-healthy">Восстановление</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="checks-baseline">
+          <h3 class="mode">Расхождения</h3>
+          <div class="small-head"><span>Bitrix24 → 1C</span><strong class="status baseline">BROKEN</strong></div>
+        <div class="metrics" data-summary>
+          <div><small>Сумма под риском</small><strong>194 000 ₽</strong></div>
+          <div><small>Инциденты</small><strong>2</strong></div>
+          <div><small>Проверено</small><strong>3/3</strong></div>
+        </div>
+        <table>
+          <caption class="sr">Сверка по сделкам</caption>
+          <thead><tr><th>Сделка</th><th>Bitrix24</th><th>1C</th><th>Итог</th></tr></thead>
+          <tbody><tr><th scope="row">5821</th><td>184 000 ₽</td><td>—</td><td class="missing_target">Нет заказа</td></tr>
+<tr><th scope="row">5822</th><td>50 000 ₽</td><td>50 000 ₽</td><td class="healthy_match">Совпало</td></tr>
+<tr><th scope="row">5823</th><td>100 000 ₽</td><td>90 000 ₽</td><td class="wrong_amount">−10 000 ₽</td></tr></tbody>
+        </table>
+          <p class="note">У сделки 5821 нет заказа. В заказе по сделке 5823 не хватает 10 000 ₽. В сумму вошли оба расхождения.</p>
+        </div>
+<div class="screen" id="checks-outage">
+          <h3 class="mode">Сбой 1С</h3>
+          <div class="small-head"><span>Bitrix24 → 1C</span><strong class="status outage">UNKNOWN</strong></div>
+        <div class="metrics" data-summary>
+          <div><small>Сумма под риском</small><strong>194 000 ₽</strong></div>
+          <div><small>Инциденты</small><strong>2</strong></div>
+          <div><small>Проверено</small><strong>0/3</strong></div>
+        </div>
+        <table>
+          <caption class="sr">Сверка по сделкам</caption>
+          <thead><tr><th>Сделка</th><th>Bitrix24</th><th>1C</th><th>Итог</th></tr></thead>
+          <tbody><tr><th scope="row">5821</th><td>184 000 ₽</td><td>—</td><td class="unknown">HTTP 503</td></tr>
+<tr><th scope="row">5822</th><td>50 000 ₽</td><td>—</td><td class="unknown">HTTP 503</td></tr>
+<tr><th scope="row">5823</th><td>100 000 ₽</td><td>—</td><td class="unknown">HTTP 503</td></tr></tbody>
+        </table>
+          <p class="note">1С отвечает HTTP 503. Сверить сделки заново не удалось. Два прежних инцидента остаются открытыми.</p>
+        </div>
+<div class="screen" id="checks-healthy">
+          <h3 class="mode">Восстановление</h3>
+          <div class="small-head"><span>Bitrix24 → 1C</span><strong class="status healthy">HEALTHY</strong></div>
+        <div class="metrics" data-summary>
+          <div><small>Сумма под риском</small><strong>0 ₽</strong></div>
+          <div><small>Инциденты</small><strong>0</strong></div>
+          <div><small>Проверено</small><strong>3/3</strong></div>
+        </div>
+        <table>
+          <caption class="sr">Сверка по сделкам</caption>
+          <thead><tr><th>Сделка</th><th>Bitrix24</th><th>1C</th><th>Итог</th></tr></thead>
+          <tbody><tr><th scope="row">5821</th><td>184 000 ₽</td><td>184 000 ₽</td><td class="healthy_match">Совпало</td></tr>
+<tr><th scope="row">5822</th><td>50 000 ₽</td><td>50 000 ₽</td><td class="healthy_match">Совпало</td></tr>
+<tr><th scope="row">5823</th><td>100 000 ₽</td><td>100 000 ₽</td><td class="healthy_match">Совпало</td></tr></tbody>
+        </table>
+          <p class="note">1С снова отвечает. Все три заказа совпали со сделками, оба инцидента закрыты.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+<section class="project" id="documents" aria-labelledby="documents-title">
+      <div class="copy">
+        <p class="project-label"><span>03</span> Document Intelligence</p>
+        <h2 id="documents-title">Где расходятся сроки поставки?</h2>
+        <p>Сравните один договор с разными версиями приложения. Локальная утилита находит строки со сроками и может остановить проверку CI. Все документы учебные.</p>
+        <div class="actions"><a class="button" download href="../assets/terms-report.md">Пример отчёта · MD <span aria-hidden="true">↓</span></a><a class="code" href="https://github.com/chidori31/document-intelligence">Код <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">Python · SQLite FTS5 · Tesseract</p>
+        <div class="source"><a class="" href="https://github.com/chidori31/document-intelligence/blob/release/document-intelligence/README.md">Повторить на двух файлах <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="lab terms" data-replay>
+      <nav class="chooser" aria-label="Выбрать версию приложения">
+        <a href="#terms-conflict" aria-controls="terms-conflict">15 дней</a>
+<a href="#terms-consistent" aria-controls="terms-consistent">10 дней</a>
+<a href="#terms-ambiguous" aria-controls="terms-ambiguous">Без типа</a>
+<a href="#terms-insufficient_evidence" aria-controls="terms-insufficient_evidence">Нет файла</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="terms-conflict">
+          <h3 class="mode">15 дней</h3>
+          <div class="small-head" data-summary><strong class="status conflict">conflict</strong><span>exit 3</span></div>
+        <div class="papers"><div class="paper"><div><a class="" href="https://github.com/chidori31/document-intelligence/blob/release/document-intelligence/examples/contract.txt#L3">contract.txt <span aria-hidden="true">↗</span></a> <span>line:3</span></div>
+          <p lang="ru">Срок поставки: <mark>10 рабочих дней</mark> после подписания договора.</p></div>
+<div class="paper"><div><a class="" href="https://github.com/chidori31/document-intelligence/blob/release/document-intelligence/examples/annex.txt#L2">annex.txt <span aria-hidden="true">↗</span></a> <span>line:2</span></div>
+          <p lang="ru">Срок поставки: <mark>15 рабочих дней</mark> после подписания договора.</p></div></div>
+          <p class="note">В обоих файлах указаны рабочие дни после подписания. Их количество различается.</p>
+        </div>
+<div class="screen" id="terms-consistent">
+          <h3 class="mode">10 дней</h3>
+          <div class="small-head" data-summary><strong class="status consistent">consistent</strong><span>exit 0</span></div>
+        <div class="papers"><div class="paper"><div><a class="" href="https://github.com/chidori31/document-intelligence/blob/release/document-intelligence/examples/contract.txt#L3">contract.txt <span aria-hidden="true">↗</span></a> <span>line:3</span></div>
+          <p lang="ru">Срок поставки: <mark>10 рабочих дней</mark> после подписания договора.</p></div>
+<div class="paper"><div>annex.txt · правка <span>line:2</span></div>
+          <p lang="ru">Срок поставки: <mark>10 рабочих дней</mark> после подписания договора.</p></div></div>
+          <p class="note">В приложении теперь указано 10 рабочих дней. Распознанные условия совпадают.</p>
+        </div>
+<div class="screen" id="terms-ambiguous">
+          <h3 class="mode">Без типа</h3>
+          <div class="small-head" data-summary><strong class="status ambiguous">ambiguous</strong><span>exit 3</span></div>
+        <div class="papers"><div class="paper"><div><a class="" href="https://github.com/chidori31/document-intelligence/blob/release/document-intelligence/examples/contract.txt#L3">contract.txt <span aria-hidden="true">↗</span></a> <span>line:3</span></div>
+          <p lang="ru">Срок поставки: <mark>10 рабочих дней</mark> после подписания договора.</p></div>
+<div class="paper"><div>annex.txt · правка <span>line:2</span></div>
+          <p lang="ru">Срок поставки: <mark>10 дней</mark> после подписания договора.</p></div></div>
+          <p class="note">В приложении указано 10 дней без уточнения, рабочие они или календарные.</p>
+        </div>
+<div class="screen" id="terms-insufficient_evidence">
+          <h3 class="mode">Нет файла</h3>
+          <div class="small-head" data-summary><strong class="status insufficient_evidence">insufficient_evidence</strong><span>exit 3</span></div>
+        <div class="papers"><div class="paper lone"><b>1 из 2 документов</b><p>Приложение отсутствует. Добавьте второй документ со сроком поставки.</p></div></div>
+          <p class="note">Для сравнения нужен второй документ. В Markdown-отчёте нет исходного текста.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+<section class="project" id="buyer" aria-labelledby="buyer-title">
+      <div class="copy">
+        <p class="project-label"><span>04</span> Кабинет покупателя</p>
+        <h2 id="buyer-title">Какие товары вошли в счёт?</h2>
+        <p>В учебной заявке десять позиций. Найдите «тройник» в кабинете или переключите фильтр для двух найденных товаров здесь. В CSV сохраняются пустые ячейки для неизвестных цен.</p>
+        <div class="actions"><a class="button" href="https://chidori31.github.io/buyer-cabinet/">Открыть заявку <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/buyer-cabinet">Код <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">JavaScript · CSS · HTML</p>
+        <div class="source"><a download href="../assets/tees.csv">Скачать обе строки · CSV ↓</a></div>
+      </div>
+      <div class="lab order" data-replay>
+      <nav class="chooser" aria-label="Фильтр двух найденных товаров">
+        <a href="#order-all" aria-controls="order-all">Две позиции</a>
+<a href="#order-priced" aria-controls="order-priced">Подобраны</a>
+<a href="#order-pending" aria-controls="order-pending">Ждут подбора</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="order-all">
+          <h3 class="mode">Две позиции</h3>
+          <div class="small-head"><span>№ 853933</span><span lang="ru">«тройник»</span></div>
+        <div class="items"><div class="item"><div><b lang="ru">Тройник DN110 45°</b><small>DEMO-005 · 6 шт.</small></div><b>5 880 ₽</b></div>
+<div class="item"><div><b lang="ru">Тройник DN160/110 45°</b><small>Ждёт подбора · 4 шт.</small></div><b>—</b></div></div>
+        <div class="subtotal" data-summary><span>По подобранным</span><strong>5 880 ₽</strong></div>
+          <p class="note">Цена есть только у первой строки. В исходном счёте по-прежнему 131 786 ₽.</p>
+        </div>
+<div class="screen" id="order-priced">
+          <h3 class="mode">Подобраны</h3>
+          <div class="small-head"><span>№ 853933</span><span lang="ru">«тройник»</span></div>
+        <div class="items"><div class="item"><div><b lang="ru">Тройник DN110 45°</b><small>DEMO-005 · 6 шт.</small></div><b>5 880 ₽</b></div></div>
+        <div class="subtotal" data-summary><span>По подобранным</span><strong>5 880 ₽</strong></div>
+          <p class="note">Шесть тройников по 980 ₽ стоят 5 880 ₽.</p>
+        </div>
+<div class="screen" id="order-pending">
+          <h3 class="mode">Ждут подбора</h3>
+          <div class="small-head"><span>№ 853933</span><span lang="ru">«тройник»</span></div>
+        <div class="items"><div class="item"><div><b lang="ru">Тройник DN160/110 45°</b><small>Ждёт подбора · 4 шт.</small></div><b>—</b></div></div>
+        <div class="subtotal" data-summary><span>По подобранным</span><strong>—</strong></div>
+          <p class="note">Для четырёх тройников цена пока неизвестна. В CSV ячейка суммы останется пустой.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a class="" href="https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md">Данные и методика <span aria-hidden="true">↗</span></a>
+    <a href="../assets/FONT-LICENSE.txt">Golos Text · OFL</a>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+import assert from 'node:assert/strict'
+import { readFileSync, existsSync } from 'node:fs'
+import test from 'node:test'
+import { render } from './render.mjs'
+
+const read = file => readFileSync(new URL(file, import.meta.url), 'utf8')
+const data = JSON.parse(read('./observations.json'))
+const publicDir = new URL('../docs/', import.meta.url)
+
+test('elapsed CI time follows the last matrix job, then the 3s delay and 4s check', () => {
+  for (const run of Object.values(data.runs)) {
+    assert.equal(run.observed, Math.max(...run.rows.map(row => row[1])) + 7)
+    assert.equal(run.projected, Math.max(...run.rows.map(row => row[2])) + 7)
+    assert.equal(run.observed - run.projected, run.saved)
+    assert.ok(run.workSaved >= run.saved)
+    for (const [start, end, projected] of run.rows) {
+      assert.ok(start <= projected && projected <= end)
+    }
+  }
+  assert.equal(data.runs.win.saved, 0)
+  assert.equal(data.runs.mac.projected, 218)
+  assert.equal(data.runs.both.projected, 199)
+  assert.equal(data.runs.step.workSaved, 172)
+  assert.equal(data.runs.step.saved, 51)
+})
+
+test('the outage has no observations and preserves unresolved findings', () => {
+  const { baseline, outage, healthy } = data.checks
+  for (const check of [baseline, healthy]) {
+    const risk = check.rows.reduce((sum, [, deal, order]) => sum + deal - (order ?? 0), 0)
+    assert.equal(check.risk, risk)
+    assert.equal(check.open, check.rows.filter(([, deal, order]) => deal !== order).length)
+    assert.equal(check.checked, check.rows.length)
+  }
+  assert.deepEqual([baseline.risk, healthy.risk], [194000, 0])
+  assert.equal(outage.status, 'UNKNOWN')
+  assert.deepEqual(outage.rows, [])
+  assert.equal(outage.checked, 0)
+  assert.equal(outage.risk, baseline.risk)
+  assert.equal(outage.open, baseline.open)
+})
+
+test('the example report references both terms and no raw text appears on refusal', () => {
+  const md = read('../docs/assets/terms-report.md')
+  for (const [status, report] of Object.entries(data.terms)) {
+    assert.equal(report.exitCode, status === 'consistent' ? 0 : 3)
+  }
+  for (const row of data.terms.conflict.terms) {
+    for (const text of row) assert.ok(md.includes(text))
+  }
+  assert.deepEqual(data.terms.insufficient_evidence.terms, [])
+  assert.match(md, /conflict/)
+})
+
+test('the two matching order lines keep the unpriced amount blank', () => {
+  const [header, priced, pending, last] = read('../docs/assets/tees.csv').split('\r\n')
+  assert.ok(header.startsWith('\uFEFF'))
+  assert.match(priced, /"5880,00"/)
+  assert.ok(priced.includes(data.order[0][0]))
+  assert.ok(pending.includes(data.order[1][0]))
+  assert.ok(pending.endsWith(';"";"";"";"";""'))
+  assert.equal(last, '')
+})
+
+for (const [lang, file] of [['en', 'index.html'], ['ru', 'ru/index.html']]) {
+  test(`${lang} page is up to date and all local targets exist`, () => {
+    const built = read('../docs/' + file)
+    assert.equal(built, render(lang), 'Run node src/build.mjs')
+    const ids = [...built.matchAll(/ id="([^"]+)"/g)].map(match => match[1])
+    assert.equal(ids.length, new Set(ids).size)
+    const keys = [...built.matchAll(/ aria-controls="([^"]+)"/g)].map(match => match[1])
+    assert.equal(keys.length, 14)
+    for (const key of keys) assert.ok(ids.includes(key), key)
+    const from = new URL(file, publicDir)
+    for (const [, target] of built.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+      if (target.startsWith('https://')) continue
+      if (target.startsWith('#')) {
+        assert.ok(ids.includes(target.slice(1)), target)
+        continue
+      }
+      const resource = new URL(target.endsWith('/') ? target + 'index.html' : target, from)
+      assert.ok(resource.href.startsWith(publicDir.href) && existsSync(resource), target)
+    }
+    assert.ok(existsSync(new URL('assets/preview.png', publicDir)))
+    assert.doesNotMatch(built, /<script[^>]+src="https?:/)
+  })
+}

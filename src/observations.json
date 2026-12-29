@@ -1,0 +1,228 @@
+{
+  "runs": {
+    "mac": {
+      "observed": 376,
+      "projected": 218,
+      "saved": 158,
+      "workSaved": 177,
+      "rows": [
+        [
+          15,
+          369,
+          192
+        ],
+        [
+          14,
+          211,
+          211
+        ],
+        [
+          18,
+          189,
+          189
+        ]
+      ]
+    },
+    "win": {
+      "observed": 376,
+      "projected": 376,
+      "saved": 0,
+      "workSaved": 98,
+      "rows": [
+        [
+          15,
+          369,
+          369
+        ],
+        [
+          14,
+          211,
+          113
+        ],
+        [
+          18,
+          189,
+          189
+        ]
+      ]
+    },
+    "step": {
+      "observed": 376,
+      "projected": 325,
+      "saved": 51,
+      "workSaved": 172,
+      "rows": [
+        [
+          15,
+          369,
+          318
+        ],
+        [
+          14,
+          211,
+          185
+        ],
+        [
+          18,
+          189,
+          163
+        ]
+      ]
+    },
+    "both": {
+      "observed": 376,
+      "projected": 199,
+      "saved": 177,
+      "workSaved": 275,
+      "rows": [
+        [
+          15,
+          369,
+          192
+        ],
+        [
+          14,
+          211,
+          113
+        ],
+        [
+          18,
+          189,
+          189
+        ]
+      ]
+    }
+  },
+  "checks": {
+    "baseline": {
+      "status": "BROKEN",
+      "checked": 3,
+      "open": 2,
+      "risk": 194000,
+      "rows": [
+        [
+          5821,
+          184000,
+          null,
+          "missing_target"
+        ],
+        [
+          5822,
+          50000,
+          50000,
+          "healthy_match"
+        ],
+        [
+          5823,
+          100000,
+          90000,
+          "wrong_amount"
+        ]
+      ]
+    },
+    "outage": {
+      "status": "UNKNOWN",
+      "checked": 0,
+      "open": 2,
+      "risk": 194000,
+      "rows": []
+    },
+    "healthy": {
+      "status": "HEALTHY",
+      "checked": 3,
+      "open": 0,
+      "risk": 0,
+      "rows": [
+        [
+          5821,
+          184000,
+          184000,
+          "healthy_match"
+        ],
+        [
+          5822,
+          50000,
+          50000,
+          "healthy_match"
+        ],
+        [
+          5823,
+          100000,
+          100000,
+          "healthy_match"
+        ]
+      ]
+    }
+  },
+  "terms": {
+    "insufficient_evidence": {
+      "exitCode": 3,
+      "terms": []
+    },
+    "conflict": {
+      "exitCode": 3,
+      "terms": [
+        [
+          "contract",
+          "line:3",
+          "10 рабочих дней",
+          "после подписания договора"
+        ],
+        [
+          "annex",
+          "line:2",
+          "15 рабочих дней",
+          "после подписания договора"
+        ]
+      ]
+    },
+    "consistent": {
+      "exitCode": 0,
+      "terms": [
+        [
+          "contract",
+          "line:3",
+          "10 рабочих дней",
+          "после подписания договора"
+        ],
+        [
+          "annex",
+          "line:2",
+          "10 рабочих дней",
+          "после подписания договора"
+        ]
+      ]
+    },
+    "ambiguous": {
+      "exitCode": 3,
+      "terms": [
+        [
+          "contract",
+          "line:3",
+          "10 рабочих дней",
+          "после подписания договора"
+        ],
+        [
+          "annex",
+          "line:2",
+          "10 дней",
+          "после подписания договора"
+        ]
+      ]
+    }
+  },
+  "order": [
+    [
+      "Тройник DN110 45°",
+      6,
+      "DEMO-005",
+      588000
+    ],
+    [
+      "Тройник DN160/110 45°",
+      4,
+      null,
+      null
+    ]
+  ]
+}

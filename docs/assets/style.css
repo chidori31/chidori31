@@ -1,0 +1,274 @@
+@font-face {
+  font-family: Golos;
+  src: url(latin.woff2) format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Golos;
+  src: url(cyrillic.woff2) format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+20BD;
+}
+:root {
+  --ink: #141928;
+  --muted: #525c6f;
+  --blue: #2044d7;
+  --line: #d7dce5;
+  --surface: #f7f8fb;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  color: var(--ink);
+  background: var(--surface);
+  font: 16px/1.55 Golos, "Segoe UI", Arial, sans-serif;
+  font-synthesis: none;
+  scroll-padding-top: 20px;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+a { color: inherit; text-decoration: none }
+a:hover { text-decoration: underline; text-underline-offset: .25em }
+a:focus-visible { outline: 3px solid #b64200; outline-offset: 4px; border-radius: 3px }
+a > [aria-hidden=true]:not(.mark) { font-family: system-ui, sans-serif; line-height: 1 }
+[hidden] { display: none !important }
+.sr, .skip:not(:focus), .ready .mode {
+  position: absolute;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus { position: absolute; z-index: 3; background: white; padding: 1rem; top: 8px; left: 8px }
+.wrap { width: min(1120px, 90%); margin-inline: auto }
+header, footer, .brand, .actions, .button, .github, .project-label, .code {
+  display: flex;
+  align-items: center;
+}
+header, footer { gap: 30px; font-size: .9rem; font-weight: 500 }
+header { min-height: 85px; border-bottom: 1px solid var(--line) }
+.brand { gap: 10px; margin-right: auto; font-size: 1.24rem; font-weight: 700; letter-spacing: -.05em }
+.brand:hover { text-decoration: none }
+.mark { display: grid; width: 34px; gap: 3px; padding: 8px 7px; background: var(--blue); border-radius: 9px }
+.mark i { height: 4px; background: white; border-radius: 1px }
+.mark i:first-child, .mark i:last-child { width: 58% }
+.mark i:last-child { justify-self: end }
+.github { gap: 8px; border: 1px solid #bfc6d3; padding: 7px 14px; border-radius: 8px }
+.github:hover { text-decoration: none; background: white; border-color: var(--ink) }
+#language { color: var(--muted) }
+.intro, .project {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  column-gap: clamp(36px, 7vw, 104px);
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.intro { padding: clamp(42px, 5vw, 72px) 0 }
+h1, h2 { font-weight: 600; text-wrap: balance }
+h1 { font-size: clamp(2.56rem, 4.65vw, 4.18rem); line-height: 1.05; letter-spacing: -.072em }
+h1 em { font-style: normal; color: var(--blue) }
+.index { max-width: 33rem; padding-left: 1px }
+.index p { color: var(--muted); font-size: 1.02rem; max-width: 32rem }
+.index nav { display: grid; grid-template-columns: max-content auto; gap: 8px 30px; margin-top: 19px }
+.index nav a { display: flex; align-items: baseline; gap: 9px; font-weight: 500; font-size: .93rem; min-height: 26px }
+.index nav a:hover, .code:hover { color: var(--blue) }
+.index nav span, .project-label span { font: 600 .78rem var(--mono); color: var(--blue) }
+.project { padding: clamp(44px, 5vw, 76px) 0; scroll-margin-top: 12px }
+.project-label { gap: 12px; font-weight: 600; letter-spacing: -.015em }
+.project-label span { display: flex; align-items: center; gap: 12px }
+.project-label span::after { content: ''; width: 27px; height: 2px; background: currentColor }
+h2 { font-size: clamp(2rem, 3.04vw, 2.8rem); line-height: 1.11; letter-spacing: -.055em; margin: 20px 0 16px }
+.copy p:not(.project-label) { color: var(--muted) }
+.actions { margin: 26px 0 20px; flex-wrap: wrap; gap: 8px 23px }
+.button, .code { gap: 10px; font-size: .94rem; font-weight: 550; min-height: 44px }
+.button { background: var(--blue); color: white; border-radius: 8px; padding: 11px 18px; gap: 20px }
+.button:hover { background: #1535b5; text-decoration: none }
+.tech, .source { font-size: .84rem; line-height: 1.55 }
+.source { margin-top: 7px; color: var(--muted) }
+.source a { color: var(--blue); font-weight: 500 }
+.lab {
+  --pad: clamp(21px, 2.2vw, 34px);
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 0 5px 16px #2c386308, 0 2px 3px #2c386306;
+  border-radius: 19px;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  padding: var(--pad);
+}
+.chooser {
+  display: flex;
+  gap: 4px;
+  border-radius: 10px;
+  background: #eef0f6;
+  padding: 4px;
+  margin-bottom: 24px;
+}
+.chooser a {
+  display: grid;
+  place-items: center;
+  min-height: 37px;
+  padding: 6px;
+  border-radius: 7px;
+  color: #485268;
+  font-size: .84rem;
+  font-weight: 550;
+  text-align: center;
+  line-height: 1.2;
+  flex: 1;
+}
+.chooser a[aria-current] { color: white; background: var(--blue); box-shadow: 0 1px 3px #14192812 }
+.chooser a:hover { background: #dde3f3; color: #172f9e; text-decoration: none }
+.chooser a[aria-current]:hover { color: white; background: #193ac3 }
+.chooser a:focus-visible { outline-offset: 1px }
+.lab:not(.ready) .screen + .screen { margin-top: 2rem; border-top: 1px solid; padding-top: 1.5rem }
+.mode { margin: 0 0 1rem }
+.small-head, .caption, .subtotal, .item, .paper div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.small-head, .paper div { color: var(--muted); font: 500 .85rem/1.45 var(--mono) }
+.small-head a, .paper a { color: var(--blue) }
+.note {
+  border-top: 1px solid #e1e4eb;
+  margin-top: 20px;
+  padding-top: 16px;
+  font-size: .89rem;
+  line-height: 1.53;
+  color: var(--muted);
+  min-height: calc(3.06em + 17px);
+}
+.metrics, .times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 21px 0 }
+.lab small { font-size: .8rem; color: var(--muted) }
+.metrics strong, .times strong { display: block; line-height: 1.25; letter-spacing: -.055em; font-weight: 600 }
+.metrics { grid-template-columns: 1.42fr 1fr .9fr }
+.metrics strong, .subtotal strong { font-size: clamp(1.45rem, 2.1vw, 1.9rem) }
+.status { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; color: #ab3908 }
+.status::before { content: ''; display: inline-block; width: 8px; aspect-ratio: 1; background: currentColor; border-radius: 50% }
+.status.healthy, .status.consistent, .healthy_match { color: #027352 }
+.status.outage, .status.insufficient_evidence, .unknown { color: #555d72 }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; text-align: right }
+caption { text-align: left }
+th, td { padding: 9px 0; white-space: nowrap; font-weight: 450 }
+tr :not(:first-child) { padding-left: 4px }
+th:first-child { text-align: left }
+td { font-weight: 500 }
+thead th { font-size: .79rem; padding: 0 0 6px; color: var(--muted) }
+tbody tr { border-top: 1px solid #e1e4eb }
+.missing_target, .wrong_amount { color: #a53409 }
+.checks .note { margin-top: 0 }
+.ci { color: #fbfcff; background: #141b30; border-color: #141b30 }
+.ci .chooser { background: #262f47 }
+.ci .chooser a { color: #e8edfc }
+.ci .chooser a:hover { background: #404d6c }
+.ci .chooser a[aria-current] { color: #152038; background: #eaf0ff }
+.ci a:focus-visible { outline-color: #f5bb60 }
+.ci .small-head, .ci small, .ci .caption, .ci .note { color: #c4cde1 }
+.ci .small-head a { color: #edf2ff; font: 500 .83rem Golos, sans-serif }
+.ci .note { border-color: #39425a }
+.times strong { color: #f5f7fc; font-size: clamp(1.9rem, 3.1vw, 2.85rem) }
+.times > div:last-child strong { color: #b6f577 }
+.tracks { display: grid; gap: 10px }
+.track { display: grid; grid-template-columns: 73px auto 42px; align-items: center; gap: 8px; font-size: .81rem }
+.track span:last-child { text-align: right; font: .85rem var(--mono) }
+.rail { background: #273149; height: 12px; position: relative; border-radius: 3px }
+.rail i { position: absolute; inset-block: 0; display: block; background: repeating-linear-gradient(120deg,#5b773e 0 1px,#344238 1px 4px); border-radius: 3px }
+.rail b { display: block; background: #b6f577; height: 100%; border-radius: 3px }
+.caption { margin-top: 15px; font-size: .77rem }
+.papers, .items { display: grid; gap: 11px; margin-top: 18px }
+.paper { border: 1px solid #e1e4eb; border-radius: 10px; padding: 15px 17px; background: #fafbfd }
+.paper div { font-size: .8rem }
+.paper p { font-size: .95rem; line-height: 1.65; margin-top: 10px }
+mark { color: #4a2d00; background: #ffe198; border-radius: 3px; padding: 0 3px; font-weight: 550 }
+#terms-consistent mark { background: #b4f3d9; color: #104737 }
+.item { padding: 12px 0; border-top: 1px solid #e1e4eb }
+.item b { font-size: .93rem; font-weight: 550 }
+.item small { display: block; margin-top: 3px }
+.subtotal { border-radius: 9px; background: #f0f3fb; padding: 10px 15px; font-size: .89rem; margin-top: 10px }
+.subtotal strong { letter-spacing: -.045em; font-weight: 600 }
+footer { padding: 32px 0 40px; flex-wrap: wrap; font-size: .85rem }
+footer .brand { font-size: 1rem }
+footer .mark { transform: scale(.8) }
+@media (max-width: 1060px) {
+  .wrap { width: 92% }
+  .intro, .project { column-gap: 4.4vw }
+  .index nav { column-gap: 18px }
+  .lab { --pad: 21px }
+  .chooser a { font-size: .79rem }
+}
+@media (max-width: 880px) {
+  .wrap { width: min(91%, 650px) }
+  header { min-height: 72px }
+  .intro, .project { grid-template-columns: minmax(0, 1fr); gap: 25px; padding: 38px 0 }
+  .index { max-width: none }
+  .index p { max-width: 37rem }
+  .index nav { grid-template-columns: max-content auto; column-gap: 36px }
+  h1 { font-size: clamp(2.4rem, 8.6vw, 3.8rem) }
+  h2 { font-size: clamp(2rem, 5vw, 2.45rem); margin: 15px 0 12px }
+  .actions { margin: 20px 0 13px }
+  .times strong { font-size: 2.4rem }
+  .lab { --pad: 25px }
+  footer { gap: 22px }
+  footer .brand { display: none }
+}
+@media (max-width: 560px) {
+  .wrap { width: calc(100% - 36px) }
+  header { gap: 16px; font-size: .83rem }
+  .github { padding: 6px 10px; gap: 5px }
+  .brand { font-size: 1.08rem; gap: 7px }
+  .mark { width: 28px; padding: 7px 6px; gap: 2px }
+  .mark i { height: 3px }
+  .intro, .project { padding: 32px 0; gap: 21px }
+  h1 { font-size: clamp(2.13rem, 10.1vw, 3.2rem) }
+  h2 { font-size: clamp(1.82rem, 7.7vw, 2.15rem) }
+  .index p, .copy p:not(.project-label, .tech) { font-size: .96rem }
+  .index nav { grid-template-columns: 1.25fr 1fr; gap: 10px; margin-top: 16px }
+  .index nav a { font-size: .84rem; line-height: 1.3; gap: 6px; min-height: 28px }
+  .index nav span { font-size: .7rem }
+  .lab { --pad: 16px; border-radius: 14px }
+  .actions { gap: 6px 18px }
+  .button, .code { font-size: .88rem; gap: 9px }
+  .button { padding: 11px 13px }
+  .chooser { margin-bottom: 19px; gap: 2px; padding: 3px }
+  .chooser a { font-size: .77rem; min-height: 40px; padding: 4px }
+  .terms .chooser, .ci .chooser { display: grid; grid-template-columns: 1fr 1fr }
+  .terms .chooser a, .ci .chooser a { min-height: 35px }
+  .small-head, .ci .small-head a { font-size: .78rem }
+  .times, .metrics { gap: 4px; margin: 15px 0 20px }
+  .times strong { font-size: clamp(1.5rem, 6.7vw, 2.12rem) }
+  .lab small, .caption, thead th { font-size: .74rem }
+  .caption { gap: 4px }
+  .note { font-size: .85rem; margin-top: 14px; padding-top: 13px }
+  .track { grid-template-columns: 62px auto 36px; font-size: .78rem; gap: 6px }
+  .track span:last-child { font-size: .79rem }
+  .metrics { grid-template-columns: 1.5fr 1fr .85fr }
+  .metrics small { display: block; min-height: 3.1em }
+  .metrics strong { white-space: nowrap; font-size: clamp(1.08rem, 4.85vw, 1.5rem) }
+  table { font-size: .77rem }
+  .paper { padding: 11px 13px }
+  .paper p { font-size: .88rem }
+  .item b, .subtotal { font-size: .84rem }
+  .subtotal strong { font-size: 1.23rem }
+  footer { font-size: .8rem; gap: 13px 20px }
+}
+@media (max-width: 385px) {
+  .wrap { width: calc(100% - 28px) }
+  .brand { gap: 4px; font-size: 1rem }
+  .github { border: 0; padding: 8px 0 }
+  header { min-height: 62px; gap: 12px }
+  .lab { --pad: 12px }
+  .index nav { gap: 7px }
+  .index nav a { font-size: .79rem }
+  .lab small, .chooser a, .caption, thead th, table { font-size: .702rem }
+  .metrics { grid-template-columns: 1.4fr 1fr .85fr }
+  .actions { gap: 4px 14px }
+  .checks .chooser { display: grid; grid-template-columns: 1fr .8fr 1.3fr }
+  .paper div, .terms .small-head { font-size: .74rem }
+}
+@media (forced-colors: active) {
+  .chooser a[aria-current] { outline: 2px solid CanvasText; text-decoration: underline }
+  .rail b { background: CanvasText }
+}
