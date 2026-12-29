@@ -87,6 +87,27 @@ test('the two matching order lines keep the unpriced amount blank', () => {
   assert.equal(last, '')
 })
 
+test('English order data matches the same invoice and the CSV exported by the English demo', () => {
+  const [header, priced, pending, last] = read('../docs/assets/tees-en.csv').split('\r\n')
+  assert.ok(header.startsWith('\uFEFF"Requested item","Status"'))
+  assert.equal(last, '')
+  assert.ok(priced.includes(data.orderEn[0][0]))
+  assert.ok(pending.includes(data.orderEn[1][0]))
+  assert.ok(priced.includes('"DEMO-005","980.00","5880.00"'))
+  assert.ok(pending.endsWith(',"","","","",""'))
+  const facts = rows => rows.map(([, ...values]) => values)
+  assert.deepEqual(facts(data.orderEn), facts(data.order))
+  for (const [lang, prefix, name] of [['en', 'en/', 'tees-en.csv'], ['ru', '', 'tees.csv']]) {
+    const url = 'https://chidori31.github.io/buyer-cabinet/' + prefix
+    const page = render(lang, 'buyer')
+    assert.ok(page.includes(`href="${url}#paid/pending"`))
+    for (const source of [page, render(lang)]) {
+      assert.ok(source.includes(`href="${url}"`))
+      assert.ok(source.includes('assets/' + name))
+    }
+  }
+})
+
 test('one class seat stays occupied while the queue advances in order', () => {
   const { full, promoted, confirmed, return: returning } = data.queue
   for (const state of Object.values(data.queue)) {

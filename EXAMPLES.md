@@ -41,7 +41,7 @@ The exit codes shown are for `compare --require-consistent`. The rules only reco
 
 ## Buyer cabinet
 
-Use [the demo order at acc1e14](https://github.com/chidori31/buyer-cabinet/blob/acc1e14cc50f943ced41242081cc19e10a030fbb/order.json) in the default scenario. Search for `тройник`. The two rows have IDs 5 and 10. Only the first has a price. [The CSV](docs/assets/tees.csv) comes from `positionsCsv` after filtering. Its delimiter is a semicolon and its decimal separator is a comma.
+Open the [English demo](https://chidori31.github.io/buyer-cabinet/en/) and search for `tee`, or enter `тройник` in [Russian](https://chidori31.github.io/buyer-cabinet/). Both views use [the same order](https://github.com/chidori31/buyer-cabinet/blob/c5b524505189e850031489eeb5bd6eb43449f25d/order.json). Rows 5 and 10 match. Only row 5 has a price. The [English CSV](docs/assets/tees-en.csv) uses commas and decimal points. The [Russian CSV](docs/assets/tees.csv) uses semicolons and decimal commas. Both are the actual downloads from the filtered demo.
 
 ## Class waitlist
 
@@ -86,7 +86,7 @@ Select a scenario and choose **Copy link** to share a direct link to the localiz
 
 Use **Save PNG** to send the exact result. The site has a 1200 × 630 image for each of the 30 scenarios in both languages. These images only load on request. The scenario after `#` determines which panel opens in the browser. Link previews can show the project's default image, so attach the downloaded PNG when the exact selection matters.
 
-[The same order after payment](https://chidori31.github.io/buyer-cabinet/#paid/pending) opens the full buyer cabinet with only the unavailable item visible. The URL holds a scenario and a row filter. It omits search text.
+[The same order after payment](https://chidori31.github.io/buyer-cabinet/en/#paid/pending) opens the full buyer cabinet with only the unavailable item visible. The URL holds a scenario and a row filter. It omits search text.
 
 ### Refresh the share cards
 

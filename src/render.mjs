@@ -193,18 +193,19 @@ export function render(lang, only = '') {
     ['priced', t('Priced', 'Подобраны'), t('Six fittings at ₽980 each add up to ₽5,880.', 'Шесть тройников по 980 ₽ стоят 5 880 ₽.')],
     ['pending', t('Pending', 'Ждут подбора'), t('Four fittings have no confirmed price. Their CSV amount is blank.', 'Для четырёх тройников цена пока неизвестна. В CSV ячейка суммы останется пустой.')],
   ]
+  const cabinet = site + '/buyer-cabinet/' + t('en/', '')
   const buyer = project(3, 'JavaScript · CSS · HTML',
     t('Which items are on the invoice?', 'Какие товары вошли в счёт?'),
-    t('The sample order has ten lines. Search for “тройник” in the full app, or filter the two matching fittings here. The CSV preserves unknown prices as blank fields.',
+    t('The sample order has ten lines. Search for “tee” in the full app, or filter the two matching fittings here. The CSV preserves unknown prices as blank fields.',
       'В учебной заявке десять позиций. Найдите «тройник» в кабинете или переключите фильтр для двух найденных товаров здесь. В CSV сохраняются пустые ячейки для неизвестных цен.'),
-    link(site + '/buyer-cabinet/', t('Open the order', 'Открыть заявку'), 'button') + code('buyer-cabinet'),
-    `<a download href="${assets}tees.csv">${t('Download both rows · CSV', 'Скачать обе строки · CSV')} ↓</a>`,
+    link(cabinet, t('Open the order', 'Открыть заявку'), 'button') + code('buyer-cabinet'),
+    `<a download href="${assets}${t('tees-en.csv', 'tees.csv')}">${t('Download both rows · CSV', 'Скачать обе строки · CSV')} ↓</a>`,
     choices('order', t('Filter the two matching items', 'Фильтр двух найденных товаров'), filters, id => {
-      const rows = data.order.filter(([, , sku]) => id === 'all' || (id === 'priced') === Boolean(sku))
+      const rows = t(data.orderEn, data.order).filter(([, , sku]) => id === 'all' || (id === 'priced') === Boolean(sku))
       const total = rows.reduce((sum, item) => sum + (item[3] ?? 0), 0)
-      return `<div class="small-head"><span>№ 853933</span><span lang="ru">«тройник»</span></div>
+      return `<div class="small-head"><span>${t('Request #853933', '№ 853933')}</span><span>${t('“tee”', '«тройник»')}</span></div>
         <div class="items">${lines(rows.map(([name, qty, sku, amount]) =>
-          `<div class="item"><div><b lang="ru">${name}</b><small>${sku ?? t('Pending', 'Ждёт подбора')} · ${qty} ${t('pcs', 'шт.')}</small></div><b>${amount == null ? '—' : money(amount / 100)}</b></div>`))}</div>
+          `<div class="item"><div><b>${name}</b><small>${sku ?? t('Pending', 'Ждёт подбора')} · ${qty} ${t('pcs', 'шт.')}</small></div><b>${amount == null ? '—' : money(amount / 100)}</b></div>`))}</div>
         <div class="subtotal" data-summary><span>${t('Priced subtotal', 'По подобранным')}</span><strong>${total ? money(total / 100) : '—'}</strong></div>`
     }))
 
@@ -336,7 +337,7 @@ export function render(lang, only = '') {
           `<li><a class="guide-step" href="#${scene}">${label} <span aria-hidden="true">↑</span></a><p>${explanation}</p></li>`))}
       </ol>
       <p class="lesson">${guide.lesson}</p>
-${only === 'buyer' ? link(site + '/buyer-cabinet/#paid/pending', t('View the missing item', 'Открыть товар вне счёта')) : ''}
+${only === 'buyer' ? link(cabinet + '#paid/pending', t('View the missing item', 'Открыть товар вне счёта')) : ''}
 ${only === 'runbend' ? link(repo + '/runbend/pull/3', t('See how 12 seconds can beat 40 in a community example', 'Как 12 секунд могут дать больше, чем 40. Пример из PR')) : ''}
 ${only === 'syncguard' ? link(repo + '/SyncGuard/blob/main/' + t('README.en.md#try-the-rules-without-docker', 'README.md#сверка-без-docker'), t('Try seven checks in Python without Docker', 'Семь проверок на Python без Docker')) : ''}
 ${only === 'documents' ? link(di + t('README.en.md#compare-a-specific-pair', 'README.md#как-выбрать-документы-для-сравнения'), t('Compare the contract with a revised annex', 'Сравнить договор с новой редакцией приложения')) : ''}
