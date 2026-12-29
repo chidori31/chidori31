@@ -20,6 +20,10 @@ The final command reproduces [the comparison in the profile](https://chidori31.g
 
 The figure shows three of the nine timed jobs. Each row in [the data](src/observations.json) contains the original start, original finish and projected finish in seconds. macOS and Windows ran Node 26. The Ubuntu row ran Node 22. In these four cases the three rows include the last matrix job. The final gate starts three seconds later and lasts four seconds. The projections preserve the observed gaps. Actual runtime can vary with queues, caching and runner availability.
 
+### Do the estimates repeat?
+
+The [next 11 Vite runs](https://chidori31.github.io/runbend/series/) share the reference workflow's nine timed jobs and dependency edges. Their median projected saving for halving the macOS job was 52 seconds. Halving the exact `Test serve` step across all six jobs saved a projected 31–46 seconds on each run. See the [complete selection window, normalized snapshots and independent timing checks](https://github.com/chidori31/runbend/tree/ec02baf/docs/series).
+
 ## Reconciliation
 
 Follow the [SyncGuard walkthrough at e93f04e](https://github.com/chidori31/SyncGuard/blob/e93f04eacef121bdcb9da89e8e8e1f9da361e0a7/README.en.md) on a fresh demo database. Run `baseline`, `outage`, then `healthy` in that order. The API responses provide the run status, number of checked entities, open incidents and amount at risk. Each observation row contains a deal ID, deal amount, order amount and outcome. With HTTP 503 there are no new observations. The view retains the previous deal amounts for context.
@@ -44,6 +48,8 @@ Use [the demo order at acc1e14](https://github.com/chidori31/buyer-cabinet/blob/
 Start [Training at 5ac28e4](https://github.com/chidori31/training-booking-system/tree/5ac28e4dbea2cd0036a40556062339fb0d6f6ddd) with its [demo stack](https://github.com/chidori31/training-booking-system/blob/5ac28e4dbea2cd0036a40556062339fb0d6f6ddd/README.en.md). Use three separate sessions for fictional participants A, B and C. For the one-seat class, let A sign up and confirm, then let B and C join in that order. Record the three views together. Repeat the observation after A cancels, B confirms and A rejoins.
 
 The snapshots come from `upcomingWorkouts` after each group of `changeBooking` calls on PostgreSQL 16. The three entries in each `participants` array are in A/B/C order. Each pair is the current status and position, with `null` for an absent value. The portfolio combines three test users' views for teaching. Each actual dashboard displays just its own status and position.
+
+The [confirmation example](https://chidori31.github.io/chidori31/#queue-confirmed) includes a [calendar file](docs/assets/workout.ics) saved from a separate two-account test of [Training at 4357e00](https://github.com/chidori31/training-booking-system/tree/4357e00). After the first participant cancelled, the second confirmed the promoted reservation. The file captures the 45-minute class on 30 December 2026 at 09:00 Moscow time. Only the class is identified. There is no attendee or calendar subscription.
 
 ## Device updates
 

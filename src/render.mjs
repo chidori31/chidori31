@@ -83,8 +83,9 @@ export function render(lang) {
     t('Halve a job in a recorded Vite build, or halve the same step across six jobs. Compare elapsed time with the work removed.',
       'Сократите вдвое одну задачу или общий шаг шести задач в записи сборки Vite. Сравните экономию машинного времени с тем, на сколько раньше закончится сборка.'),
     link(rb + '#demo=vite&amp;job=161260266265&amp;cut=50&amp;a_job=161260266313&amp;a_cut=50', t('Compare two jobs', 'Сравнить задачи'), 'button') + code('runbend'),
-    link(repo + '/runbend/blob/main/docs/field-notes.md', t('Reproduce the calculation', 'Проверить расчёт')) +
-      t(' · Recorded start delays stay fixed.', ' · Модель сохраняет задержки старта.'),
+    link(rb + 'series/' + t('', 'ru/'), t('Compare the next 11 runs', 'Сравнить следующие 11 запусков')) +
+      t(' · Recorded delays stay fixed. ', ' · Модель сохраняет задержки старта. ') +
+      link(repo + '/runbend/blob/main/docs/field-notes.md', t('Method', 'Методика')),
     choices('ci', t('Halve one job, two jobs or a step', 'Ускорить вдвое задачу, две задачи или шаг'), runs, id => {
       const row = data.runs[id]
       const names = ['macOS', 'Windows', 'Ubuntu¹']
@@ -179,7 +180,7 @@ export function render(lang) {
   const queueStates = [
     ['full', t('One seat', 'Одно место'), t('A has confirmed the only seat. B signed up before C, so B is first in line.', 'Участник A подтвердил единственное место. B записался раньше C и стоит первым в очереди.')],
     ['promoted', t('A cancels', 'A отменяет'), t('The cancellation and the new reservation commit together. B gets the seat and C moves up.', 'Отмена и передача места проходят в одной транзакции. Место достаётся B, а C становится первым в очереди.')],
-    ['confirmed', t('B confirms', 'B подтверждает'), t('A confirmation changes the booking status. The seat count stays at one.', 'B подтвердил участие. Количество занятых мест осталось прежним.')],
+    ['confirmed', t('B confirms', 'B подтверждает'), t('B can now download a calendar event. The file names the class and records 06:00–06:45 UTC, or 09:00–09:45 in Moscow.', 'После подтверждения B может скачать событие. В файле указаны название занятия и время с 06:00 до 06:45 UTC. В Москве это 09:00–09:45.')],
     ['return', t('A returns', 'A вернулся'), t('A signs up again and joins the back of the line. C keeps the first position.', 'A записался повторно и встал в конец очереди. Теперь C получит место первым.')],
   ]
   const booking = repo + '/training-booking-system'
@@ -202,7 +203,7 @@ export function render(lang) {
           <thead><tr><th>${t('Member', 'Участник')}</th><th>${t('Status', 'Статус')}</th><th>${t('Position', 'В очереди')}</th></tr></thead>
           <tbody>${lines(state.participants.map(([status, position], i) =>
             `<tr><th scope="row">${['A', 'B', 'C'][i]}</th><td class="${status ?? 'unknown'}">${labels[status] ?? t('No booking', 'Нет записи')}</td><td>${position ?? '—'}</td></tr>`))}</tbody>
-        </table>`
+        </table>${id === 'confirmed' ? `<div class="calendar">${download('workout.ics', t('Sample · 30 Dec 2026 · .ics','Пример · 30.12.2026 · .ics'))}</div>` : ''}`
     }))
 
   const patchStates = [

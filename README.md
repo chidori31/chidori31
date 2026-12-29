@@ -12,6 +12,8 @@ On [one Vite run](https://github.com/vitejs/vite/actions/runs/52150544006), halv
 
 [**Compare both plans**](https://chidori31.github.io/runbend/#demo=vite&target=240&cap=50&a_step=Test+serve&a_cut=50) · [Windows vs. macOS](https://chidori31.github.io/runbend/#demo=vite&job=161260266265&cut=50&a_job=161260266313&a_cut=50) · [Offline viewer and CLI](https://github.com/chidori31/runbend/releases/latest)
 
+Would the result hold? In the [next 11 comparable Vite runs](https://chidori31.github.io/runbend/series/), halving the exact `Test serve` step would have saved 31–46 seconds on every run. Try the same calculation with your own snapshots.
+
 ### More projects
 
 | Project | What to try |

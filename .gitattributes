@@ -2,3 +2,4 @@
 *.png binary
 *.woff2 binary
 *.csv -text whitespace=cr-at-eol
+*.ics -text whitespace=cr-at-eol

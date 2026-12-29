@@ -25,6 +25,29 @@ test('elapsed CI time follows the last matrix job, then the 3s delay and 4s chec
   assert.equal(data.runs.step.saved, 51)
 })
 
+test('the replay links to both languages of the eleven-run follow-up', () => {
+  for (const lang of ['en','ru']) {
+    const url = 'https://chidori31.github.io/runbend/series/' + (lang === 'ru' ? 'ru/' : '')
+    assert.ok(render(lang).includes(`href="${url}"`))
+  }
+})
+
+test('the confirmed booking includes the captured 45-minute class and no attendee details', () => {
+  const event = read('../docs/assets/workout.ics')
+  assert.equal(event.replaceAll('\r\n','').includes('\n'), false)
+  assert.match(event, /SUMMARY:Мобильность\r\n/)
+  assert.match(event, /DTSTART:20261230T060000Z\r\nDTEND:20261230T064500Z\r\n/)
+  assert.match(event, /STATUS:CONFIRMED\r\n/)
+  assert.doesNotMatch(event, /ATTENDEE|ORGANIZER|MAILTO|PHONE|VALARM/i)
+  for (const lang of ['en','ru']) {
+    const html = render(lang)
+    assert.equal(html.split('workout.ics').length,2)
+    const position = html.indexOf('workout.ics')
+    assert.ok(position > html.indexOf('id="queue-confirmed"'))
+    assert.ok(position < html.indexOf('id="queue-return"'))
+  }
+})
+
 test('the outage has no observations and preserves unresolved findings', () => {
   const { baseline, outage, healthy } = data.checks
   for (const check of [baseline, healthy]) {

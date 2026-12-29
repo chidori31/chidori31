@@ -161,6 +161,8 @@ tbody tr { border-top: 1px solid #e1e4eb }
 .missing_target, .wrong_amount { color: #a53409 }
 .checks .note { margin-top: 0 }
 .queue table { margin-top: 20px }
+.calendar { margin: 14px 0 }
+.calendar .button { width: fit-content; max-width: 100%; justify-content: center; white-space: normal; font-size: .85rem; text-align: center }
 .queue .note, .patch .note { margin-top: 4px }
 .queue .CONFIRMED, .queue .RESERVED { color: #027352 }
 .queue .WAITLISTED { color: #83470b }
