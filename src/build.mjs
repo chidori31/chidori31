@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { pageUrl, render, slugs } from './render.mjs'
+import { deadlines, deadlinesUrl } from './deadlines.mjs'
 
 const root = new URL('../docs/', import.meta.url)
 const pages = []
@@ -11,6 +12,10 @@ for (const lang of ['en', 'ru']) {
     await writeFile(new URL('index.html', dir), render(lang, slug))
     pages.push(`  <url><loc>${pageUrl(lang, slug)}</loc></url>`)
   }
+  const lab = new URL((lang === 'ru' ? 'ru/' : '') + 'syncguard/deadlines/', root)
+  await mkdir(lab, { recursive: true })
+  await writeFile(new URL('index.html', lab), deadlines(lang))
+  pages.push(`  <url><loc>${deadlinesUrl(lang)}</loc></url>`)
 }
 await writeFile(new URL('sitemap.xml', root), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

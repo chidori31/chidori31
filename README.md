@@ -18,9 +18,9 @@ Would the result hold? In the [next 11 comparable Vite runs](https://chidori31.g
 
 | Project | What to try |
 | --- | --- |
-| [SyncGuard](https://github.com/chidori31/SyncGuard) | [Replay a 1C outage](https://chidori31.github.io/chidori31/syncguard/#checks-outage) and see why two Bitrix24 incidents stay open. |
+| [SyncGuard](https://github.com/chidori31/SyncGuard) | [Move a deadline from five minutes to six](https://chidori31.github.io/chidori31/syncguard/deadlines/) or [replay a 1C outage](https://chidori31.github.io/chidori31/syncguard/#checks-outage). |
 | [Document Intelligence](https://github.com/chidori31/document-intelligence) | [Compare a contract and its annex](https://chidori31.github.io/chidori31/documents/#terms-conflict) and [open the printable report](https://chidori31.github.io/chidori31/assets/terms-conflict.html) showing where 10 and 15 working days appear. |
-| [Buyer cabinet](https://github.com/chidori31/buyer-cabinet) | [Open the order](https://chidori31.github.io/buyer-cabinet/en/), search for `tee` and export the two matching rows as CSV. |
+| [Buyer cabinet](https://github.com/chidori31/buyer-cabinet) | [Open the order](https://chidori31.github.io/buyer-cabinet/en/), search for `tee` and print the two matching rows. [Full sheet (PDF)](https://chidori31.github.io/buyer-cabinet/docs/quote-en.pdf) |
 | [Training](https://github.com/chidori31/training-booking-system) | [Cancel the only seat](https://chidori31.github.io/chidori31/training/#queue-promoted) and check who gets it when three people sign up. |
 | [CampusOps](https://github.com/chidori31/campusops-infrastructure-lab) | [Replay a rejected PATCH](https://chidori31.github.io/chidori31/campusops/#patch-conflict) and check whether either field changed after HTTP 409. |
 | [University News](https://github.com/chidori31/university-news-crossposter) | [Preview your draft](https://chidori31.github.io/university-news-crossposter/#en) for Telegram, MAX and VK. See what [one extra character](https://chidori31.github.io/chidori31/news/#draft-separate) does to a caption. |

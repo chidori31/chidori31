@@ -18,9 +18,9 @@
 
 | Проект | Что попробовать |
 | --- | --- |
-| [SyncGuard](https://github.com/chidori31/SyncGuard) | [Воспроизвести сбой 1С](https://chidori31.github.io/chidori31/ru/syncguard/#checks-outage) и проверить, почему два расхождения со сделками Битрикс24 остаются открытыми. |
+| [SyncGuard](https://github.com/chidori31/SyncGuard) | [Изменить срок с пяти до шести минут](https://chidori31.github.io/chidori31/ru/syncguard/deadlines/) или [воспроизвести сбой 1С](https://chidori31.github.io/chidori31/ru/syncguard/#checks-outage). |
 | [Document Intelligence](https://github.com/chidori31/document-intelligence) | [Сравнить договор с приложением](https://chidori31.github.io/chidori31/ru/documents/#terms-conflict) и [открыть отчёт для печати](https://chidori31.github.io/chidori31/assets/terms-conflict.html) со строками, где указаны 10 и 15 рабочих дней. |
-| [Кабинет покупателя](https://github.com/chidori31/buyer-cabinet) | [Открыть заявку](https://chidori31.github.io/buyer-cabinet/), найти `тройник` и выгрузить две найденные строки в CSV. |
+| [Кабинет покупателя](https://github.com/chidori31/buyer-cabinet) | [Открыть заявку](https://chidori31.github.io/buyer-cabinet/), найти `тройник` и распечатать две строки. [Лист целиком (PDF)](https://chidori31.github.io/buyer-cabinet/docs/quote.pdf) |
 | [Training](https://github.com/chidori31/training-booking-system) | [Проследить за очередью](https://chidori31.github.io/chidori31/ru/training/#queue-promoted) из трёх участников и узнать, кому достанется единственное место после отмены. |
 | [CampusOps](https://github.com/chidori31/campusops-infrastructure-lab) | [Воспроизвести конфликт в PATCH](https://chidori31.github.io/chidori31/ru/campusops/#patch-conflict) и проверить, какие поля сохранились после ответа 409. |
 | [University News](https://github.com/chidori31/university-news-crossposter) | [Проверить свою новость](https://chidori31.github.io/university-news-crossposter/) для Telegram, MAX и VK. Узнать, как [один знак](https://chidori31.github.io/chidori31/ru/news/#draft-separate) меняет подпись к фото. |

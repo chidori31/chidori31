@@ -1,6 +1,7 @@
 * text=auto eol=lf
 *.png binary
 *.gif binary
+*.zip binary
 *.woff2 binary
 *.csv -text whitespace=cr-at-eol
 *.ics -text whitespace=cr-at-eol

@@ -317,7 +317,11 @@ for (const lang of ['en', 'ru']) {
 
 test('the sitemap lists the two indexes and each localized case exactly once', () => {
   const urls = [...read('../docs/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1])
-  const expected = ['', 'ru/'].flatMap(prefix => [site + prefix, ...slugs.map(slug => site + prefix + slug + '/')])
+  const expected = ['', 'ru/'].flatMap(prefix => [
+    site + prefix,
+    ...slugs.map(slug => site + prefix + slug + '/'),
+    site + prefix + 'syncguard/deadlines/',
+  ])
   assert.deepEqual(urls.sort(), expected.sort())
   assert.throws(() => render('en', 'missing'), RangeError)
 })

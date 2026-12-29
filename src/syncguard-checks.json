@@ -1,0 +1,1913 @@
+{
+  "start": "2026-01-01T09:00:00+00:00",
+  "checked": 10,
+  "default": 5,
+  "scenarios": {
+    "baseline": {
+      "available": true,
+      "deals": [
+        {
+          "id": "5821",
+          "won": 0,
+          "amount": "184000.00",
+          "orders": []
+        },
+        {
+          "id": "5822",
+          "won": 0,
+          "amount": "50000.00",
+          "orders": [
+            {
+              "id": "order-5822",
+              "created": 2,
+              "amount": "50000.00"
+            }
+          ]
+        },
+        {
+          "id": "5823",
+          "won": 0,
+          "amount": "100000.00",
+          "orders": [
+            {
+              "id": "order-5823",
+              "created": 2,
+              "amount": "90000.00"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "limit": 1,
+          "total": "194000.00",
+          "violations": 3,
+          "rows": [
+            {
+              "outcome": "missing_target",
+              "deadline": 1,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "synchronization_delay",
+              "deadline": 1,
+              "risk": "0.00",
+              "severity": "WARNING"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 1,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 2,
+          "total": "194000.00",
+          "violations": 2,
+          "rows": [
+            {
+              "outcome": "missing_target",
+              "deadline": 2,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 2,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 2,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 3,
+          "total": "194000.00",
+          "violations": 2,
+          "rows": [
+            {
+              "outcome": "missing_target",
+              "deadline": 3,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 3,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 3,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 4,
+          "total": "194000.00",
+          "violations": 2,
+          "rows": [
+            {
+              "outcome": "missing_target",
+              "deadline": 4,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 4,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 4,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 5,
+          "total": "194000.00",
+          "violations": 2,
+          "rows": [
+            {
+              "outcome": "missing_target",
+              "deadline": 5,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 5,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 5,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 6,
+          "total": "194000.00",
+          "violations": 2,
+          "rows": [
+            {
+              "outcome": "missing_target",
+              "deadline": 6,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 6,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 6,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 7,
+          "total": "194000.00",
+          "violations": 2,
+          "rows": [
+            {
+              "outcome": "missing_target",
+              "deadline": 7,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 7,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 7,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 8,
+          "total": "194000.00",
+          "violations": 2,
+          "rows": [
+            {
+              "outcome": "missing_target",
+              "deadline": 8,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 8,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 8,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 9,
+          "total": "194000.00",
+          "violations": 2,
+          "rows": [
+            {
+              "outcome": "missing_target",
+              "deadline": 9,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 9,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 9,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 10,
+          "total": "194000.00",
+          "violations": 2,
+          "rows": [
+            {
+              "outcome": "missing_target",
+              "deadline": 10,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 10,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 10,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 11,
+          "total": "10000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "pending",
+              "deadline": 11,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 11,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 11,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        }
+      ]
+    },
+    "healthy": {
+      "available": true,
+      "deals": [
+        {
+          "id": "5821",
+          "won": 0,
+          "amount": "184000.00",
+          "orders": [
+            {
+              "id": "order-5821",
+              "created": 2,
+              "amount": "184000.00"
+            }
+          ]
+        },
+        {
+          "id": "5822",
+          "won": 0,
+          "amount": "50000.00",
+          "orders": [
+            {
+              "id": "order-5822",
+              "created": 2,
+              "amount": "50000.00"
+            }
+          ]
+        },
+        {
+          "id": "5823",
+          "won": 0,
+          "amount": "100000.00",
+          "orders": [
+            {
+              "id": "order-5823",
+              "created": 2,
+              "amount": "100000.00"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "limit": 1,
+          "total": "0.00",
+          "violations": 3,
+          "rows": [
+            {
+              "outcome": "synchronization_delay",
+              "deadline": 1,
+              "risk": "0.00",
+              "severity": "WARNING"
+            },
+            {
+              "outcome": "synchronization_delay",
+              "deadline": 1,
+              "risk": "0.00",
+              "severity": "WARNING"
+            },
+            {
+              "outcome": "synchronization_delay",
+              "deadline": 1,
+              "risk": "0.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 2,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 2,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 2,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 2,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 3,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 3,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 3,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 3,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 4,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 4,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 4,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 4,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 5,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 5,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 5,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 5,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 6,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 6,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 6,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 6,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 7,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 7,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 7,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 7,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 8,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 8,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 8,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 8,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 9,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 9,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 9,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 9,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 10,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 10,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 10,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 10,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 11,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 11,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 11,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 11,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        }
+      ]
+    },
+    "duplicate": {
+      "available": true,
+      "deals": [
+        {
+          "id": "5821",
+          "won": 0,
+          "amount": "184000.00",
+          "orders": [
+            {
+              "id": "order-5821",
+              "created": 2,
+              "amount": "184000.00"
+            },
+            {
+              "id": "order-5821-duplicate",
+              "created": 2,
+              "amount": "184000.00"
+            }
+          ]
+        },
+        {
+          "id": "5822",
+          "won": 0,
+          "amount": "50000.00",
+          "orders": [
+            {
+              "id": "order-5822",
+              "created": 2,
+              "amount": "50000.00"
+            }
+          ]
+        },
+        {
+          "id": "5823",
+          "won": 0,
+          "amount": "100000.00",
+          "orders": [
+            {
+              "id": "order-5823",
+              "created": 2,
+              "amount": "100000.00"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "limit": 1,
+          "total": "184000.00",
+          "violations": 3,
+          "rows": [
+            {
+              "outcome": "duplicate_target",
+              "deadline": 1,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "synchronization_delay",
+              "deadline": 1,
+              "risk": "0.00",
+              "severity": "WARNING"
+            },
+            {
+              "outcome": "synchronization_delay",
+              "deadline": 1,
+              "risk": "0.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 2,
+          "total": "184000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "duplicate_target",
+              "deadline": 2,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 2,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 2,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 3,
+          "total": "184000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "duplicate_target",
+              "deadline": 3,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 3,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 3,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 4,
+          "total": "184000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "duplicate_target",
+              "deadline": 4,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 4,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 4,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 5,
+          "total": "184000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "duplicate_target",
+              "deadline": 5,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 5,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 5,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 6,
+          "total": "184000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "duplicate_target",
+              "deadline": 6,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 6,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 6,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 7,
+          "total": "184000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "duplicate_target",
+              "deadline": 7,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 7,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 7,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 8,
+          "total": "184000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "duplicate_target",
+              "deadline": 8,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 8,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 8,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 9,
+          "total": "184000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "duplicate_target",
+              "deadline": 9,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 9,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 9,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 10,
+          "total": "184000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "duplicate_target",
+              "deadline": 10,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 10,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 10,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 11,
+          "total": "184000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "duplicate_target",
+              "deadline": 11,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 11,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 11,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        }
+      ]
+    },
+    "wrong_amount": {
+      "available": true,
+      "deals": [
+        {
+          "id": "5821",
+          "won": 0,
+          "amount": "184000.00",
+          "orders": [
+            {
+              "id": "order-5821",
+              "created": 2,
+              "amount": "184000.00"
+            }
+          ]
+        },
+        {
+          "id": "5822",
+          "won": 0,
+          "amount": "50000.00",
+          "orders": [
+            {
+              "id": "order-5822",
+              "created": 2,
+              "amount": "50000.00"
+            }
+          ]
+        },
+        {
+          "id": "5823",
+          "won": 0,
+          "amount": "100000.00",
+          "orders": [
+            {
+              "id": "order-5823",
+              "created": 2,
+              "amount": "90000.00"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "limit": 1,
+          "total": "10000.00",
+          "violations": 3,
+          "rows": [
+            {
+              "outcome": "synchronization_delay",
+              "deadline": 1,
+              "risk": "0.00",
+              "severity": "WARNING"
+            },
+            {
+              "outcome": "synchronization_delay",
+              "deadline": 1,
+              "risk": "0.00",
+              "severity": "WARNING"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 1,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 2,
+          "total": "10000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 2,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 2,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 2,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 3,
+          "total": "10000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 3,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 3,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 3,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 4,
+          "total": "10000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 4,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 4,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 4,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 5,
+          "total": "10000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 5,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 5,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 5,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 6,
+          "total": "10000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 6,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 6,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 6,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 7,
+          "total": "10000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 7,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 7,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 7,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 8,
+          "total": "10000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 8,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 8,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 8,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 9,
+          "total": "10000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 9,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 9,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 9,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 10,
+          "total": "10000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 10,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 10,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 10,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 11,
+          "total": "10000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 11,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 11,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "wrong_amount",
+              "deadline": 11,
+              "risk": "10000.00",
+              "severity": "WARNING"
+            }
+          ]
+        }
+      ]
+    },
+    "delay": {
+      "available": true,
+      "deals": [
+        {
+          "id": "5821",
+          "won": 0,
+          "amount": "184000.00",
+          "orders": [
+            {
+              "id": "order-5821",
+              "created": 6,
+              "amount": "184000.00"
+            }
+          ]
+        },
+        {
+          "id": "5822",
+          "won": 0,
+          "amount": "50000.00",
+          "orders": [
+            {
+              "id": "order-5822",
+              "created": 2,
+              "amount": "50000.00"
+            }
+          ]
+        },
+        {
+          "id": "5823",
+          "won": 0,
+          "amount": "100000.00",
+          "orders": [
+            {
+              "id": "order-5823",
+              "created": 2,
+              "amount": "100000.00"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "limit": 1,
+          "total": "0.00",
+          "violations": 3,
+          "rows": [
+            {
+              "outcome": "synchronization_delay",
+              "deadline": 1,
+              "risk": "0.00",
+              "severity": "WARNING"
+            },
+            {
+              "outcome": "synchronization_delay",
+              "deadline": 1,
+              "risk": "0.00",
+              "severity": "WARNING"
+            },
+            {
+              "outcome": "synchronization_delay",
+              "deadline": 1,
+              "risk": "0.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 2,
+          "total": "0.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "synchronization_delay",
+              "deadline": 2,
+              "risk": "0.00",
+              "severity": "WARNING"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 2,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 2,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 3,
+          "total": "0.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "synchronization_delay",
+              "deadline": 3,
+              "risk": "0.00",
+              "severity": "WARNING"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 3,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 3,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 4,
+          "total": "0.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "synchronization_delay",
+              "deadline": 4,
+              "risk": "0.00",
+              "severity": "WARNING"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 4,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 4,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 5,
+          "total": "0.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "synchronization_delay",
+              "deadline": 5,
+              "risk": "0.00",
+              "severity": "WARNING"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 5,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 5,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 6,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 6,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 6,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 6,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 7,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 7,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 7,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 7,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 8,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 8,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 8,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 8,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 9,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 9,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 9,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 9,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 10,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 10,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 10,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 10,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 11,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "healthy_match",
+              "deadline": 11,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 11,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 11,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        }
+      ]
+    },
+    "pending": {
+      "available": true,
+      "deals": [
+        {
+          "id": "5821",
+          "won": 8,
+          "amount": "184000.00",
+          "orders": []
+        },
+        {
+          "id": "5822",
+          "won": 0,
+          "amount": "50000.00",
+          "orders": [
+            {
+              "id": "order-5822",
+              "created": 2,
+              "amount": "50000.00"
+            }
+          ]
+        },
+        {
+          "id": "5823",
+          "won": 0,
+          "amount": "100000.00",
+          "orders": [
+            {
+              "id": "order-5823",
+              "created": 2,
+              "amount": "100000.00"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "limit": 1,
+          "total": "184000.00",
+          "violations": 3,
+          "rows": [
+            {
+              "outcome": "missing_target",
+              "deadline": 9,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "synchronization_delay",
+              "deadline": 1,
+              "risk": "0.00",
+              "severity": "WARNING"
+            },
+            {
+              "outcome": "synchronization_delay",
+              "deadline": 1,
+              "risk": "0.00",
+              "severity": "WARNING"
+            }
+          ]
+        },
+        {
+          "limit": 2,
+          "total": "184000.00",
+          "violations": 1,
+          "rows": [
+            {
+              "outcome": "missing_target",
+              "deadline": 10,
+              "risk": "184000.00",
+              "severity": "CRITICAL"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 2,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 2,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 3,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "pending",
+              "deadline": 11,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 3,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 3,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 4,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "pending",
+              "deadline": 12,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 4,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 4,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 5,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "pending",
+              "deadline": 13,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 5,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 5,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 6,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "pending",
+              "deadline": 14,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 6,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 6,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 7,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "pending",
+              "deadline": 15,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 7,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 7,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 8,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "pending",
+              "deadline": 16,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 8,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 8,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 9,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "pending",
+              "deadline": 17,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 9,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 9,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 10,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "pending",
+              "deadline": 18,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 10,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 10,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        },
+        {
+          "limit": 11,
+          "total": "0.00",
+          "violations": 0,
+          "rows": [
+            {
+              "outcome": "pending",
+              "deadline": 19,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 11,
+              "risk": "0.00",
+              "severity": "INFO"
+            },
+            {
+              "outcome": "healthy_match",
+              "deadline": 11,
+              "risk": "0.00",
+              "severity": "INFO"
+            }
+          ]
+        }
+      ]
+    },
+    "outage": {
+      "available": false,
+      "deals": [],
+      "checks": []
+    }
+  }
+}

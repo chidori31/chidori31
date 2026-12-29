@@ -53,6 +53,32 @@ The projection stays at **15:02**. The cancelled job is held at its recorded fin
 
 Follow the [SyncGuard walkthrough at e93f04e](https://github.com/chidori31/SyncGuard/blob/e93f04eacef121bdcb9da89e8e8e1f9da361e0a7/README.en.md) on a fresh demo database. Run `baseline`, `outage`, then `healthy` in that order. The API responses provide the run status, number of checked entities, open incidents and amount at risk. Each observation row contains a deal ID, deal amount, order amount and outcome. With HTTP 503 there are no new observations. The view retains the previous deal amounts for context.
 
+### SyncGuard deadlines
+
+[Try the rule](https://chidori31.github.io/chidori31/syncguard/deadlines/) · [По-русски](https://chidori31.github.io/chidori31/ru/syncguard/deadlines/) · [Recorded results](src/syncguard-checks.json)
+
+A zero total alone cannot tell you whether the synchronization succeeded. With the default five-minute limit, the [late order](https://chidori31.github.io/chidori31/syncguard/deadlines/#delay-5-5821) has the right amount and still triggers a warning. A [missing order after two minutes](https://chidori31.github.io/chidori31/syncguard/deadlines/#pending-5-5821) can still arrive on time. [Three timely orders](https://chidori31.github.io/chidori31/syncguard/deadlines/#healthy-5-5821) also produce ₽0. When [1C is unavailable](https://chidori31.github.io/chidori31/syncguard/deadlines/#outage), there is no new total.
+
+The explorer shows independent checks. It has no history. Change the limit to see both edges of the rule. An [order created exactly at the deadline](https://chidori31.github.io/chidori31/syncguard/deadlines/#delay-6-5821) qualifies as on time. A [complete lookup returning no match at the deadline](https://chidori31.github.io/chidori31/syncguard/deadlines/#pending-2-5821) counts as a missing order. The bars measure time from the deal closing. Every check uses 09:10 UTC. The closing time in the pending fixture is 09:08 UTC.
+
+[The capture script](src/collect-syncguard.py) runs the [Python rule](https://github.com/chidori31/SyncGuard/blob/082476cda42a2e240150f259fd5a3725787a746f/backend/app/rules.py) on [in-memory fixtures](https://github.com/chidori31/SyncGuard/blob/082476cda42a2e240150f259fd5a3725787a746f/backend/app/scenarios.py). Six successful reads × 11 time limits × three deals give 198 decisions. The seventh fixture fails its health check before any deal is evaluated. Totals and order amounts are decimal strings in RUB. The browser only selects recorded decisions and draws the timing bars.
+
+To reproduce the data, place the two repositories side by side and activate a clean Python 3.12 environment. Start from the directory above both repositories. Use a fresh clone of SyncGuard for the listed revision.
+
+```sh
+git clone https://github.com/chidori31/SyncGuard.git
+cd SyncGuard
+git checkout --detach 082476cda42a2e240150f259fd5a3725787a746f
+cd backend
+python -m pip install -c constraints.txt pydantic
+python ../../chidori31/src/collect-syncguard.py > observed.json
+git diff --no-index ../../chidori31/src/syncguard-checks.json observed.json
+```
+
+An empty diff confirms the capture. The collector writes UTF-8 bytes with LF line endings. Use a shell that preserves binary stdout, such as Bash or PowerShell 7.4 or newer. No service credentials are required.
+
+The [offline download](docs/assets/syncguard.zip) contains both languages, JavaScript, CSS, local fonts and the font license. Extract it before opening `en.html` or `ru.html`. The copy button shares the public version of that example. To regenerate the archive after editing the pages, run `node src/build.mjs`, then `python src/package-syncguard.py` from the portfolio root. Use `python src/package-syncguard.py --check` to compare each entry without writing a file.
+
 ## Delivery terms
 
 Use the [two synthetic files at 8e08c10](https://github.com/chidori31/document-intelligence/tree/8e08c101df5daee37b2bab0b4b28a1672d874359/examples) and the [CLI guide](https://github.com/chidori31/document-intelligence/blob/8e08c101df5daee37b2bab0b4b28a1672d874359/README.en.md). Start in an empty collection. Compare after each of the following steps.
@@ -73,6 +99,8 @@ The CLI emits a report even on exit code 3. The four results are [missing eviden
 ## Buyer cabinet
 
 Open the [English demo](https://chidori31.github.io/buyer-cabinet/en/) and search for `tee`, or enter `тройник` in [Russian](https://chidori31.github.io/buyer-cabinet/). Both views use [the same order](https://github.com/chidori31/buyer-cabinet/blob/c5b524505189e850031489eeb5bd6eb43449f25d/order.json). Rows 5 and 10 match. Only row 5 has a price. The [English CSV](docs/assets/tees-en.csv) uses commas and decimal points. The [Russian CSV](docs/assets/tees.csv) uses semicolons and decimal commas. Both are the actual downloads from the filtered demo.
+
+Select the print icon beside CSV to print only those two rows. With that filter the quoted subtotal is ₽5,880. Compare it with the [complete sheet](https://chidori31.github.io/buyer-cabinet/docs/quote-en.pdf) covering all ten rows. The payer details stay outside the print view.
 
 ## Class waitlist
 
@@ -111,7 +139,7 @@ The [recorded outputs](src/samples.json) list visible rows and the number of ena
 
 ## Local development
 
-Use Node.js 22+ and run `node src/build.mjs` followed by `node --test src/examples.test.mjs`. The build reads the checked-in snapshots and writes two index pages, sixteen walkthroughs and a sitemap. Serve `docs` with `python -m http.server 8000 --bind 127.0.0.1 --directory docs`. No dependencies are required. The font files are Golos Text under the [SIL Open Font License](docs/assets/FONT-LICENSE.txt).
+Use Node.js 22+ and run `node src/build.mjs` followed by `node --test src/examples.test.mjs src/deadlines.test.mjs`. The build reads the checked-in snapshots and writes two index pages, sixteen walkthroughs, two deadline explorers and a sitemap. Serve `docs` with `python -m http.server 8000 --bind 127.0.0.1 --directory docs`. No dependencies are required. The font files are Golos Text under the [SIL Open Font License](docs/assets/FONT-LICENSE.txt).
 
 ## Sharing an example
 
@@ -127,19 +155,25 @@ The PNG files are already checked in. To refresh them after editing a case, run 
 
 ```sh
 node --input-type=module -e "import { makeCards } from './src/cards.mjs'; import { chromium } from 'playwright'; await makeCards(chromium)"
-node --test src/examples.test.mjs
+node --test src/examples.test.mjs src/deadlines.test.mjs
 ```
 
 Pass `'msedge'` as a second argument to use an installed Edge browser. The tool opens local HTML with networking disabled. It renders the same panels used in the walkthroughs and checks that they fit the 1200 × 630 frame.
 
-To check link copying, saved images and both terminal commands on a temporary loopback server, run the following with the same Playwright installation. The check provides a test clipboard and leaves the system clipboard untouched.
+To check link copying, saved images, both terminal commands, the deadline controls and the offline ZIP download on a temporary loopback server, run the following with the same Playwright installation. The check provides a test clipboard and leaves the system clipboard untouched.
 
 ```sh
 node --input-type=module -e "import { checkSharing } from './src/sharing.browser.mjs'; import { chromium } from 'playwright'; await checkSharing(chromium)"
 ```
 
+To regenerate the two SyncGuard deadline previews from the same rendered chart, run this alongside the card command.
+
+```sh
+node --input-type=module -e "import { makeDeadlineCards } from './src/deadline-card.mjs'; import { chromium } from 'playwright'; await makeDeadlineCards(chromium)"
+```
+
 ## Search and link previews
 
-The [sitemap](https://chidori31.github.io/chidori31/sitemap.xml) lists the English and Russian pages. Each project has one address per language. The fragment at the end of a shared URL selects a scenario on that page.
+The [sitemap](https://chidori31.github.io/chidori31/sitemap.xml) lists the English and Russian pages. Each project has one walkthrough per language. The two SyncGuard deadline explorers have their own addresses. The fragment at the end of a shared URL selects a scenario on that page.
 
 The short text file beside the sitemap is the public [IndexNow verification file](https://www.indexnow.org/documentation) for this site directory. It contains only the public identifier. Building these pages makes no submissions.

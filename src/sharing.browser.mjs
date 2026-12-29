@@ -2,19 +2,20 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
+import { deadlinesUrl } from './deadlines.mjs'
 import { pageUrl } from './render.mjs'
 
 const pages = new URL('../docs/', import.meta.url)
-const types = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css',
+const types = { zip: 'application/zip', html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css',
   png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2' }
 
 export async function checkSharing(chromium, channel) {
   const browser = await chromium.launch({ channel })
-  // Downloads need a shared origin. Only the indexes, Runbend guides and their assets are served.
+  // Downloads need a shared origin. Only tested routes and assets are served.
   const server = createServer(async (req, res) => {
     try {
-      const path = new URL(req.url, 'http://127.0.0.1').pathname.slice(1)
-      const valid = /^(?:(?:ru\/)?(?:runbend\/)?index\.html|assets\/(?:cards\/)?[a-z0-9_-]+\.(?:png|svg|js|css|woff2))$/
+      const path = new URL(req.url, 'http://127.0.0.1').pathname.slice(1).replace(/\/$/, '/index.html')
+      const valid = /^(?:(?:ru\/)?(?:runbend\/|syncguard\/deadlines\/)?index\.html|assets\/syncguard\.zip|assets\/(?:cards\/)?[a-z0-9_-]+\.(?:png|svg|js|css|woff2))$/
       if (req.method !== 'GET' || !valid.test(path)) throw new Error('Unlisted asset')
       const content = await readFile(new URL(path, pages))
       res.writeHead(200, { 'Content-Type': types[path.split('.').pop()], 'Content-Length': content.length })
@@ -123,6 +124,41 @@ export async function checkSharing(chromium, channel) {
         assert.equal(await page.evaluate(() => getSelection().toString()), expected)
         await page.evaluate(() => { window.deny = false })
       }
+
+      // Changing the deadline by one minute should affect both the deal
+      // and the shared URL. A failed health check has no new total.
+      await page.goto(root + prefix + 'syncguard/deadlines/#delay-5-5821')
+      const outcome = page.locator('#outcome')
+      assert.equal(await outcome.innerText(), 'synchronization_delay')
+      await page.locator('#plus').press('Enter')
+      assert.equal(await outcome.innerText(), 'healthy_match')
+      await page.locator('#share').press('Enter')
+      assert.equal(await page.evaluate(() => window.lastCopy), deadlinesUrl(lang) + '#delay-6-5821')
+      await page.locator('#scenario').selectOption('wrong_amount')
+      assert.equal(await outcome.innerText(), 'wrong_amount')
+      await page.locator('.deals button').first().click()
+      assert.equal(await page.locator('#language').evaluate(a => a.hash), '#wrong_amount-6-5821')
+      const other = lang === 'ru' ? 'en' : 'ru'
+      await page.locator('#language').click()
+      await page.locator('html[lang="' + other + '"] #scenario').waitFor()
+      assert.equal(await page.locator('#limit').inputValue(), '6')
+      assert.equal(await page.locator('#scenario').inputValue(), 'wrong_amount')
+      await page.locator('#scenario').selectOption('outage')
+      assert.ok(await page.locator('#board').isHidden())
+      assert.ok(await page.locator('#unavailable').isVisible())
+      assert.ok(await page.locator('#limit').isDisabled())
+      await page.evaluate(() => { window.deny = true })
+      await page.locator('#share').press('Enter')
+      const manual = page.locator('#manual')
+      await manual.waitFor()
+      assert.equal(await manual.inputValue(), deadlinesUrl(other) + '#outage')
+      const [archive] = await Promise.all([
+        page.waitForEvent('download'), page.locator('a[download][href$="syncguard.zip"]').click(),
+      ])
+      assert.equal(archive.suggestedFilename(), 'syncguard.zip')
+      const zipped = await readFile(await archive.path())
+      assert.ok(zipped.equals(await readFile(new URL('assets/syncguard.zip', pages))))
+      await archive.delete()
       await page.setViewportSize(size)
     }
     assert.deepEqual(errors, [])

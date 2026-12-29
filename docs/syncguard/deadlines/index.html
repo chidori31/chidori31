@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The amounts match. Was the order on time? · SyncGuard</title>
+  <meta name="description" content="Change the time limit for a Bitrix24 deal to appear in 1C. Explore seven synthetic examples and compare the results of the SyncGuard Python rule.">
+  <link rel="canonical" href="https://chidori31.github.io/chidori31/syncguard/deadlines/">
+  <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/syncguard/deadlines/">
+  <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/syncguard/deadlines/">
+  <link rel="alternate" hreflang="x-default" href="https://chidori31.github.io/chidori31/syncguard/deadlines/">
+  <meta property="og:url" content="https://chidori31.github.io/chidori31/syncguard/deadlines/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="chidori31">
+  <meta property="og:title" content="The amounts match. Was the order on time? · SyncGuard">
+  <meta property="og:description" content="Change the time limit for a Bitrix24 deal to appear in 1C. Explore seven synthetic examples and compare the results of the SyncGuard Python rule.">
+  <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/deadlines-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A five-minute limit, an order after six minutes and no amount mismatch.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
+  <link rel="stylesheet" href="../../assets/deadlines.css">
+  <script defer src="../../assets/deadlines.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the example</a>
+  <header>
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>SyncGuard</a>
+    <a id="language" lang="ru" hreflang="ru" href="../../ru/syncguard/deadlines/">По-русски</a>
+    <a class="source" href="https://github.com/chidori31/SyncGuard">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main">
+    <div class="intro">
+      <p class="eyebrow">Bitrix24 → 1C <span>Synthetic examples</span></p>
+      <h1>The amounts match. Was the order on time?</h1>
+      <p>In the first example a ₽184,000 deal closes at 09:00. The order arrives at 09:06. Move the limit from five to six minutes to see when the warning clears.</p>
+    </div>
+    <section class="explorer" hidden aria-label="Try different limits">
+      <div class="controls">
+        <label for="scenario">Example
+          <select id="scenario">
+            <option value="delay">Order after six minutes</option>
+            <option value="pending">Two minutes without an order</option>
+            <option value="healthy">Three orders in two minutes</option>
+            <option value="baseline">Missing order + wrong amount</option>
+            <option value="duplicate">Two orders for one deal</option>
+            <option value="wrong_amount">Order short by ₽10,000</option>
+            <option value="outage">1C unavailable</option>
+          </select>
+        </label>
+        <div class="dial">
+          <label for="limit">Allowed time</label>
+          <strong id="minutes"></strong>
+          <div class="range">
+            <button type="button" id="minus" aria-label="Subtract one minute">−</button>
+            <input id="limit" type="range" min="1" max="11" step="1" value="5">
+            <button type="button" id="plus" aria-label="Add one minute">+</button>
+          </div>
+        </div>
+        <button type="button" id="reset">Reset</button>
+      </div>
+      <div id="board">
+        <div class="ledger">
+          <div class="summary">
+            <div>Value at risk<strong id="total"></strong></div>
+            <div>Violations<strong id="count"></strong></div>
+            <div>Pending<strong id="waiting"></strong></div>
+          </div>
+          <table class="deals">
+            <caption>Select a deal to see its timing.</caption>
+            <thead><tr>
+              <th scope="col">Deal</th>
+              <th scope="col">Result</th>
+              <th scope="col">At risk</th>
+            </tr></thead>
+            <tbody>
+              <tr><th scope="row"><button type="button" aria-controls="detail"></button></th><td><span></span></td><td></td></tr>
+              <tr><th scope="row"><button type="button" aria-controls="detail"></button></th><td><span></span></td><td></td></tr>
+              <tr><th scope="row"><button type="button" aria-controls="detail"></button></th><td><span></span></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="timeline" id="detail">
+          <div class="stamp"><h2 id="focus-deal"></h2><code id="outcome"></code></div>
+          <div class="amounts"><span>Bitrix24 <b id="deal-amount"></b></span><span>1C <b id="order-amount"></b></span></div>
+          <p id="start"></p>
+          <div class="chart">
+            <div class="track" id="deadline">
+              <span>Deadline</span><div aria-hidden="true"><i></i></div><b></b>
+            </div>
+            <div class="track" id="arrival">
+              <span>Order time</span><div aria-hidden="true"><i></i></div><b></b>
+            </div>
+            <div class="track" id="inspection">
+              <span>Check</span><div aria-hidden="true"><i></i></div><b></b>
+            </div>
+          </div>
+          <p id="reason"></p>
+        </div>
+      </div>
+      <div id="unavailable" hidden>
+        <code>UNKNOWN</code>
+        <h2>1C did not respond with order data</h2>
+        <p>This example simulates an unavailable service. SyncGuard stops before applying the rule. There is no new total. A previous incident stays open in the full app until a fresh check resolves it.</p>
+        <a href="../#checks-outage">See the two incidents during an outage →</a>
+      </div>
+      <div class="actions">
+        <button type="button" id="share">Copy example link</button>
+        <span id="feedback" role="status"></span>
+        <input id="manual" readonly hidden aria-label="Copy this link manually">
+        <a href="https://github.com/chidori31/SyncGuard/blob/082476cda42a2e240150f259fd5a3725787a746f/backend/app/rules.py">Read the Python rule ↗</a>
+      </div>
+      <span class="sr" id="notice" role="status" aria-atomic="true"></span>
+    </section>
+    <section class="guide" aria-labelledby="explain">
+      <h2 id="explain">Three ways to get ₽0</h2>
+      <p>With the default five-minute limit, all three cases have zero monetary risk. Only one has three confirmed matches. An unavailable service is different again. It produces no total.</p>
+      <div class="shortcuts" hidden>
+        <a class="example" href="#delay-5-5821">Late order</a>
+        <a class="example" href="#pending-5-5821">Still waiting</a>
+        <a class="example" href="#healthy-5-5821">All matched</a>
+        <a class="example" href="#outage">Outage</a>
+      </div>
+      <p>At the exact deadline, a matching order counts as on time. If the lookup is complete and no order exists, the missing order already counts as a violation.</p>
+      <div class="shortcuts" hidden>
+        <a class="example" href="#delay-6-5821">Arrival at the limit</a>
+        <a class="example" href="#pending-2-5821">Missing at the limit</a>
+      </div>
+      <noscript><p>The table below works without scripts. Enable JavaScript to change the limit.</p></noscript>
+      <details>
+        <summary>All seven examples with a five-minute limit</summary>
+        <table class="compare">
+          <thead><tr><th scope="col">Example</th><th scope="col">At risk</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Order after six minutes</th><td>₽0</td><td>One order arrived a minute late.</td></tr>
+            <tr><th scope="row">Two minutes without an order</th><td>₽0</td><td>Three minutes left to receive the order.</td></tr>
+            <tr><th scope="row">Three orders in two minutes</th><td>₽0</td><td>Every order matches and arrived on time.</td></tr>
+            <tr><th scope="row">Missing order + wrong amount</th><td>₽194,000</td><td>A missing ₽184,000 order plus a ₽10,000 difference.</td></tr>
+            <tr><th scope="row">Two orders for one deal</th><td>₽184,000</td><td>Two orders point to deal 5821.</td></tr>
+            <tr><th scope="row">Order short by ₽10,000</th><td>₽10,000</td><td>Deal 5823 is for ₽100,000. The order is for ₽90,000.</td></tr>
+            <tr><th scope="row">1C unavailable</th><td>—</td><td>No new observations or total.</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <p class="method">These are independent checks of synthetic data at 09:10 UTC. This page displays recorded Python results. It makes no calls to a CRM or ERP and keeps no incident history.</p>
+      <nav aria-label="Reproduce the example">
+        <a href="https://github.com/chidori31/SyncGuard/blob/082476cda42a2e240150f259fd5a3725787a746f/backend/app/scenarios.py">Fixtures</a>
+        <a href="https://github.com/chidori31/SyncGuard/blob/main/README.en.md#try-the-rules-without-docker">Run with Python</a>
+        <a download href="../../assets/syncguard.zip">Download both languages (ZIP)</a>
+        <a href="https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md#syncguard-deadlines">Method and data</a>
+      </nav>
+    </section>
+  </main>
+  <footer>
+    <a href="../">← SyncGuard</a><a href="../../">All eight projects →</a>
+  </footer>
+  <script type="application/json" id="observations">{"start":"2026-01-01T09:00:00+00:00","checked":10,"default":5,"scenarios":{"baseline":{"available":true,"deals":[{"id":"5821","won":0,"amount":"184000.00","orders":[]},{"id":"5822","won":0,"amount":"50000.00","orders":[{"id":"order-5822","created":2,"amount":"50000.00"}]},{"id":"5823","won":0,"amount":"100000.00","orders":[{"id":"order-5823","created":2,"amount":"90000.00"}]}],"checks":[{"limit":1,"total":"194000.00","violations":3,"rows":[{"outcome":"missing_target","deadline":1,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"synchronization_delay","deadline":1,"risk":"0.00","severity":"WARNING"},{"outcome":"wrong_amount","deadline":1,"risk":"10000.00","severity":"WARNING"}]},{"limit":2,"total":"194000.00","violations":2,"rows":[{"outcome":"missing_target","deadline":2,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":2,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":2,"risk":"10000.00","severity":"WARNING"}]},{"limit":3,"total":"194000.00","violations":2,"rows":[{"outcome":"missing_target","deadline":3,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":3,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":3,"risk":"10000.00","severity":"WARNING"}]},{"limit":4,"total":"194000.00","violations":2,"rows":[{"outcome":"missing_target","deadline":4,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":4,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":4,"risk":"10000.00","severity":"WARNING"}]},{"limit":5,"total":"194000.00","violations":2,"rows":[{"outcome":"missing_target","deadline":5,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":5,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":5,"risk":"10000.00","severity":"WARNING"}]},{"limit":6,"total":"194000.00","violations":2,"rows":[{"outcome":"missing_target","deadline":6,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":6,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":6,"risk":"10000.00","severity":"WARNING"}]},{"limit":7,"total":"194000.00","violations":2,"rows":[{"outcome":"missing_target","deadline":7,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":7,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":7,"risk":"10000.00","severity":"WARNING"}]},{"limit":8,"total":"194000.00","violations":2,"rows":[{"outcome":"missing_target","deadline":8,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":8,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":8,"risk":"10000.00","severity":"WARNING"}]},{"limit":9,"total":"194000.00","violations":2,"rows":[{"outcome":"missing_target","deadline":9,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":9,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":9,"risk":"10000.00","severity":"WARNING"}]},{"limit":10,"total":"194000.00","violations":2,"rows":[{"outcome":"missing_target","deadline":10,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":10,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":10,"risk":"10000.00","severity":"WARNING"}]},{"limit":11,"total":"10000.00","violations":1,"rows":[{"outcome":"pending","deadline":11,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":11,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":11,"risk":"10000.00","severity":"WARNING"}]}]},"healthy":{"available":true,"deals":[{"id":"5821","won":0,"amount":"184000.00","orders":[{"id":"order-5821","created":2,"amount":"184000.00"}]},{"id":"5822","won":0,"amount":"50000.00","orders":[{"id":"order-5822","created":2,"amount":"50000.00"}]},{"id":"5823","won":0,"amount":"100000.00","orders":[{"id":"order-5823","created":2,"amount":"100000.00"}]}],"checks":[{"limit":1,"total":"0.00","violations":3,"rows":[{"outcome":"synchronization_delay","deadline":1,"risk":"0.00","severity":"WARNING"},{"outcome":"synchronization_delay","deadline":1,"risk":"0.00","severity":"WARNING"},{"outcome":"synchronization_delay","deadline":1,"risk":"0.00","severity":"WARNING"}]},{"limit":2,"total":"0.00","violations":0,"rows":[{"outcome":"healthy_match","deadline":2,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":2,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":2,"risk":"0.00","severity":"INFO"}]},{"limit":3,"total":"0.00","violations":0,"rows":[{"outcome":"healthy_match","deadline":3,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":3,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":3,"risk":"0.00","severity":"INFO"}]},{"limit":4,"total":"0.00","violations":0,"rows":[{"outcome":"healthy_match","deadline":4,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":4,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":4,"risk":"0.00","severity":"INFO"}]},{"limit":5,"total":"0.00","violations":0,"rows":[{"outcome":"healthy_match","deadline":5,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":5,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":5,"risk":"0.00","severity":"INFO"}]},{"limit":6,"total":"0.00","violations":0,"rows":[{"outcome":"healthy_match","deadline":6,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":6,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":6,"risk":"0.00","severity":"INFO"}]},{"limit":7,"total":"0.00","violations":0,"rows":[{"outcome":"healthy_match","deadline":7,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":7,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":7,"risk":"0.00","severity":"INFO"}]},{"limit":8,"total":"0.00","violations":0,"rows":[{"outcome":"healthy_match","deadline":8,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":8,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":8,"risk":"0.00","severity":"INFO"}]},{"limit":9,"total":"0.00","violations":0,"rows":[{"outcome":"healthy_match","deadline":9,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":9,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":9,"risk":"0.00","severity":"INFO"}]},{"limit":10,"total":"0.00","violations":0,"rows":[{"outcome":"healthy_match","deadline":10,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":10,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":10,"risk":"0.00","severity":"INFO"}]},{"limit":11,"total":"0.00","violations":0,"rows":[{"outcome":"healthy_match","deadline":11,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":11,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":11,"risk":"0.00","severity":"INFO"}]}]},"duplicate":{"available":true,"deals":[{"id":"5821","won":0,"amount":"184000.00","orders":[{"id":"order-5821","created":2,"amount":"184000.00"},{"id":"order-5821-duplicate","created":2,"amount":"184000.00"}]},{"id":"5822","won":0,"amount":"50000.00","orders":[{"id":"order-5822","created":2,"amount":"50000.00"}]},{"id":"5823","won":0,"amount":"100000.00","orders":[{"id":"order-5823","created":2,"amount":"100000.00"}]}],"checks":[{"limit":1,"total":"184000.00","violations":3,"rows":[{"outcome":"duplicate_target","deadline":1,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"synchronization_delay","deadline":1,"risk":"0.00","severity":"WARNING"},{"outcome":"synchronization_delay","deadline":1,"risk":"0.00","severity":"WARNING"}]},{"limit":2,"total":"184000.00","violations":1,"rows":[{"outcome":"duplicate_target","deadline":2,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":2,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":2,"risk":"0.00","severity":"INFO"}]},{"limit":3,"total":"184000.00","violations":1,"rows":[{"outcome":"duplicate_target","deadline":3,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":3,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":3,"risk":"0.00","severity":"INFO"}]},{"limit":4,"total":"184000.00","violations":1,"rows":[{"outcome":"duplicate_target","deadline":4,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":4,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":4,"risk":"0.00","severity":"INFO"}]},{"limit":5,"total":"184000.00","violations":1,"rows":[{"outcome":"duplicate_target","deadline":5,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":5,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":5,"risk":"0.00","severity":"INFO"}]},{"limit":6,"total":"184000.00","violations":1,"rows":[{"outcome":"duplicate_target","deadline":6,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":6,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":6,"risk":"0.00","severity":"INFO"}]},{"limit":7,"total":"184000.00","violations":1,"rows":[{"outcome":"duplicate_target","deadline":7,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":7,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":7,"risk":"0.00","severity":"INFO"}]},{"limit":8,"total":"184000.00","violations":1,"rows":[{"outcome":"duplicate_target","deadline":8,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":8,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":8,"risk":"0.00","severity":"INFO"}]},{"limit":9,"total":"184000.00","violations":1,"rows":[{"outcome":"duplicate_target","deadline":9,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":9,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":9,"risk":"0.00","severity":"INFO"}]},{"limit":10,"total":"184000.00","violations":1,"rows":[{"outcome":"duplicate_target","deadline":10,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":10,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":10,"risk":"0.00","severity":"INFO"}]},{"limit":11,"total":"184000.00","violations":1,"rows":[{"outcome":"duplicate_target","deadline":11,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":11,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":11,"risk":"0.00","severity":"INFO"}]}]},"wrong_amount":{"available":true,"deals":[{"id":"5821","won":0,"amount":"184000.00","orders":[{"id":"order-5821","created":2,"amount":"184000.00"}]},{"id":"5822","won":0,"amount":"50000.00","orders":[{"id":"order-5822","created":2,"amount":"50000.00"}]},{"id":"5823","won":0,"amount":"100000.00","orders":[{"id":"order-5823","created":2,"amount":"90000.00"}]}],"checks":[{"limit":1,"total":"10000.00","violations":3,"rows":[{"outcome":"synchronization_delay","deadline":1,"risk":"0.00","severity":"WARNING"},{"outcome":"synchronization_delay","deadline":1,"risk":"0.00","severity":"WARNING"},{"outcome":"wrong_amount","deadline":1,"risk":"10000.00","severity":"WARNING"}]},{"limit":2,"total":"10000.00","violations":1,"rows":[{"outcome":"healthy_match","deadline":2,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":2,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":2,"risk":"10000.00","severity":"WARNING"}]},{"limit":3,"total":"10000.00","violations":1,"rows":[{"outcome":"healthy_match","deadline":3,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":3,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":3,"risk":"10000.00","severity":"WARNING"}]},{"limit":4,"total":"10000.00","violations":1,"rows":[{"outcome":"healthy_match","deadline":4,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":4,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":4,"risk":"10000.00","severity":"WARNING"}]},{"limit":5,"total":"10000.00","violations":1,"rows":[{"outcome":"healthy_match","deadline":5,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":5,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":5,"risk":"10000.00","severity":"WARNING"}]},{"limit":6,"total":"10000.00","violations":1,"rows":[{"outcome":"healthy_match","deadline":6,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":6,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":6,"risk":"10000.00","severity":"WARNING"}]},{"limit":7,"total":"10000.00","violations":1,"rows":[{"outcome":"healthy_match","deadline":7,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":7,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":7,"risk":"10000.00","severity":"WARNING"}]},{"limit":8,"total":"10000.00","violations":1,"rows":[{"outcome":"healthy_match","deadline":8,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":8,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":8,"risk":"10000.00","severity":"WARNING"}]},{"limit":9,"total":"10000.00","violations":1,"rows":[{"outcome":"healthy_match","deadline":9,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":9,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":9,"risk":"10000.00","severity":"WARNING"}]},{"limit":10,"total":"10000.00","violations":1,"rows":[{"outcome":"healthy_match","deadline":10,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":10,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":10,"risk":"10000.00","severity":"WARNING"}]},{"limit":11,"total":"10000.00","violations":1,"rows":[{"outcome":"healthy_match","deadline":11,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":11,"risk":"0.00","severity":"INFO"},{"outcome":"wrong_amount","deadline":11,"risk":"10000.00","severity":"WARNING"}]}]},"delay":{"available":true,"deals":[{"id":"5821","won":0,"amount":"184000.00","orders":[{"id":"order-5821","created":6,"amount":"184000.00"}]},{"id":"5822","won":0,"amount":"50000.00","orders":[{"id":"order-5822","created":2,"amount":"50000.00"}]},{"id":"5823","won":0,"amount":"100000.00","orders":[{"id":"order-5823","created":2,"amount":"100000.00"}]}],"checks":[{"limit":1,"total":"0.00","violations":3,"rows":[{"outcome":"synchronization_delay","deadline":1,"risk":"0.00","severity":"WARNING"},{"outcome":"synchronization_delay","deadline":1,"risk":"0.00","severity":"WARNING"},{"outcome":"synchronization_delay","deadline":1,"risk":"0.00","severity":"WARNING"}]},{"limit":2,"total":"0.00","violations":1,"rows":[{"outcome":"synchronization_delay","deadline":2,"risk":"0.00","severity":"WARNING"},{"outcome":"healthy_match","deadline":2,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":2,"risk":"0.00","severity":"INFO"}]},{"limit":3,"total":"0.00","violations":1,"rows":[{"outcome":"synchronization_delay","deadline":3,"risk":"0.00","severity":"WARNING"},{"outcome":"healthy_match","deadline":3,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":3,"risk":"0.00","severity":"INFO"}]},{"limit":4,"total":"0.00","violations":1,"rows":[{"outcome":"synchronization_delay","deadline":4,"risk":"0.00","severity":"WARNING"},{"outcome":"healthy_match","deadline":4,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":4,"risk":"0.00","severity":"INFO"}]},{"limit":5,"total":"0.00","violations":1,"rows":[{"outcome":"synchronization_delay","deadline":5,"risk":"0.00","severity":"WARNING"},{"outcome":"healthy_match","deadline":5,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":5,"risk":"0.00","severity":"INFO"}]},{"limit":6,"total":"0.00","violations":0,"rows":[{"outcome":"healthy_match","deadline":6,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":6,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":6,"risk":"0.00","severity":"INFO"}]},{"limit":7,"total":"0.00","violations":0,"rows":[{"outcome":"healthy_match","deadline":7,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":7,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":7,"risk":"0.00","severity":"INFO"}]},{"limit":8,"total":"0.00","violations":0,"rows":[{"outcome":"healthy_match","deadline":8,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":8,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":8,"risk":"0.00","severity":"INFO"}]},{"limit":9,"total":"0.00","violations":0,"rows":[{"outcome":"healthy_match","deadline":9,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":9,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":9,"risk":"0.00","severity":"INFO"}]},{"limit":10,"total":"0.00","violations":0,"rows":[{"outcome":"healthy_match","deadline":10,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":10,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":10,"risk":"0.00","severity":"INFO"}]},{"limit":11,"total":"0.00","violations":0,"rows":[{"outcome":"healthy_match","deadline":11,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":11,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":11,"risk":"0.00","severity":"INFO"}]}]},"pending":{"available":true,"deals":[{"id":"5821","won":8,"amount":"184000.00","orders":[]},{"id":"5822","won":0,"amount":"50000.00","orders":[{"id":"order-5822","created":2,"amount":"50000.00"}]},{"id":"5823","won":0,"amount":"100000.00","orders":[{"id":"order-5823","created":2,"amount":"100000.00"}]}],"checks":[{"limit":1,"total":"184000.00","violations":3,"rows":[{"outcome":"missing_target","deadline":9,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"synchronization_delay","deadline":1,"risk":"0.00","severity":"WARNING"},{"outcome":"synchronization_delay","deadline":1,"risk":"0.00","severity":"WARNING"}]},{"limit":2,"total":"184000.00","violations":1,"rows":[{"outcome":"missing_target","deadline":10,"risk":"184000.00","severity":"CRITICAL"},{"outcome":"healthy_match","deadline":2,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":2,"risk":"0.00","severity":"INFO"}]},{"limit":3,"total":"0.00","violations":0,"rows":[{"outcome":"pending","deadline":11,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":3,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":3,"risk":"0.00","severity":"INFO"}]},{"limit":4,"total":"0.00","violations":0,"rows":[{"outcome":"pending","deadline":12,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":4,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":4,"risk":"0.00","severity":"INFO"}]},{"limit":5,"total":"0.00","violations":0,"rows":[{"outcome":"pending","deadline":13,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":5,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":5,"risk":"0.00","severity":"INFO"}]},{"limit":6,"total":"0.00","violations":0,"rows":[{"outcome":"pending","deadline":14,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":6,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":6,"risk":"0.00","severity":"INFO"}]},{"limit":7,"total":"0.00","violations":0,"rows":[{"outcome":"pending","deadline":15,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":7,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":7,"risk":"0.00","severity":"INFO"}]},{"limit":8,"total":"0.00","violations":0,"rows":[{"outcome":"pending","deadline":16,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":8,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":8,"risk":"0.00","severity":"INFO"}]},{"limit":9,"total":"0.00","violations":0,"rows":[{"outcome":"pending","deadline":17,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":9,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":9,"risk":"0.00","severity":"INFO"}]},{"limit":10,"total":"0.00","violations":0,"rows":[{"outcome":"pending","deadline":18,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":10,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":10,"risk":"0.00","severity":"INFO"}]},{"limit":11,"total":"0.00","violations":0,"rows":[{"outcome":"pending","deadline":19,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":11,"risk":"0.00","severity":"INFO"},{"outcome":"healthy_match","deadline":11,"risk":"0.00","severity":"INFO"}]}]},"outage":{"available":false,"deals":[],"checks":[]}}}</script>
+</body>
+</html>

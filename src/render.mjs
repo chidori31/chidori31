@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 
 import { guides } from './guides.mjs'
+import { deadlinesUrl } from './deadlines.mjs'
 
 const data = JSON.parse(readFileSync(new URL('./observations.json', import.meta.url), 'utf8'))
 const samples = JSON.parse(readFileSync(new URL('./samples.json', import.meta.url), 'utf8'))
@@ -143,7 +144,8 @@ export function render(lang, only = '') {
     t('What happens when 1C goes offline?', 'Что покажет сверка при сбое 1С?'),
     t('Follow three won Bitrix24 deals through a reconciliation, an outage and recovery. Each view is a snapshot from local REST and OData simulators with synthetic data.',
       'Проследите за тремя сделками Битрикс24 до сбоя 1С, во время него и после восстановления. Данные учебные. Результаты получены на локальном стенде с симуляторами REST и OData.'),
-    link(repo + '/SyncGuard/blob/main/' + t('README.en.md', 'README.md'), t('Run with Docker', 'Запуск в Docker'), 'button') + code('SyncGuard'),
+    link(deadlinesUrl(lang), t('Change the time limit', 'Изменить срок'), 'button') + code('SyncGuard'),
+    link(repo + '/SyncGuard/blob/main/' + t('README.en.md', 'README.md'), t('Run with Docker', 'Запуск в Docker')) + ' ' +
     link(repo + '/SyncGuard/blob/main/docs/images/missing-order.png', t('Inspect deal 5821', 'Разбор сделки 5821')),
     choices('checks', t('Reconciliation snapshots', 'Состояния сверки'), steps, id => {
       const check = data.checks[id]
@@ -367,7 +369,8 @@ export function render(lang, only = '') {
           `<li><a class="guide-step" href="#${scene}">${label} <span aria-hidden="true">↑</span></a><p>${explanation}</p></li>`))}
       </ol>
       <p class="lesson">${guide.lesson}</p>
-${only === 'buyer' ? link(cabinet + '#paid/pending', t('View the missing item', 'Открыть товар вне счёта')) : ''}
+${only === 'buyer' ? link(cabinet + '#paid/pending', t('View the missing item', 'Открыть товар вне счёта')) + ' ' +
+  link(site + '/buyer-cabinet/docs/' + t('quote-en.pdf', 'quote.pdf'), t('Open the full comparison sheet (PDF)', 'Лист сверки всей заявки (PDF)')) : ''}
 ${only === 'runbend' ? link(repo + '/runbend/pull/3', t('See how 12 seconds can beat 40 in a community example', 'Как 12 секунд могут дать больше, чем 40. Пример из PR')) : ''}
 ${only === 'syncguard' ? link(repo + '/SyncGuard/blob/main/' + t('README.en.md#try-the-rules-without-docker', 'README.md#сверка-без-docker'), t('Try seven checks in Python without Docker', 'Семь проверок на Python без Docker')) + ' ' +
   link(repo + '/SyncGuard/pull/2', t('See how the proposed JSON export handles an outage', 'Как в предложенном экспорте JSON отражается сбой 1С')) : ''}
