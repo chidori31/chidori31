@@ -23,7 +23,7 @@ Would the result hold? In the [next 11 comparable Vite runs](https://chidori31.g
 | [Buyer cabinet](https://github.com/chidori31/buyer-cabinet) | [Open the order](https://chidori31.github.io/buyer-cabinet/en/), search for `tee` and export the two matching rows as CSV. |
 | [Training](https://github.com/chidori31/training-booking-system) | [Cancel the only seat](https://chidori31.github.io/chidori31/training/#queue-promoted) and check who gets it when three people sign up. |
 | [CampusOps](https://github.com/chidori31/campusops-infrastructure-lab) | [Replay a rejected PATCH](https://chidori31.github.io/chidori31/campusops/#patch-conflict) and check whether either field changed after HTTP 409. |
-| [University News](https://github.com/chidori31/university-news-crossposter) | [Add one character](https://chidori31.github.io/chidori31/news/#draft-separate) and see when the editor moves a caption into a separate message. |
+| [University News](https://github.com/chidori31/university-news-crossposter) | [Preview your draft](https://chidori31.github.io/university-news-crossposter/#en) for Telegram, MAX and VK. See what [one extra character](https://chidori31.github.io/chidori31/news/#draft-separate) does to a caption. |
 | [VSM Training](https://github.com/chidori31/vsm-training-platform) | [Filter a training group](https://chidori31.github.io/chidori31/vsm/#roster-complete) to find which attempts an instructor can review. |
 
 The CI replay is a projection based on recorded timings. All other examples use synthetic data. Select a result in the [gallery](https://chidori31.github.io/chidori31/) to copy its direct link or save a PNG.

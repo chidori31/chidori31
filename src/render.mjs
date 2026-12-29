@@ -280,8 +280,9 @@ export function render(lang, only = '') {
     t('Can one character split a post?', 'Когда подпись станет сообщением?'),
     t('Change the attachment or the length of a workshop announcement. These are decisions made by the editor before any network request.',
       'Измените длину анонса мастерской или уберите фото. Посмотрите, как редактор подготовит текст для трёх площадок до отправки.'),
-    download('workshop.html', t('Offline report (RU)', 'Скачать отчёт')) + code('university-news-crossposter'),
-    link(repo + '/university-news-crossposter/blob/main/' + t('README.en.md','README.md'), t('Try the offline CLI', 'Проверить через CLI')),
+    link(site + '/university-news-crossposter/' + t('#en', ''), t('Preview your draft', 'Проверить свой текст'), 'button') + code('university-news-crossposter'),
+    `<a download href="${assets}workshop.html">${t('Offline report (RU)', 'Скачать отчёт')} ↓</a> · ` +
+      link(repo + '/university-news-crossposter/blob/main/' + t('README.en.md','README.md'), t('Try the offline CLI', 'Проверить через CLI')),
     choices('draft', t('Draft and attachment', 'Текст и вложение'), postModes, id => {
       const row = samples.drafts[id]
       const channels = [['Telegram', row.telegram], ['MAX', row.max], ['VK', row.vk]]

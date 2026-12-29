@@ -59,6 +59,8 @@ Send each `request` in [the snapshots](src/observations.json) to `PATCH /devices
 
 ## News drafts
 
+The [browser editor](https://chidori31.github.io/university-news-crossposter/) uses the Russian workshop by default. Keep one photo and choose **Скачать JSON**. The resulting `news-review/v1` file should match the second command below after JSON parsing. The [English editor](https://chidori31.github.io/university-news-crossposter/#en) starts with a translated draft, so its counts differ. The [browser tests](https://github.com/chidori31/university-news-crossposter/blob/db1883a0d715115dd7c5c077761ddaa3aea7202a/tests/editor.browser.mjs) compare exports with the Python implementation.
+
 Use [University News at 3df4db3](https://github.com/chidori31/university-news-crossposter/tree/3df4db323affcdc00f9f8c8de3a3aa0f6bb2e407). From the root of that repository, run the following with Python 3.12.
 
 ```sh

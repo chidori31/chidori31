@@ -80,7 +80,12 @@ function restore() {
   if (target?.classList.contains('screen')) {
     // On a narrow walkthrough the selected result may be a whole screen below its title.
     const compact = document.body.classList.contains('single') && matchMedia('(max-width: 880px)').matches
-    target.closest(compact ? '.lab' : '.project').scrollIntoView()
+    const start = target.closest(compact ? '.lab' : '.project')
+    // WebKit can repeat the native jump to the fragment after load. Give that
+    // target the same top inset as its controls, including wrapped headings.
+    const offset = target.getBoundingClientRect().top - start.getBoundingClientRect().top
+    target.style.scrollMarginTop = (offset + parseFloat(getComputedStyle(start).scrollMarginTop)) + 'px'
+    start.scrollIntoView()
   }
 }
 
@@ -92,13 +97,30 @@ for (const group of groups) {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
       event.preventDefault()
       select(group, link, true)
-      history.replaceState(null, '', link.hash)
       language.hash = link.hash
+      if (location.hash === link.hash) return
+      try {
+        history.replaceState(null, '', link.hash)
+      } catch (error) {
+        // A rate-limited address bar must not break the selected example.
+        // The share and language links above already contain the new target.
+        if (error.name !== 'SecurityError') throw error
+      }
     })
   }
 }
 restore()
 window.addEventListener('hashchange', restore)
+// Reopening the current step fires no hashchange. Its layout may have changed
+// since the reader last followed the link (for example after rotating a phone).
+for (const step of document.querySelectorAll('.guide-step')) {
+  step.addEventListener('click', event => {
+    if (step.hash !== location.hash || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    restore()
+  })
+}
 window.addEventListener('load', () => {
   // Fragment navigation may run after fonts have changed the layout.
   if (document.getElementById(location.hash.slice(1))?.classList.contains('screen')) restore()

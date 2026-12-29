@@ -140,6 +140,18 @@ test('omission, clearing, invalid null and duplicate serial have distinct outcom
   }
 })
 
+test('both news entry points open the matching editor and keep the original report', () => {
+  for (const lang of ['en', 'ru']) {
+    const url = 'https://chidori31.github.io/university-news-crossposter/' + (lang === 'en' ? '#en' : '')
+    for (const page of [render(lang), render(lang, 'news')]) {
+      assert.ok(page.includes(`class="button" href="${url}"`))
+      assert.match(page, /<a download href="[^"]*assets\/workshop\.html">/)
+    }
+    const profile = read(lang === 'en' ? '../README.md' : '../README.ru.md')
+    assert.ok(profile.includes(`](${url})`))
+  }
+})
+
 test('one additional HTML character changes the Telegram decision while VK depends on media', () => {
   const { text, photo, limit, separate } = samples.drafts
   for (const draft of [text, photo, limit, separate]) {

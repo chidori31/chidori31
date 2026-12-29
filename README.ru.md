@@ -23,7 +23,7 @@
 | [Кабинет покупателя](https://github.com/chidori31/buyer-cabinet) | [Открыть заявку](https://chidori31.github.io/buyer-cabinet/), найти `тройник` и выгрузить две найденные строки в CSV. |
 | [Training](https://github.com/chidori31/training-booking-system) | [Проследить за очередью](https://chidori31.github.io/chidori31/ru/training/#queue-promoted) из трёх участников и узнать, кому достанется единственное место после отмены. |
 | [CampusOps](https://github.com/chidori31/campusops-infrastructure-lab) | [Воспроизвести конфликт в PATCH](https://chidori31.github.io/chidori31/ru/campusops/#patch-conflict) и проверить, какие поля сохранились после ответа 409. |
-| [University News](https://github.com/chidori31/university-news-crossposter) | [Добавить один знак](https://chidori31.github.io/chidori31/ru/news/#draft-separate) и узнать, когда редактор вынесет подпись к фото в отдельное сообщение. |
+| [University News](https://github.com/chidori31/university-news-crossposter) | [Проверить свою новость](https://chidori31.github.io/university-news-crossposter/) для Telegram, MAX и VK. Узнать, как [один знак](https://chidori31.github.io/chidori31/ru/news/#draft-separate) меняет подпись к фото. |
 | [Тренажёр ВСМ](https://github.com/chidori31/vsm-training-platform) | [Показать только завершённые попытки](https://chidori31.github.io/chidori31/ru/vsm/#roster-complete) и проверить, какие решения может разобрать инструктор. |
 
 Для CI показан прогноз по записи реального запуска. В остальных примерах использованы учебные данные. В [демо](https://chidori31.github.io/chidori31/ru/) можно скопировать ссылку на выбранный результат или сохранить его в PNG.

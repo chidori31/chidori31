@@ -75,6 +75,29 @@ export async function checkSharing(chromium, channel) {
         }
       }
       assert.equal(downloads.size, 30)
+      // Allow the browser's own fragment jump to run, including after reload.
+      // The title and controls must remain visible above the requested result.
+      await page.goto(root + prefix + 'index.html#ci-win')
+      for (const refreshed of [false, true]) {
+        if (refreshed) await page.reload()
+        const top = await page.evaluate(async () => {
+          await document.fonts.ready
+          await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
+          return document.querySelector('#ci-win').closest('.project').getBoundingClientRect().top
+        })
+        assert.ok(top >= -2 && top < 100, 'project top ' + top)
+      }
+      // Some browsers can decline address updates. The language switch,
+      // download, share URL and walkthrough must still follow the selection.
+      await page.evaluate(() => {
+        history.replaceState = () => { throw new DOMException('Unavailable', 'SecurityError') }
+      })
+      await page.locator('#news [aria-controls="draft-limit"]').click()
+      assert.equal(await page.locator('#language').evaluate(a => a.hash), '#draft-limit')
+      assert.equal(await page.locator('#news .case-link').evaluate(a => a.hash), '#draft-limit')
+      assert.equal(await page.locator('#news .save-image').getAttribute('download'), 'draft-limit-' + lang + '.png')
+      await page.locator('#news .copy-link').click()
+      assert.equal(await page.evaluate(() => window.lastCopy), pageUrl(lang, 'news') + '#draft-limit')
     }
     assert.deepEqual(errors, [])
   } finally {
