@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CI and data checks · chidori31</title>
-  <meta name="description" content="Replay a Vite build, inspect a simulated 1C outage, compare delivery terms and export selected order lines. Four projects by chidori31.">
+  <meta name="description" content="Six examples by chidori31. Replay a Vite build, reconcile orders, compare contracts, export CSV, follow a waitlist and check API writes.">
   <link rel="canonical" href="https://chidori31.github.io/chidori31/">
   <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/">
   <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chidori31.github.io/chidori31/">
   <meta property="og:title" content="CI and data checks · chidori31">
-  <meta property="og:description" content="Replay a Vite build, inspect a simulated 1C outage, compare delivery terms and export selected order lines. Four projects by chidori31.">
+  <meta property="og:description" content="Six examples by chidori31. Replay a Vite build, reconcile orders, compare contracts, export CSV, follow a waitlist and check API writes.">
   <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/preview.png">
-  <meta property="og:image:alt" content="Runbend · SyncGuard · Document Intelligence · Buyer cabinet">
+  <meta property="og:image:alt" content="Runbend · SyncGuard · Document Intelligence · Buyer cabinet · Training · CampusOps">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f7f8fb">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -31,11 +31,13 @@
     <div class="intro">
       <h1>Developer tools<br>for <em>CI and data.</em></h1>
       <div class="index">
-        <p>Explore four projects in your browser. Switch between scenarios, check the results and follow the links to the code.</p>
+        <p>Explore six projects in your browser. Switch between scenarios, check the results and follow the links to the code.</p>
         <nav aria-label="Projects"><a href="#runbend"><span>01</span>Runbend</a>
 <a href="#syncguard"><span>02</span>SyncGuard</a>
 <a href="#documents"><span>03</span>Document Intelligence</a>
-<a href="#buyer"><span>04</span>Buyer cabinet</a></nav>
+<a href="#buyer"><span>04</span>Buyer cabinet</a>
+<a href="#training"><span>05</span>Training</a>
+<a href="#campusops"><span>06</span>CampusOps</a></nav>
       </div>
     </div>
     <section class="project" id="runbend" aria-labelledby="runbend-title">
@@ -285,6 +287,155 @@
         <div class="items"><div class="item"><div><b lang="ru">Тройник DN160/110 45°</b><small>Pending · 4 pcs</small></div><b>—</b></div></div>
         <div class="subtotal" data-summary><span>Priced subtotal</span><strong>—</strong></div>
           <p class="note">Four fittings have no confirmed price. Their CSV amount is blank.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+<section class="project" id="training" aria-labelledby="training-title">
+      <div class="copy">
+        <p class="project-label"><span>05</span> Training</p>
+        <h2 id="training-title">Who gets the last seat?</h2>
+        <p>Three people sign up for a one-seat class. Follow a cancellation, a confirmation and a new booking using snapshots from three synthetic accounts.</p>
+        <div class="actions"><a class="button" href="https://github.com/chidori31/training-booking-system/blob/main/README.en.md">Try in two windows <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/training-booking-system">Source <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">Next.js · TypeScript · PostgreSQL</p>
+        <div class="source"><a class="" href="https://github.com/chidori31/training-booking-system/blob/main/tests/booking.test.mjs">Ten simultaneous requests for one place <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="lab queue" data-replay>
+      <nav class="chooser" aria-label="Waitlist timeline">
+        <a href="#queue-full" aria-controls="queue-full">One seat</a>
+<a href="#queue-promoted" aria-controls="queue-promoted">A cancels</a>
+<a href="#queue-confirmed" aria-controls="queue-confirmed">B confirms</a>
+<a href="#queue-return" aria-controls="queue-return">A returns</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="queue-full">
+          <h3 class="mode">One seat</h3>
+          <div class="small-head"><span>Mobility · 09:00</span><span>Booked 1/1</span></div>
+        <table data-summary>
+          <caption class="sr">Waitlist after this step</caption>
+          <thead><tr><th>Member</th><th>Status</th><th>Position</th></tr></thead>
+          <tbody><tr><th scope="row">A</th><td class="CONFIRMED">Confirmed</td><td>—</td></tr>
+<tr><th scope="row">B</th><td class="WAITLISTED">Waiting</td><td>1</td></tr>
+<tr><th scope="row">C</th><td class="WAITLISTED">Waiting</td><td>2</td></tr></tbody>
+        </table>
+          <p class="note">A has confirmed the only seat. B signed up before C, so B is first in line.</p>
+        </div>
+<div class="screen" id="queue-promoted">
+          <h3 class="mode">A cancels</h3>
+          <div class="small-head"><span>Mobility · 09:00</span><span>Booked 1/1</span></div>
+        <table data-summary>
+          <caption class="sr">Waitlist after this step</caption>
+          <thead><tr><th>Member</th><th>Status</th><th>Position</th></tr></thead>
+          <tbody><tr><th scope="row">A</th><td class="unknown">No booking</td><td>—</td></tr>
+<tr><th scope="row">B</th><td class="RESERVED">Reserved</td><td>—</td></tr>
+<tr><th scope="row">C</th><td class="WAITLISTED">Waiting</td><td>1</td></tr></tbody>
+        </table>
+          <p class="note">The cancellation and the new reservation commit together. B gets the seat and C moves up.</p>
+        </div>
+<div class="screen" id="queue-confirmed">
+          <h3 class="mode">B confirms</h3>
+          <div class="small-head"><span>Mobility · 09:00</span><span>Booked 1/1</span></div>
+        <table data-summary>
+          <caption class="sr">Waitlist after this step</caption>
+          <thead><tr><th>Member</th><th>Status</th><th>Position</th></tr></thead>
+          <tbody><tr><th scope="row">A</th><td class="unknown">No booking</td><td>—</td></tr>
+<tr><th scope="row">B</th><td class="CONFIRMED">Confirmed</td><td>—</td></tr>
+<tr><th scope="row">C</th><td class="WAITLISTED">Waiting</td><td>1</td></tr></tbody>
+        </table>
+          <p class="note">A confirmation changes the booking status. The seat count stays at one.</p>
+        </div>
+<div class="screen" id="queue-return">
+          <h3 class="mode">A returns</h3>
+          <div class="small-head"><span>Mobility · 09:00</span><span>Booked 1/1</span></div>
+        <table data-summary>
+          <caption class="sr">Waitlist after this step</caption>
+          <thead><tr><th>Member</th><th>Status</th><th>Position</th></tr></thead>
+          <tbody><tr><th scope="row">A</th><td class="WAITLISTED">Waiting</td><td>2</td></tr>
+<tr><th scope="row">B</th><td class="CONFIRMED">Confirmed</td><td>—</td></tr>
+<tr><th scope="row">C</th><td class="WAITLISTED">Waiting</td><td>1</td></tr></tbody>
+        </table>
+          <p class="note">A signs up again and joins the back of the line. C keeps the first position.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+<section class="project" id="campusops" aria-labelledby="campusops-title">
+      <div class="copy">
+        <p class="project-label"><span>06</span> CampusOps</p>
+        <h2 id="campusops-title">Which changes survive a failed update?</h2>
+        <p>Each request starts with the same assigned laptop. Change one or two fields and inspect the next GET response from a local API test.</p>
+        <div class="actions"><a class="button" href="https://github.com/chidori31/campusops-infrastructure-lab/blob/main/tests/test_patch.py">Read the tests <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/campusops-infrastructure-lab">Source <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">Python · FastAPI · SQLAlchemy · PostgreSQL</p>
+        <div class="source"><a class="" href="https://github.com/chidori31/campusops-infrastructure-lab/blob/main/README.en.md">Run the isolated test stack <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="lab patch" data-replay>
+      <nav class="chooser" aria-label="Device update cases">
+        <a href="#patch-omit" aria-controls="patch-omit">Omit</a>
+<a href="#patch-clear" aria-controls="patch-clear">Clear owner</a>
+<a href="#patch-required" aria-controls="patch-required">Null status</a>
+<a href="#patch-conflict" aria-controls="patch-conflict">Duplicate</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="patch-omit">
+          <h3 class="mode">Omit</h3>
+          <div data-summary>
+          <div class="small-head"><span>PATCH /devices/{id}</span><b class="status healthy">HTTP 200</b></div>
+          <pre><code>{}</code></pre>
+          <table>
+            <caption class="sr">Stored values after the request</caption>
+            <thead><tr><th>Serial</th><th>Status</th><th>Owner</th></tr></thead>
+            <tbody><tr><th scope="row">LAB-PATCH</th><td>active</td><td>Assigned</td></tr></tbody>
+          </table>
+        </div>
+          <p class="note">An empty patch leaves the existing owner and serial number intact.</p>
+        </div>
+<div class="screen" id="patch-clear">
+          <h3 class="mode">Clear owner</h3>
+          <div data-summary>
+          <div class="small-head"><span>PATCH /devices/{id}</span><b class="status healthy">HTTP 200</b></div>
+          <pre><code>{
+  "owner_id": null
+}</code></pre>
+          <table>
+            <caption class="sr">Stored values after the request</caption>
+            <thead><tr><th>Serial</th><th>Status</th><th>Owner</th></tr></thead>
+            <tbody><tr><th scope="row">LAB-PATCH</th><td>active</td><td>None</td></tr></tbody>
+          </table>
+        </div>
+          <p class="note">The owner is optional. Passing null clears the assignment and leaves the other fields alone.</p>
+        </div>
+<div class="screen" id="patch-required">
+          <h3 class="mode">Null status</h3>
+          <div data-summary>
+          <div class="small-head"><span>PATCH /devices/{id}</span><b class="status">HTTP 422</b></div>
+          <pre><code>{
+  "status": null
+}</code></pre>
+          <table>
+            <caption class="sr">Stored values after the request</caption>
+            <thead><tr><th>Serial</th><th>Status</th><th>Owner</th></tr></thead>
+            <tbody><tr><th scope="row">LAB-PATCH</th><td>active</td><td>Assigned</td></tr></tbody>
+          </table>
+        </div>
+          <p class="note">Status is required. The API rejects null and keeps the original row.</p>
+        </div>
+<div class="screen" id="patch-conflict">
+          <h3 class="mode">Duplicate</h3>
+          <div data-summary>
+          <div class="small-head"><span>PATCH /devices/{id}</span><b class="status">HTTP 409</b></div>
+          <pre><code>{
+  "serial_number": "LAB-2",
+  "owner_id": null
+}</code></pre>
+          <table>
+            <caption class="sr">Stored values after the request</caption>
+            <thead><tr><th>Serial</th><th>Status</th><th>Owner</th></tr></thead>
+            <tbody><tr><th scope="row">LAB-PATCH</th><td>active</td><td>Assigned</td></tr></tbody>
+          </table>
+        </div>
+          <p class="note">Another device uses LAB-2. The database rejects the edit and the owner stays assigned.</p>
         </div>
       </div>
       <span class="sr" role="status"></span>

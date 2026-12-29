@@ -36,6 +36,18 @@ The exit codes shown are for `compare --require-consistent`. The rules only reco
 
 Use [the demo order at acc1e14](https://github.com/chidori31/buyer-cabinet/blob/acc1e14cc50f943ced41242081cc19e10a030fbb/order.json) in the default scenario. Search for `тройник`. The two rows have IDs 5 and 10. Only the first has a price. [The CSV](docs/assets/tees.csv) comes from `positionsCsv` after filtering. Its delimiter is a semicolon and its decimal separator is a comma.
 
+## Class waitlist
+
+Start [Training at 5ac28e4](https://github.com/chidori31/training-booking-system/tree/5ac28e4dbea2cd0036a40556062339fb0d6f6ddd) with its [demo stack](https://github.com/chidori31/training-booking-system/blob/5ac28e4dbea2cd0036a40556062339fb0d6f6ddd/README.en.md). Use three separate sessions for fictional participants A, B and C. For the one-seat class, let A sign up and confirm, then let B and C join in that order. Record the three views together. Repeat the observation after A cancels, B confirms and A rejoins.
+
+The snapshots come from `upcomingWorkouts` after each group of `changeBooking` calls on PostgreSQL 16. The three entries in each `participants` array are in A/B/C order. Each pair is the current status and position, with `null` for an absent value. The portfolio combines three test users' views for teaching. Each actual dashboard displays just its own status and position.
+
+## Device updates
+
+Use the isolated [CampusOps tests at 0a68efb](https://github.com/chidori31/campusops-infrastructure-lab/blob/0a68efbfc50aaeec63179d44190d3f6a52aed403/tests/test_patch.py). The starting laptop has serial `LAB-PATCH`, status `active` and an assigned employee. A second device has serial `LAB-2`. Start each case from that same state.
+
+Send each `request` in [the snapshots](src/observations.json) to `PATCH /devices/{id}` using FastAPI TestClient with PostgreSQL 18. Read the stored row with `GET /devices/{id}` after each response, including failures. `code` is the HTTP status from PATCH. `serial`, `status` and `assigned` describe the subsequent GET. The employee identifier is represented only by whether it still matches.
+
 ## Local development
 
 Use Node.js 22+ and run `node src/build.mjs` followed by `node --test src/examples.test.mjs`. The build reads the checked-in snapshots and writes both HTML pages. Serve `docs` with `python -m http.server 8000 --bind 127.0.0.1 --directory docs`. No dependencies are required. The font files are Golos Text under the [SIL Open Font License](docs/assets/FONT-LICENSE.txt).

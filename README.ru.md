@@ -2,7 +2,7 @@
 
 Пишу на Python и TypeScript. Разбираюсь, где тормозит CI, почему пропадают заказы и как проверить расхождения в документах.
 
-[**Попробовать все четыре проекта →**](https://chidori31.github.io/chidori31/ru/) · [Данные и методика](https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md) · [English](https://github.com/chidori31)
+[**Попробовать шесть примеров в браузере →**](https://chidori31.github.io/chidori31/ru/) · [Данные и методика](https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md) · [English](https://github.com/chidori31)
 
 ### [Runbend](https://github.com/chidori31/runbend) · Какую задачу CI ускорить первой?
 
@@ -19,7 +19,9 @@
 | [SyncGuard](https://github.com/chidori31/SyncGuard) | [Воспроизвести сбой 1С](https://chidori31.github.io/chidori31/ru/#checks-outage) и проверить, почему два расхождения со сделками Битрикс24 остаются открытыми. |
 | [Document Intelligence](https://github.com/chidori31/document-intelligence) | [Сравнить договор с приложением](https://chidori31.github.io/chidori31/ru/#terms-conflict) и найти строки, где указаны 10 и 15 рабочих дней. |
 | [Кабинет покупателя](https://github.com/chidori31/buyer-cabinet) | [Открыть заявку](https://chidori31.github.io/buyer-cabinet/), найти `тройник` и выгрузить две найденные строки в CSV. |
+| [Training](https://github.com/chidori31/training-booking-system) | [Проследить за очередью](https://chidori31.github.io/chidori31/ru/#queue-promoted) из трёх участников и узнать, кому достанется единственное место после отмены. |
+| [CampusOps](https://github.com/chidori31/campusops-infrastructure-lab) | [Воспроизвести конфликт в PATCH](https://chidori31.github.io/chidori31/ru/#patch-conflict) и проверить, какие поля сохранились после ответа 409. |
 
-Для заказов и документов использованы учебные данные. Для CI показан прогноз по записи реального запуска.
+Для CI показан прогноз по записи реального запуска. В остальных примерах использованы учебные данные.
 
 Если инструмент ошибся, откройте issue в репозитории проекта. Приложите небольшой обезличенный пример и ожидаемый результат.

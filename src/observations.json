@@ -224,5 +224,120 @@
       null,
       null
     ]
-  ]
+  ],
+  "queue": {
+    "full": {
+      "capacity": 1,
+      "occupied": 1,
+      "waiting": 2,
+      "participants": [
+        [
+          "CONFIRMED",
+          null
+        ],
+        [
+          "WAITLISTED",
+          1
+        ],
+        [
+          "WAITLISTED",
+          2
+        ]
+      ]
+    },
+    "promoted": {
+      "capacity": 1,
+      "occupied": 1,
+      "waiting": 1,
+      "participants": [
+        [
+          null,
+          null
+        ],
+        [
+          "RESERVED",
+          null
+        ],
+        [
+          "WAITLISTED",
+          1
+        ]
+      ]
+    },
+    "confirmed": {
+      "capacity": 1,
+      "occupied": 1,
+      "waiting": 1,
+      "participants": [
+        [
+          null,
+          null
+        ],
+        [
+          "CONFIRMED",
+          null
+        ],
+        [
+          "WAITLISTED",
+          1
+        ]
+      ]
+    },
+    "return": {
+      "capacity": 1,
+      "occupied": 1,
+      "waiting": 2,
+      "participants": [
+        [
+          "WAITLISTED",
+          2
+        ],
+        [
+          "CONFIRMED",
+          null
+        ],
+        [
+          "WAITLISTED",
+          1
+        ]
+      ]
+    }
+  },
+  "patch": {
+    "omit": {
+      "request": {},
+      "code": 200,
+      "assigned": true,
+      "serial": "LAB-PATCH",
+      "status": "active"
+    },
+    "clear": {
+      "request": {
+        "owner_id": null
+      },
+      "code": 200,
+      "assigned": false,
+      "serial": "LAB-PATCH",
+      "status": "active"
+    },
+    "required": {
+      "request": {
+        "status": null
+      },
+      "code": 422,
+      "assigned": true,
+      "serial": "LAB-PATCH",
+      "status": "active"
+    },
+    "conflict": {
+      "request": {
+        "serial_number": "LAB-2",
+        "owner_id": null
+      },
+      "code": 409,
+      "assigned": true,
+      "serial": "LAB-PATCH",
+      "status": "active"
+    }
+  }
 }

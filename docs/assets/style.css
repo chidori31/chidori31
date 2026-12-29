@@ -160,6 +160,23 @@ thead th { font-size: .79rem; padding: 0 0 6px; color: var(--muted) }
 tbody tr { border-top: 1px solid #e1e4eb }
 .missing_target, .wrong_amount { color: #a53409 }
 .checks .note { margin-top: 0 }
+.queue table { margin-top: 20px }
+.queue .note, .patch .note { margin-top: 4px }
+.queue .CONFIRMED, .queue .RESERVED { color: #027352 }
+.queue .WAITLISTED { color: #83470b }
+.queue .chooser, .patch .chooser { display: grid; grid-template-columns: repeat(2, 1fr) }
+.patch pre {
+  margin: 16px 0;
+  padding: 14px;
+  font: .85rem/1.48 var(--mono);
+  min-height: calc(5.92em + 28px);
+  border-radius: 9px;
+  color: #ebf1ff;
+  background: #141b30;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.patch code { font: inherit }
 .ci { color: #fbfcff; background: #141b30; border-color: #141b30 }
 .ci .chooser { background: #262f47 }
 .ci .chooser a { color: #e8edfc }
@@ -255,6 +272,7 @@ footer .mark { transform: scale(.8) }
   footer { font-size: .8rem; gap: 13px 20px }
 }
 @media (max-width: 385px) {
+  .patch pre { font-size: .75rem; padding: 9px }
   .wrap { width: calc(100% - 28px) }
   .brand { gap: 4px; font-size: 1rem }
   .github { border: 0; padding: 8px 0 }

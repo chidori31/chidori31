@@ -62,6 +62,38 @@ test('the two matching order lines keep the unpriced amount blank', () => {
   assert.equal(last, '')
 })
 
+test('one class seat stays occupied while the queue advances in order', () => {
+  const { full, promoted, confirmed, return: returning } = data.queue
+  for (const state of Object.values(data.queue)) {
+    const active = state.participants.filter(([status]) => status === 'CONFIRMED' || status === 'RESERVED')
+    const waiting = state.participants.filter(([status]) => status === 'WAITLISTED')
+    assert.equal(active.length, state.occupied)
+    assert.equal(state.occupied, 1)
+    assert.equal(state.capacity, 1)
+    assert.equal(waiting.length, state.waiting)
+    assert.deepEqual(waiting.map(([, p]) => p).sort(), waiting.map((_, i) => i + 1))
+  }
+  assert.deepEqual(full.participants[1], ['WAITLISTED', 1])
+  assert.deepEqual(promoted.participants, [[null, null], ['RESERVED', null], ['WAITLISTED', 1]])
+  assert.deepEqual(confirmed.participants[1], ['CONFIRMED', null])
+  assert.deepEqual(returning.participants[0], ['WAITLISTED', 2])
+  assert.deepEqual(returning.participants[2], ['WAITLISTED', 1])
+})
+
+test('omission, clearing, invalid null and duplicate serial have distinct outcomes', () => {
+  const { omit, clear, required, conflict } = data.patch
+  assert.deepEqual(omit.request, {})
+  assert.deepEqual(clear.request, { owner_id: null })
+  assert.deepEqual(required.request, { status: null })
+  assert.deepEqual(conflict.request, { serial_number: 'LAB-2', owner_id: null })
+  assert.deepEqual([omit, clear, required, conflict].map(r => r.code), [200, 200, 422, 409])
+  for (const result of [omit, clear, required, conflict]) {
+    assert.equal(result.assigned, result !== clear)
+    assert.equal(result.serial, 'LAB-PATCH')
+    assert.equal(result.status, 'active')
+  }
+})
+
 for (const [lang, file] of [['en', 'index.html'], ['ru', 'ru/index.html']]) {
   test(`${lang} page is up to date and all local targets exist`, () => {
     const built = read('../docs/' + file)
@@ -69,7 +101,7 @@ for (const [lang, file] of [['en', 'index.html'], ['ru', 'ru/index.html']]) {
     const ids = [...built.matchAll(/ id="([^"]+)"/g)].map(match => match[1])
     assert.equal(ids.length, new Set(ids).size)
     const keys = [...built.matchAll(/ aria-controls="([^"]+)"/g)].map(match => match[1])
-    assert.equal(keys.length, 14)
+    assert.equal(keys.length, 22)
     for (const key of keys) assert.ok(ids.includes(key), key)
     const from = new URL(file, publicDir)
     for (const [, target] of built.matchAll(/\b(?:href|src)="([^"]+)"/g)) {

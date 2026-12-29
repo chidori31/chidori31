@@ -23,14 +23,16 @@ export function render(lang) {
   const sec = t('s', ' с')
   const title = t('CI and data checks', 'Проверка CI и данных')
   const description = t(
-    'Replay a Vite build, inspect a simulated 1C outage, compare delivery terms and export selected order lines. Four projects by chidori31.',
-    'Разберите сборку Vite, проверьте сбой 1С на учебных данных, сравните сроки поставки и скачайте часть заявки. Четыре проекта chidori31.'
+    'Six examples by chidori31. Replay a Vite build, reconcile orders, compare contracts, export CSV, follow a waitlist and check API writes.',
+    'Шесть примеров chidori31. Разберите сборку Vite, сверьте заказы, сравните сроки, выгрузите CSV, проследите за очередью и проверьте запись через API.'
   )
   const projects = [
     ['runbend', 'Runbend', t('CI timings', 'Время сборки')],
     ['syncguard', 'SyncGuard', t('Order reconciliation', 'Сверка заказов')],
     ['documents', 'Document Intelligence', t('Source lines', 'Строки документа')],
     ['buyer', t('Buyer cabinet', 'Кабинет покупателя'), t('CSV export', 'Выгрузка CSV')],
+    ['training', 'Training', t('Waitlist', 'Очередь')],
+    ['campusops', 'CampusOps', t('Updates', 'Обновления')],
   ]
   const project = (index, tech, question, text, buttons, proof, demo) => {
     const [id, name] = projects[index]
@@ -171,6 +173,62 @@ export function render(lang) {
         <div class="subtotal" data-summary><span>${t('Priced subtotal', 'По подобранным')}</span><strong>${total ? money(total / 100) : '—'}</strong></div>`
     }))
 
+  const queueStates = [
+    ['full', t('One seat', 'Одно место'), t('A has confirmed the only seat. B signed up before C, so B is first in line.', 'Участник A подтвердил единственное место. B записался раньше C и стоит первым в очереди.')],
+    ['promoted', t('A cancels', 'A отменяет'), t('The cancellation and the new reservation commit together. B gets the seat and C moves up.', 'Отмена и передача места проходят в одной транзакции. Место достаётся B, а C становится первым в очереди.')],
+    ['confirmed', t('B confirms', 'B подтверждает'), t('A confirmation changes the booking status. The seat count stays at one.', 'B подтвердил участие. Количество занятых мест осталось прежним.')],
+    ['return', t('A returns', 'A вернулся'), t('A signs up again and joins the back of the line. C keeps the first position.', 'A записался повторно и встал в конец очереди. Теперь C получит место первым.')],
+  ]
+  const booking = repo + '/training-booking-system'
+  const training = project(4, 'Next.js · TypeScript · PostgreSQL',
+    t('Who gets the last seat?', 'Кому достанется место?'),
+    t('Three people sign up for a one-seat class. Follow a cancellation, a confirmation and a new booking using snapshots from three synthetic accounts.',
+      'Три человека записываются на занятие с одним местом. Проследите за отменой, подтверждением и новой записью на примере трёх тестовых аккаунтов.'),
+    link(booking + '/blob/main/' + t('README.en.md', 'README.md'), t('Try in two windows', 'Демо в двух окнах'), 'button') + code('training-booking-system'),
+    link(booking + '/blob/main/tests/booking.test.mjs', t('Ten simultaneous requests for one place', 'Тест с десятью заявками на одно место')),
+    choices('queue', t('Waitlist timeline', 'Изменения очереди'), queueStates, id => {
+      const state = data.queue[id]
+      const labels = {
+        RESERVED: t('Reserved', 'Место получено'),
+        CONFIRMED: t('Confirmed', 'Подтверждено'),
+        WAITLISTED: t('Waiting', 'В очереди'),
+      }
+      return `<div class="small-head"><span>${t('Mobility', 'Мобильность')} · 09:00</span><span>${t('Booked', 'Занято')} ${state.occupied}/${state.capacity}</span></div>
+        <table data-summary>
+          <caption class="sr">${t('Waitlist after this step', 'Очередь после действия')}</caption>
+          <thead><tr><th>${t('Member', 'Участник')}</th><th>${t('Status', 'Статус')}</th><th>${t('Position', 'В очереди')}</th></tr></thead>
+          <tbody>${lines(state.participants.map(([status, position], i) =>
+            `<tr><th scope="row">${['A', 'B', 'C'][i]}</th><td class="${status ?? 'unknown'}">${labels[status] ?? t('No booking', 'Нет записи')}</td><td>${position ?? '—'}</td></tr>`))}</tbody>
+        </table>`
+    }))
+
+  const patchStates = [
+    ['omit', t('Omit', 'Пропуск'), t('An empty patch leaves the existing owner and serial number intact.', 'Пустой запрос оставил владельца и серийный номер без изменений.')],
+    ['clear', t('Clear owner', 'Снять привязку'), t('The owner is optional. Passing null clears the assignment and leaves the other fields alone.', 'Устройство может не иметь владельца. Значение null снимает привязку, остальные поля сохраняются.')],
+    ['required', t('Null status', 'Статус null'), t('Status is required. The API rejects null and keeps the original row.', 'Статус обязателен. API отклоняет null и сохраняет прежнюю запись.')],
+    ['conflict', t('Duplicate', 'Дубликат'), t('Another device uses LAB-2. The database rejects the edit and the owner stays assigned.', 'Номер LAB-2 уже занят. База отклоняет изменение, и привязка к владельцу сохраняется.')],
+  ]
+  const lab = repo + '/campusops-infrastructure-lab'
+  const campus = project(5, 'Python · FastAPI · SQLAlchemy · PostgreSQL',
+    t('Which changes survive a failed update?', 'Что сохранится после ошибки?'),
+    t('Each request starts with the same assigned laptop. Change one or two fields and inspect the next GET response from a local API test.',
+      'Перед каждым запросом ноутбук закреплён за сотрудником. Измените одно или два поля и проверьте ответ следующего GET на локальном стенде.'),
+    link(lab + '/blob/main/tests/test_patch.py', t('Read the tests', 'Посмотреть тесты'), 'button') + code('campusops-infrastructure-lab'),
+    link(lab + '/blob/main/' + t('README.en.md', 'README.md'), t('Run the isolated test stack', 'Поднять тестовый стенд')),
+    choices('patch', t('Device update cases', 'Изменение устройства'), patchStates, id => {
+      const result = data.patch[id]
+      const body = JSON.stringify(result.request, null, 2).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+      return `<div data-summary>
+          <div class="small-head"><span>PATCH /devices/{id}</span><b class="status${result.code === 200 ? ' healthy' : ''}">HTTP ${result.code}</b></div>
+          <pre><code>${body}</code></pre>
+          <table>
+            <caption class="sr">${t('Stored values after the request', 'Значения после запроса')}</caption>
+            <thead><tr><th>${t('Serial', 'Номер')}</th><th>${t('Status', 'Статус')}</th><th>${t('Owner', 'Владелец')}</th></tr></thead>
+            <tbody><tr><th scope="row">${result.serial}</th><td>${result.status}</td><td>${result.assigned ? t('Assigned', 'Назначен') : t('None', 'Нет')}</td></tr></tbody>
+          </table>
+        </div>`
+    }))
+
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -186,7 +244,7 @@ export function render(lang) {
   <meta property="og:title" content="${title} · chidori31">
   <meta property="og:description" content="${description}">
   <meta property="og:image" content="${base}assets/preview.png">
-  <meta property="og:image:alt" content="Runbend · SyncGuard · Document Intelligence · Buyer cabinet">
+  <meta property="og:image:alt" content="Runbend · SyncGuard · Document Intelligence · Buyer cabinet · Training · CampusOps">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f7f8fb">
   <link rel="icon" href="${assets}icon.svg" type="image/svg+xml">
@@ -204,12 +262,12 @@ export function render(lang) {
     <div class="intro">
       <h1>${t('Developer tools<br>for <em>CI and data.</em>', 'Инструменты<br>для <em>CI и данных.</em>')}</h1>
       <div class="index">
-        <p>${t('Explore four projects in your browser. Switch between scenarios, check the results and follow the links to the code.', 'Сравните результаты разных сценариев и откройте код проекта. Все четыре примера работают в браузере.')}</p>
+        <p>${t('Explore six projects in your browser. Switch between scenarios, check the results and follow the links to the code.', 'Сравните результаты разных сценариев и откройте код проекта. Все шесть примеров работают в браузере.')}</p>
         <nav aria-label="${t('Projects', 'Проекты')}">${lines(projects.map(([id, name], i) =>
           `<a href="#${id}"><span>0${i + 1}</span>${name}</a>`))}</nav>
       </div>
     </div>
-    ${lines([run, sync, documents, buyer])}
+    ${lines([run, sync, documents, buyer, training, campus])}
   </main>
   <footer class="wrap">
     <a class="brand" href="#top">${mark}chidori31</a>
