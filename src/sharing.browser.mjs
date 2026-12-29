@@ -10,11 +10,11 @@ const types = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 't
 
 export async function checkSharing(chromium, channel) {
   const browser = await chromium.launch({ channel })
-  // Downloads need a shared origin. Only the two indexes and their assets are served.
+  // Downloads need a shared origin. Only the indexes, Runbend guides and their assets are served.
   const server = createServer(async (req, res) => {
     try {
       const path = new URL(req.url, 'http://127.0.0.1').pathname.slice(1)
-      const valid = /^(?:(?:ru\/)?index\.html|assets\/(?:cards\/)?[a-z0-9_-]+\.(?:png|svg|js|css|woff2))$/
+      const valid = /^(?:(?:ru\/)?(?:runbend\/)?index\.html|assets\/(?:cards\/)?[a-z0-9_-]+\.(?:png|svg|js|css|woff2))$/
       if (req.method !== 'GET' || !valid.test(path)) throw new Error('Unlisted asset')
       const content = await readFile(new URL(path, pages))
       res.writeHead(200, { 'Content-Type': types[path.split('.').pop()], 'Content-Length': content.length })
@@ -98,6 +98,32 @@ export async function checkSharing(chromium, channel) {
       assert.equal(await page.locator('#news .save-image').getAttribute('download'), 'draft-limit-' + lang + '.png')
       await page.locator('#news .copy-link').click()
       assert.equal(await page.evaluate(() => window.lastCopy), pageUrl(lang, 'news') + '#draft-limit')
+
+      // Inactive examples above the terminal collapse as the page starts.
+      // Direct links should still expose the commands on a narrow phone.
+      const size = page.viewportSize()
+      await page.setViewportSize({ width: 320, height: 800 })
+      await page.goto(root + prefix + 'runbend/index.html#cli')
+      const top = await page.evaluate(async () => {
+        await document.fonts.ready
+        await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
+        return document.querySelector('#cli-heading').getBoundingClientRect().top
+      })
+      assert.ok(top >= 0 && top < 200, 'terminal heading ' + top)
+      assert.equal(await page.locator('#language').evaluate(a => a.hash), '#cli')
+      const commands = await page.locator('#cli .snippet').all()
+      assert.equal(commands.length, 2)
+      for (const snippet of commands) {
+        const expected = await snippet.locator('code').textContent()
+        const copy = snippet.locator('button')
+        await copy.press('Enter')
+        assert.equal(await page.evaluate(() => window.lastCopy), expected)
+        await page.evaluate(() => { window.deny = true })
+        await copy.click()
+        assert.equal(await page.evaluate(() => getSelection().toString()), expected)
+        await page.evaluate(() => { window.deny = false })
+      }
+      await page.setViewportSize(size)
     }
     assert.deepEqual(errors, [])
   } finally {

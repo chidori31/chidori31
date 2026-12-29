@@ -331,6 +331,34 @@ export function render(lang, only = '') {
   const card = only ? image(only, lang) : 'preview.png'
   const alt = only ? description : projects.map(([,name]) => name).join(' · ')
   const heading = only ? selected[1] + ' · ' + selected[2] : title
+  const cli = only === 'runbend' ? `
+    <section class="terminal" id="cli" aria-labelledby="cli-heading">
+      <div>
+        <h2 id="cli-heading">${t('Try it offline', 'Проверить без сети')}</h2>
+        <p>${t('Download', 'Скачайте')} <a href="${repo}/runbend/releases/download/v0.3.0/runbend.mjs" lang="en">runbend.mjs</a>${t(' and run either command from that folder with Node.js 22.18 or later. Each demo includes its own Vite data.', ' и выполните любую команду в папке с файлом. Нужен Node.js 22.18 или новее. Данные Vite уже внутри.')}</p>
+        <h3>${t('Two plans on one run', 'Два плана на одном запуске')}</h3>
+        <div class="snippet">
+          <code data-command><span>node runbend.mjs</span> <span>--demo</span> <span>--step</span> <span>"Test serve"</span> <span>--vs</span> <span>--target</span> 4m</code>
+          <button type="button" data-copy-command hidden aria-label="${t('Copy the comparison command', 'Копировать команду сравнения')}">${t('Copy', 'Копировать')}</button>
+        </div>
+        <h3>${t('The same step on 11 runs', 'Один шаг в 11 запусках')}</h3>
+        <div class="snippet">
+          <code data-command><span>node runbend.mjs</span> <span>--series</span> <span>--demo</span> <span>--step</span> <span>"Test serve"</span></code>
+          <button type="button" data-copy-command hidden aria-label="${t('Copy the series command', 'Копировать команду для серии')}">${t('Copy', 'Копировать')}</button>
+        </div>
+        <p class="copy-feedback" role="status"></p>
+        <p>${t('In the first case, plan B would finish 85 seconds sooner than A. In the next 11 runs, halving the step would save 31–46 seconds on each run.', 'В первом примере план B выигрывает у плана A 85 секунд. В следующих 11 запусках ускорение шага вдвое дало бы от 31 до 46 секунд экономии каждый раз.')}</p>
+      </div>
+      <figure>
+        <a href="${assets}runbend-cli.png"><img src="${assets}runbend-cli.png" width="1152" height="805" loading="lazy" alt="${t('Enlarge the CLI output. Plan A finishes in 5:25 and plan B in 4:00.', 'Увеличить вывод CLI. План A даёт 5:25, план B даёт 4:00.')}"></a>
+        <figcaption>
+          <a href="${assets}runbend-cli-series.png">${t('11-run output', 'Таблица 11 запусков')}</a>
+          <a href="${assets}runbend-cli.gif">${t('Both commands · GIF, 18s', 'Обе команды · GIF, 18 с')}</a>
+          ${link(repo + '/runbend/blob/v0.3.0/docs/cli.md', t('CLI guide', 'Инструкция'))}
+        </figcaption>
+      </figure>
+    </section>` : ''
+
   const story = guide ? `
     <section class="walkthrough" aria-labelledby="try">
       <h2 id="try">${t('Try it in two steps', 'Как проверить')}</h2>
@@ -344,7 +372,7 @@ ${only === 'runbend' ? link(repo + '/runbend/pull/3', t('See how 12 seconds can 
 ${only === 'syncguard' ? link(repo + '/SyncGuard/blob/main/' + t('README.en.md#try-the-rules-without-docker', 'README.md#сверка-без-docker'), t('Try seven checks in Python without Docker', 'Семь проверок на Python без Docker')) + ' ' +
   link(repo + '/SyncGuard/pull/2', t('See how the proposed JSON export handles an outage', 'Как в предложенном экспорте JSON отражается сбой 1С')) : ''}
 ${only === 'documents' ? link(di + t('README.en.md#compare-a-specific-pair', 'README.md#как-выбрать-документы-для-сравнения'), t('Compare the contract with a revised annex', 'Сравнить договор с новой редакцией приложения')) : ''}
-    </section>
+    </section>${cli}
     <nav class="related" aria-label="${t('More projects','Другие проекты')}">
       <a href="../">← ${t('All projects', 'Все проекты')}</a>
       <a href="../${next[0]}/">${next[1]} →</a>

@@ -24,6 +24,31 @@ The figure shows three of the nine timed jobs. Each row in [the data](src/observ
 
 The [next 11 Vite runs](https://chidori31.github.io/runbend/series/) share the reference workflow's nine timed jobs and dependency edges. Their median projected saving for halving the macOS job was 52 seconds. Halving the exact `Test serve` step across all six jobs saved a projected 31–46 seconds on each run. See the [complete selection window, normalized snapshots and independent timing checks](https://github.com/chidori31/runbend/tree/ec02baf/docs/series).
 
+### Replay two examples offline
+
+Download [the v0.3.0 CLI](https://github.com/chidori31/runbend/releases/download/v0.3.0/runbend.mjs) and run either command from that folder with Node.js 22.18 or newer. The first example compares two possible changes to the original Vite run. The second applies one change to the next 11 comparable runs. Both datasets are inside the file.
+
+```sh
+node runbend.mjs --demo --step "Test serve" --vs --target 4m
+node runbend.mjs --series --demo --step "Test serve"
+```
+
+[Two plans](docs/assets/runbend-cli.png) · [Results for 11 runs](docs/assets/runbend-cli-series.png) · [18-second GIF](docs/assets/runbend-cli.gif)
+
+The previews render the CLI output with added highlighting. The GIF animates the commands being entered. It does not measure execution time.
+
+### What if the runner never starts?
+
+[Runbend's own build](https://github.com/chidori31/runbend/actions/runs/52544963177/attempts/1) spent 902 seconds waiting for a macOS runner. Its timestamped job had no runner and no steps. Three other jobs ran for 26, 26 and 11 seconds. The 63 seconds of work overlap with the wait.
+
+From a checkout of [v0.3.0](https://github.com/chidori31/runbend/tree/v0.3.0), after building, try the [trimmed job timings](https://github.com/chidori31/runbend/blob/v0.3.0/examples/cancelled-before-start.json).
+
+```sh
+node dist/runbend.mjs examples/cancelled-before-start.json --job 162572162547 --percent 50
+```
+
+The projection stays at **15:02**. The cancelled job is held at its recorded finish, with zero work available to cut. See [the import rule and its limits](https://github.com/chidori31/runbend/blob/v0.3.0/docs/cli.md#when-a-cancelled-job-never-got-a-runner).
+
 ## Reconciliation
 
 Follow the [SyncGuard walkthrough at e93f04e](https://github.com/chidori31/SyncGuard/blob/e93f04eacef121bdcb9da89e8e8e1f9da361e0a7/README.en.md) on a fresh demo database. Run `baseline`, `outage`, then `healthy` in that order. The API responses provide the run status, number of checked entities, open incidents and amount at risk. Each observation row contains a deal ID, deal amount, order amount and outcome. With HTTP 503 there are no new observations. The view retains the previous deal amounts for context.
@@ -107,7 +132,7 @@ node --test src/examples.test.mjs
 
 Pass `'msedge'` as a second argument to use an installed Edge browser. The tool opens local HTML with networking disabled. It renders the same panels used in the walkthroughs and checks that they fit the 1200 × 630 frame.
 
-To check link copying and saved images on a temporary loopback server, run the following with the same Playwright installation. The check provides a test clipboard and leaves the system clipboard untouched.
+To check link copying, saved images and both terminal commands on a temporary loopback server, run the following with the same Playwright installation. The check provides a test clipboard and leaves the system clipboard untouched.
 
 ```sh
 node --input-type=module -e "import { checkSharing } from './src/sharing.browser.mjs'; import { chromium } from 'playwright'; await checkSharing(chromium)"

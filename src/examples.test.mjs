@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import test from 'node:test'
-import { render } from './render.mjs'
+import { pageUrl, render } from './render.mjs'
 import { titles } from './cards.mjs'
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8')
@@ -348,4 +348,35 @@ test('standalone guides link to a reviewed example for further reading', () => {
     assert.match(render(lang, 'syncguard'), /SyncGuard\/blob\/main\/README(?:\.en)?\.md#(?:try-the-rules-without-docker|сверка-без-docker)"/)
     assert.match(render(lang, 'documents'), /release\/document-intelligence\/README(?:\.en)?\.md#(?:compare-a-specific-pair|как-выбрать-документы-для-сравнения)"/)
   }
+})
+
+test('the offline CLI walkthrough has two exact commands, a versioned download and static previews', () => {
+  const commands = [
+    'node runbend.mjs --demo --step "Test serve" --vs --target 4m',
+    'node runbend.mjs --series --demo --step "Test serve"'
+  ]
+  for (const lang of ['en', 'ru']) {
+    const html = render(lang, 'runbend')
+    assert.ok(html.includes('id="cli"'))
+    assert.ok(html.includes('https://github.com/chidori31/runbend/releases/download/v0.3.0/runbend.mjs'))
+    const snippets = [...html.matchAll(/<code data-command>(.*?)<\/code>/g)]
+    assert.deepEqual(snippets.map(m => m[1].replace(/<\/?span>/g, '')), commands)
+    assert.equal((html.match(/data-copy-command hidden/g) || []).length, 2)
+    assert.ok(html.includes('assets/runbend-cli.png"'))
+    assert.ok(html.includes('assets/runbend-cli.gif"'))
+    assert.ok(html.includes('assets/runbend-cli-series.png"'))
+    assert.ok(!render(lang).includes('data-copy-command'))
+    assert.ok(!render(lang, 'syncguard').includes('data-copy-command'))
+    const profile = read(lang === 'en' ? '../README.md' : '../README.ru.md')
+    assert.ok(profile.includes(pageUrl(lang, 'runbend') + '#cli'))
+    assert.ok(profile.includes('https://github.com/chidori31/runbend/pull/5'))
+  }
+  for (const name of ['runbend-cli.png', 'runbend-cli-series.png']) {
+    const png = readFileSync(new URL('assets/' + name, publicDir))
+    assert.equal(png.toString('ascii', 1, 4), 'PNG')
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1152, 805])
+  }
+  const gif = readFileSync(new URL('assets/runbend-cli.gif', publicDir))
+  assert.equal(gif.toString('ascii', 0, 6), 'GIF89a')
+  assert.deepEqual([gif.readUInt16LE(6), gif.readUInt16LE(8)], [1152, 805])
 })

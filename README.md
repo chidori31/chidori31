@@ -12,7 +12,7 @@ On [one Vite run](https://github.com/vitejs/vite/actions/runs/52150544006), halv
 
 [**Compare both plans**](https://chidori31.github.io/runbend/#demo=vite&target=240&cap=50&a_step=Test+serve&a_cut=50) · [Windows vs. macOS](https://chidori31.github.io/runbend/#demo=vite&job=161260266265&cut=50&a_job=161260266313&a_cut=50) · [Offline viewer and CLI](https://github.com/chidori31/runbend/releases/latest)
 
-Would the result hold? In the [next 11 comparable Vite runs](https://chidori31.github.io/runbend/series/), halving the exact `Test serve` step would have saved 31–46 seconds on every run. Try the same calculation with your own snapshots.
+Would the result hold? In the [next 11 comparable Vite runs](https://chidori31.github.io/runbend/series/), halving the exact `Test serve` step would have saved 31–46 seconds on every run. Try the same calculation with your own snapshots, or [replay both offline demos from a terminal](https://chidori31.github.io/chidori31/runbend/#cli).
 
 ### More projects
 
@@ -32,6 +32,8 @@ The CI replay is a projection based on recorded timings. All other examples use 
 
 [A contribution to Runbend](https://github.com/chidori31/runbend/pull/3) shows how a 12-second cut can beat a 40-second cut. The [example and CLI test](https://github.com/chidori31/runbend/pull/3/files) use four synthetic jobs and the same step name three times.
 
-A [proposed JSON export for SyncGuard](https://github.com/chidori31/SyncGuard/pull/2) preserves the difference between a healthy check (`"0.00"`) and an unavailable source (`null`). Both examples use synthetic data.
+A [second Runbend proposal](https://github.com/chidori31/runbend/pull/5) reuses the built-in icon in both languages of the series viewer. It prevents a Firefox warning without changing the page’s resource policy.
+
+A [proposed JSON export for SyncGuard](https://github.com/chidori31/SyncGuard/pull/2) preserves the difference between a healthy check (`"0.00"`) and an unavailable source (`null`). The reconciliation example uses synthetic data.
 
 Found a case that a tool gets wrong? Open an issue in its repository with a small, anonymized example and the result you expected.

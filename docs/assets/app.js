@@ -77,6 +77,12 @@ function restore() {
   }
   const target = document.getElementById(hash.slice(1))
   language.hash = target ? hash : ''
+  align(target)
+}
+
+function align(target) {
+  // Hiding the inactive examples also moves the terminal below them.
+  if (target?.id === 'cli') target.scrollIntoView()
   if (target?.classList.contains('screen')) {
     // On a narrow walkthrough the selected result may be a whole screen below its title.
     const compact = document.body.classList.contains('single') && matchMedia('(max-width: 880px)').matches
@@ -121,7 +127,53 @@ for (const step of document.querySelectorAll('.guide-step')) {
     restore()
   })
 }
-window.addEventListener('load', () => {
-  // Fragment navigation may run after fonts have changed the layout.
-  if (document.getElementById(location.hash.slice(1))?.classList.contains('screen')) restore()
-})
+// A following load or late font swap can move the native jump away from
+// the selected panel. Re-align the original link only until the reader acts.
+const entryHash = location.hash
+const entry = document.getElementById(entryHash.slice(1))
+if (entry?.id === 'cli' || entry?.classList.contains('screen')) {
+  const reading = new AbortController()
+  const cancel = () => reading.abort()
+  for (const event of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'hashchange', 'pagehide']) {
+    window.addEventListener(event, cancel, { signal: reading.signal, passive: true })
+  }
+  window.addEventListener('load', () => {
+    if (reading.signal.aborted) return
+    align(entry)
+    document.fonts.ready.then(() => requestAnimationFrame(() => {
+      if (!reading.signal.aborted && entryHash === location.hash) align(entry)
+      cancel()
+    }))
+  }, { once: true, signal: reading.signal })
+}
+
+// Copy only the visible local command, with no trailing newline.
+const terminal = document.getElementById('cli')
+if (terminal) {
+  const feedback = terminal.querySelector('.copy-feedback')
+  let pending = 0
+  for (const button of terminal.querySelectorAll('[data-copy-command]')) {
+    const command = button.parentElement.querySelector('[data-command]')
+    button.hidden = false
+    button.addEventListener('click', async () => {
+      const current = ++pending
+      feedback.textContent = ''
+      try {
+        await navigator.clipboard.writeText(command.textContent)
+        if (current !== pending) return
+        feedback.textContent = local('Command copied', 'Команда скопирована')
+      } catch {
+        if (current !== pending) return
+        const range = document.createRange()
+        range.selectNodeContents(command)
+        const selection = window.getSelection()
+        selection.removeAllRanges()
+        selection.addRange(range)
+        feedback.textContent = local('Copy the selected command manually.', 'Скопируйте выделенную команду вручную.')
+      }
+      setTimeout(() => {
+        if (current === pending) feedback.textContent = ''
+      }, 3500)
+    })
+  }
+}

@@ -12,7 +12,7 @@
 
 [**Сравнить оба варианта**](https://chidori31.github.io/runbend/#demo=vite&target=240&cap=50&a_step=Test+serve&a_cut=50) · [Windows и macOS](https://chidori31.github.io/runbend/#demo=vite&job=161260266265&cut=50&a_job=161260266313&a_cut=50) · [Автономная версия и CLI](https://github.com/chidori31/runbend/releases/latest)
 
-Повторится ли результат? В [следующих 11 сопоставимых запусках Vite](https://chidori31.github.io/runbend/series/ru/) сокращение шага `Test serve` вдвое дало бы от 31 до 46 секунд выигрыша в каждом запуске. Там же можно сравнить свои сборки.
+Повторится ли результат? В [следующих 11 сопоставимых запусках Vite](https://chidori31.github.io/runbend/series/ru/) сокращение шага `Test serve` вдвое дало бы от 31 до 46 секунд выигрыша в каждом запуске. Там же можно сравнить свои сборки или [запустить оба примера в терминале без сети](https://chidori31.github.io/chidori31/ru/runbend/#cli).
 
 ### Другие проекты
 
@@ -31,6 +31,8 @@
 ### Что предложили участники
 
 В [первом внешнем PR для Runbend](https://github.com/chidori31/runbend/pull/3) показано, как сокращение работы на 12 секунд даёт больший выигрыш, чем на 40. В [примере и тесте CLI](https://github.com/chidori31/runbend/pull/3/files) четыре учебные задачи и три шага с одним именем.
+
+Во [втором PR для Runbend](https://github.com/chidori31/runbend/pull/5) предложили использовать встроенную иконку на обеих страницах сравнения. В Firefox это убирает предупреждение без изменений политики загрузки ресурсов.
 
 В [PR для SyncGuard](https://github.com/chidori31/SyncGuard/pull/2) предложили экспорт сверки в JSON. В учебном примере при отсутствии расхождений сумма равна `"0.00"`, а при недоступности источника — `null`.
 
