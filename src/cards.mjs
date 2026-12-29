@@ -5,10 +5,39 @@ import { slugs } from './render.mjs'
 
 const pages = new URL('../docs/', import.meta.url)
 const cards = new URL('assets/cards/', pages)
-const scenes = {
-  runbend: 'ci-win', syncguard: 'checks-outage', documents: 'terms-conflict',
-  buyer: 'order-all', training: 'queue-promoted', campusops: 'patch-conflict',
-  news: 'draft-separate', vsm: 'roster-complete',
+
+// A downloaded image needs context when it travels without the surrounding walkthrough.
+export const titles = {
+  'ci-mac': ['Halving the macOS job could save 158s', 'Вдвое быстрее на macOS. Выигрыш 158 с'],
+  'ci-win': ['98s less work on Windows. Same finish.', 'Минус 98 с на Windows. Сборка всё ещё идёт 6:16'],
+  'ci-both': ['Halving both jobs saves another 19s', 'Обе задачи вдвое короче. Ещё 19 с экономии'],
+  'ci-step': ['Six jobs, 172s less work, 51s saved', 'Шесть задач, минус 172 с работы и 51 с ожидания'],
+  'checks-baseline': ['Three deals, two discrepancies', 'Три сделки, два расхождения'],
+  'checks-outage': ['1C is offline. Two issues stay open.', '1С не отвечает. Оба расхождения остаются'],
+  'checks-healthy': ['All three orders match again', 'Все три заказа прошли сверку'],
+  'terms-conflict': ['Ten working days or fifteen?', 'Десять рабочих дней или пятнадцать?'],
+  'terms-consistent': ['Both files say ten working days', 'В обоих файлах по десять рабочих дней'],
+  'terms-ambiguous': ['Ten days. Working or calendar?', 'Десять дней. Рабочих или календарных?'],
+  'terms-insufficient_evidence': ['A missing annex blocks comparison', 'Без приложения сравнить сроки нельзя'],
+  'order-all': ['Two matches. Only one has a price.', 'Два совпадения. Цена есть у одного'],
+  'order-priced': ['Six fittings add up to ₽5,880', 'Шесть тройников на 5 880 ₽'],
+  'order-pending': ['No price yet. Keep the CSV cells empty.', 'Цены пока нет. В CSV пустые ячейки'],
+  'queue-full': ['One place taken, two people waiting', 'Место занято. В очереди двое'],
+  'queue-promoted': ['A cancels. B gets the place.', 'A отменяет запись. Место достаётся B'],
+  'queue-confirmed': ['A calendar event for a confirmed place', 'После подтверждения можно скачать событие'],
+  'queue-return': ['A rejoins the queue behind C', 'A возвращается в очередь после C'],
+  'patch-omit': ['Omit the field to keep the owner', 'Поле пропустили. Владелец остался'],
+  'patch-clear': ['An explicit null clears the owner', 'Значение null снимает привязку'],
+  'patch-required': ['A required status cannot be null', 'Статус нельзя очистить через null'],
+  'patch-conflict': ['A duplicate serial cancels both edits', 'Дубликат номера отменяет обе правки'],
+  'draft-photo': ['One photo, three ways to handle it', 'Одно фото в трёх каналах'],
+  'draft-text': ['How a link changes in plain text', 'Как выглядит ссылка в обычном тексте'],
+  'draft-limit': ['1,024 characters still fit the caption', '1024 знака помещаются в подпись'],
+  'draft-separate': ['One more character splits the message', 'Один лишний знак разделяет сообщение'],
+  'roster-all': ['Eight learners, four attempts to review', 'В группе восемь человек. Готовы четыре работы'],
+  'roster-waiting': ['Two learners have yet to start', 'Двое ещё не приступили к заданию'],
+  'roster-active': ['Two attempts are still in progress', 'Две попытки ещё не завершены'],
+  'roster-complete': ['Four attempts are ready for review', 'Четыре работы готовы к разбору'],
 }
 
 const printLayout = `
@@ -17,7 +46,7 @@ const printLayout = `
   header.wrap { position: absolute; top: 57px; left: 58px; border: 0; min-height: 0; width: auto }
   .brand { font-size: 1.55rem }
   .mark { width: 42px; padding: 10px 8px; border-radius: 12px }
-  #language, .github, .walkthrough, .related, footer.wrap, .actions, .source, .copy > p:not([class]) {
+  #language, .github, .walkthrough, .related, footer.wrap, .actions, .source, .sharing, .copy > p:not([class]) {
     display: none;
   }
   main.wrap { width: 100%; padding: 0 58px }
@@ -60,27 +89,35 @@ export async function makeCards(chromium, channel) {
     for (const lang of ['en', 'ru']) {
       const prefix = lang === 'ru' ? 'ru/' : ''
       for (const slug of slugs) {
-        const name = slug + '-' + lang + '.png'
         await page.goto(new URL(prefix + slug + '/index.html', pages).href)
-        await page.locator(`a[aria-controls="${scenes[slug]}"]`).click()
-        await page.mouse.move(0, 0)
         await page.addStyleTag({ content: printLayout })
-        await page.evaluate(async () => {
-          await document.fonts.ready
-          window.scrollTo(0, 0)
-        })
-        const ready = await page.evaluate(id => {
-          const fits = selector => {
-            const box = document.querySelector(selector).getBoundingClientRect()
-            return box.left >= 0 && box.right <= innerWidth && box.top > 24 && box.bottom < innerHeight - 24
-          }
-          return document.getElementById(id).offsetHeight > 0 && fits('.lab') && fits('.copy')
-            && document.querySelector('.copy').getBoundingClientRect().bottom < 522
-            && document.documentElement.scrollWidth === innerWidth
-            && document.documentElement.scrollHeight === innerHeight
-        }, scenes[slug])
-        if (!ready) throw new Error('Review card layout: ' + name)
-        await page.screenshot({ path: fileURLToPath(new URL(name, cards)), animations: 'disabled' })
+        const panels = await page.locator('.screen').evaluateAll(nodes =>
+          nodes.map(panel => [panel.id, panel.dataset.png.split('/').pop()]))
+        if (!panels.length) throw new Error('No shareable results for ' + slug)
+        for (const [id, name] of panels) {
+          if (!/^[a-z][a-z_-]+-(ru|en)\.png$/.test(name)) throw new Error('Invalid image name for ' + id)
+          await page.locator(`a[aria-controls="${id}"]`).click()
+          await page.mouse.move(0, 0)
+          if (!titles[id]) throw new Error('Missing card title for ' + id)
+          await page.evaluate(async title => {
+            document.querySelector('.brand').lastChild.textContent = 'github.com/chidori31'
+            document.querySelector('h1').textContent = title
+            await document.fonts.ready
+            window.scrollTo(0, 0)
+          }, titles[id][lang === 'ru' ? 1 : 0])
+          const ready = await page.evaluate(id => {
+            const fits = selector => {
+              const box = document.querySelector(selector).getBoundingClientRect()
+              return box.left >= 0 && box.right <= innerWidth && box.top > 24 && box.bottom < innerHeight - 24
+            }
+            return document.getElementById(id).offsetHeight > 0 && fits('.lab') && fits('.copy')
+              && document.querySelector('.copy').getBoundingClientRect().bottom < 522
+              && document.documentElement.scrollWidth === innerWidth
+              && document.documentElement.scrollHeight === innerHeight
+          }, id)
+          if (!ready) throw new Error('Review card layout: ' + name)
+          await page.screenshot({ path: fileURLToPath(new URL(name, cards)), animations: 'disabled' })
+        }
       }
     }
   } finally {

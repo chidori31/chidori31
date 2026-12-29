@@ -31,7 +31,7 @@
     <a class="github" href="https://github.com/chidori31">GitHub <span aria-hidden="true">↗</span></a>
   </header>
   <main class="wrap">
-    <section class="project" id="training" aria-labelledby="training-title">
+    <section class="project" id="training" aria-labelledby="training-title" data-permalink="https://chidori31.github.io/chidori31/ru/training/">
       <div class="copy">
         <p class="project-label"><span>05</span> Training</p>
         <h1 id="training-title">Кому достанется место?</h1>
@@ -48,7 +48,7 @@
 <a href="#queue-return" aria-controls="queue-return">A вернулся</a>
       </nav>
       <div class="screens">
-        <div class="screen" id="queue-full">
+        <div class="screen" id="queue-full" data-png="../../assets/cards/queue-full-ru.png">
           <h2 class="mode">Одно место</h2>
           <div class="small-head"><span>Мобильность · 09:00</span><span>Занято 1/1</span></div>
         <table data-summary>
@@ -60,7 +60,7 @@
         </table>
           <p class="note">Участник A подтвердил единственное место. B записался раньше C и стоит первым в очереди.</p>
         </div>
-<div class="screen" id="queue-promoted">
+<div class="screen" id="queue-promoted" data-png="../../assets/cards/training-ru.png">
           <h2 class="mode">A отменяет</h2>
           <div class="small-head"><span>Мобильность · 09:00</span><span>Занято 1/1</span></div>
         <table data-summary>
@@ -72,7 +72,7 @@
         </table>
           <p class="note">Отмена и передача места проходят в одной транзакции. Место достаётся B, а C становится первым в очереди.</p>
         </div>
-<div class="screen" id="queue-confirmed">
+<div class="screen" id="queue-confirmed" data-png="../../assets/cards/queue-confirmed-ru.png">
           <h2 class="mode">B подтверждает</h2>
           <div class="small-head"><span>Мобильность · 09:00</span><span>Занято 1/1</span></div>
         <table data-summary>
@@ -84,7 +84,7 @@
         </table><div class="calendar"><a class="button" download href="../../assets/workout.ics">Пример · 30.12.2026 · .ics <span aria-hidden="true">↓</span></a></div>
           <p class="note">После подтверждения B может скачать событие. В файле указаны название занятия и время с 06:00 до 06:45 UTC. В Москве это 09:00–09:45.</p>
         </div>
-<div class="screen" id="queue-return">
+<div class="screen" id="queue-return" data-png="../../assets/cards/queue-return-ru.png">
           <h2 class="mode">A вернулся</h2>
           <div class="small-head"><span>Мобильность · 09:00</span><span>Занято 1/1</span></div>
         <table data-summary>
@@ -98,6 +98,17 @@
         </div>
       </div>
       <span class="sr" role="status"></span>
+      <div class="sharing" hidden>
+        <button type="button" class="copy-link">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13.9a5 5 0 0 0 7.3.2l3-3a5 5 0 0 0-7.1-7.1l-1.6 1.6M14 10a5 5 0 0 0-7.3-.2l-3 3a5 5 0 0 0 7.1 7.1l1.6-1.6"/></svg>
+          <span>Копировать ссылку</span>
+        </button>
+        <a class="save-image" download>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          Скачать PNG
+        </a>
+        <input type="text" aria-label="Скопируйте ссылку вручную" readonly hidden>
+      </div>
     </div>
     </section>
     <section class="walkthrough" aria-labelledby="try">

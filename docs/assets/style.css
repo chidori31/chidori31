@@ -179,6 +179,56 @@ h2 { font-size: clamp(2rem, 3.04vw, 2.8rem); line-height: 1.11; letter-spacing: 
 .chooser a:hover { background: #dde3f3; color: #172f9e; text-decoration: none }
 .chooser a[aria-current]:hover { color: white; background: #193ac3 }
 .chooser a:focus-visible { outline-offset: 1px }
+.sharing {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin: 15px 0 -7px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  color: var(--blue);
+  font-size: .85rem;
+  font-weight: 550;
+}
+.sharing svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.copy-link, .save-image {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+.copy-link:hover { text-decoration: underline; text-underline-offset: .25em }
+.sharing :focus-visible { outline: 3px solid #b64200; outline-offset: 2px; border-radius: 3px }
+.sharing input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  font: 1rem/1.5 var(--mono);
+  border: 1px solid currentColor;
+  color: var(--ink);
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+@media (max-width: 375px) {
+  .sharing { font-size: .765rem; column-gap: 5px }
+  .copy-link, .save-image { gap: 4px }
+}
 .lab:not(.ready) .screen + .screen { margin-top: 2rem; border-top: 1px solid; padding-top: 1.5rem }
 .mode { margin: 0 0 1rem; font-size: 1.17rem; letter-spacing: -.02em }
 .small-head, .caption, .subtotal, .item, .paper div {
@@ -275,7 +325,8 @@ tbody tr { border-top: 1px solid #e1e4eb }
 .ci .chooser a { color: #e8edfc }
 .ci .chooser a:hover { background: #404d6c }
 .ci .chooser a[aria-current] { color: #152038; background: #eaf0ff }
-.ci a:focus-visible { outline-color: #f5bb60 }
+.ci .sharing { color: #c1d5ff; border-color: #39425a }
+.ci a:focus-visible, .ci .sharing :focus-visible { outline-color: #f5bb60 }
 .ci .small-head, .ci small, .ci .caption, .ci .note { color: #c4cde1 }
 .ci .small-head a { color: #edf2ff; font: 500 .83rem Golos, sans-serif }
 .ci .note { border-color: #39425a }

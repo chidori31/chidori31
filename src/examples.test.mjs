@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import test from 'node:test'
 import { render } from './render.mjs'
+import { titles } from './cards.mjs'
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8')
 const data = JSON.parse(read('./observations.json'))
@@ -182,6 +183,37 @@ for (const [lang, file] of [['en', 'index.html'], ['ru', 'ru/index.html']]) {
 
 const site = 'https://chidori31.github.io/chidori31/'
 const slugs = ['runbend', 'syncguard', 'documents', 'buyer', 'training', 'campusops', 'news', 'vsm']
+
+for (const lang of ['en', 'ru']) {
+  test(`${lang} · every selected result can be shared as a localized walkthrough link and a 1200×630 PNG`, () => {
+    const prefix = lang === 'ru' ? 'ru/' : ''
+    const index = render(lang)
+    const seen = new Set()
+    const images = new Set()
+    assert.equal((index.match(/class="sharing" hidden/g) ?? []).length, slugs.length)
+    for (const slug of slugs) {
+      const standalone = render(lang, slug)
+      const root = `data-permalink="${site}${prefix}${slug}/"`
+      assert.ok(standalone.includes(root) && index.includes(root))
+      assert.match(standalone, /<input .*readonly.*hidden/)
+      for (const [, id, path] of standalone.matchAll(/class="screen" id="([^"]+)" data-png="([^"]+)"/g)) {
+        const url = new URL(path, new URL(prefix + slug + '/index.html', publicDir))
+        assert.ok(url.href.startsWith(new URL('assets/cards/', publicDir).href))
+        assert.ok(url.pathname.endsWith('-' + lang + '.png'))
+        assert.ok(index.includes(`id="${id}" data-png="${path.slice(3)}"`))
+        const bytes = readFileSync(url)
+        assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [1200, 630])
+        seen.add(id)
+        images.add(url.href)
+      }
+    }
+    assert.equal(seen.size, 30)
+    assert.deepEqual([...seen].sort(), Object.keys(titles).sort())
+    const headlines = Object.values(titles).map(pair => pair[lang === 'ru' ? 1 : 0])
+    assert.equal(new Set(headlines).size, 30)
+    assert.equal(images.size, 30)
+  })
+}
 
 for (const lang of ['en', 'ru']) {
   const prefix = lang === 'ru' ? 'ru/' : ''

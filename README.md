@@ -26,7 +26,7 @@ Would the result hold? In the [next 11 comparable Vite runs](https://chidori31.g
 | [University News](https://github.com/chidori31/university-news-crossposter) | [Add one character](https://chidori31.github.io/chidori31/news/#draft-separate) and see when the editor moves a caption into a separate message. |
 | [VSM Training](https://github.com/chidori31/vsm-training-platform) | [Filter a training group](https://chidori31.github.io/chidori31/vsm/#roster-complete) to find which attempts an instructor can review. |
 
-The CI replay is a projection based on recorded timings. All other examples use synthetic data.
+The CI replay is a projection based on recorded timings. All other examples use synthetic data. Select a result in the [gallery](https://chidori31.github.io/chidori31/) to copy its direct link or save a PNG.
 
 [Try a first contribution in TypeScript](https://github.com/chidori31/runbend/issues/2). Add a small parallel workflow and check its timing in a CLI test. All you need is Node.js and invented data.
 

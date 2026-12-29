@@ -31,7 +31,7 @@
     <a class="github" href="https://github.com/chidori31">GitHub <span aria-hidden="true">↗</span></a>
   </header>
   <main class="wrap">
-    <section class="project" id="runbend" aria-labelledby="runbend-title">
+    <section class="project" id="runbend" aria-labelledby="runbend-title" data-permalink="https://chidori31.github.io/chidori31/runbend/">
       <div class="copy">
         <p class="project-label"><span>01</span> Runbend</p>
         <h1 id="runbend-title">Which CI job is worth speeding up?</h1>
@@ -48,7 +48,7 @@
 <a href="#ci-step" aria-controls="ci-step">Test serve</a>
       </nav>
       <div class="screens">
-        <div class="screen" id="ci-mac">
+        <div class="screen" id="ci-mac" data-png="../assets/cards/ci-mac-en.png">
           <h2 class="mode">macOS</h2>
           <div class="small-head"><span>vitejs/vite · CI</span><a class="" href="https://chidori31.github.io/runbend/#demo=vite&amp;job=161260266265&amp;cut=50">Full replay <span aria-hidden="true">↗</span></a></div>
         <div class="times" data-summary>
@@ -64,7 +64,7 @@
         <div class="caption"><span>3 of 9 jobs · ¹Node 22</span><span>Total job time −177s</span></div>
           <p class="note">Windows finishes last at 3:31. A 3s delay and a 4s check bring the total to 3:38.</p>
         </div>
-<div class="screen" id="ci-win">
+<div class="screen" id="ci-win" data-png="../assets/cards/runbend-en.png">
           <h2 class="mode">Windows</h2>
           <div class="small-head"><span>vitejs/vite · CI</span><a class="" href="https://chidori31.github.io/runbend/#demo=vite&amp;job=161260266313&amp;cut=50">Full replay <span aria-hidden="true">↗</span></a></div>
         <div class="times" data-summary>
@@ -80,7 +80,7 @@
         <div class="caption"><span>3 of 9 jobs · ¹Node 22</span><span>Total job time −98s</span></div>
           <p class="note">Windows saves 98 seconds, but the final check still waits for macOS.</p>
         </div>
-<div class="screen" id="ci-both">
+<div class="screen" id="ci-both" data-png="../assets/cards/ci-both-en.png">
           <h2 class="mode">Both</h2>
           <div class="small-head"><span>vitejs/vite · CI</span><a class="" href="https://chidori31.github.io/runbend/#demo=vite&amp;job=161260266265,161260266313&amp;cut=50">Full replay <span aria-hidden="true">↗</span></a></div>
         <div class="times" data-summary>
@@ -96,7 +96,7 @@
         <div class="caption"><span>3 of 9 jobs · ¹Node 22</span><span>Total job time −275s</span></div>
           <p class="note">macOS finishes at 3:12. The last Ubuntu job finishes just 3 seconds earlier.</p>
         </div>
-<div class="screen" id="ci-step">
+<div class="screen" id="ci-step" data-png="../assets/cards/ci-step-en.png">
           <h2 class="mode">Test serve</h2>
           <div class="small-head"><span>vitejs/vite · CI</span><a class="" href="https://chidori31.github.io/runbend/#demo=vite&amp;step=Test+serve&amp;cut=50">Full replay <span aria-hidden="true">↗</span></a></div>
         <div class="times" data-summary>
@@ -114,6 +114,17 @@
         </div>
       </div>
       <span class="sr" role="status"></span>
+      <div class="sharing" hidden>
+        <button type="button" class="copy-link">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13.9a5 5 0 0 0 7.3.2l3-3a5 5 0 0 0-7.1-7.1l-1.6 1.6M14 10a5 5 0 0 0-7.3-.2l-3 3a5 5 0 0 0 7.1 7.1l1.6-1.6"/></svg>
+          <span>Copy link</span>
+        </button>
+        <a class="save-image" download>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          Save PNG
+        </a>
+        <input type="text" aria-label="Copy this link manually" readonly hidden>
+      </div>
     </div>
     </section>
     <section class="walkthrough" aria-labelledby="try">

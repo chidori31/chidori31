@@ -82,7 +82,9 @@ Use Node.js 22+ and run `node src/build.mjs` followed by `node --test src/exampl
 
 ## Sharing an example
 
-Use the **Walkthrough** link after selecting a scenario. For example, [a 1C outage](https://chidori31.github.io/chidori31/syncguard/#checks-outage) opens the two unresolved incidents at once. The language switch keeps the scenario. Each project has one social preview per language. The scenario after `#` determines which panel opens in the browser.
+Select a scenario and choose **Copy link** to share a direct link to the localized walkthrough. For example, [a 1C outage](https://chidori31.github.io/chidori31/syncguard/#checks-outage) opens the two unresolved incidents at once. The language switch keeps that selection. Only the public project address and the selected scenario are copied. When clipboard access is unavailable, the page selects the address for manual copying.
+
+Use **Save PNG** to send the exact result. The site has a 1200 × 630 image for each of the 30 scenarios in both languages. These images only load on request. The scenario after `#` determines which panel opens in the browser. Link previews can show the project's default image, so attach the downloaded PNG when the exact selection matters.
 
 [The same order after payment](https://chidori31.github.io/buyer-cabinet/#paid/pending) opens the full buyer cabinet with only the unavailable item visible. The URL holds a scenario and a row filter. It omits search text.
 
@@ -96,3 +98,9 @@ node --test src/examples.test.mjs
 ```
 
 Pass `'msedge'` as a second argument to use an installed Edge browser. The tool opens local HTML with networking disabled. It renders the same panels used in the walkthroughs and checks that they fit the 1200 × 630 frame.
+
+To check link copying and saved images on a temporary loopback server, run the following with the same Playwright installation. The check provides a test clipboard and leaves the system clipboard untouched.
+
+```sh
+node --input-type=module -e "import { checkSharing } from './src/sharing.browser.mjs'; import { chromium } from 'playwright'; await checkSharing(chromium)"
+```

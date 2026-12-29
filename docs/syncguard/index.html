@@ -31,7 +31,7 @@
     <a class="github" href="https://github.com/chidori31">GitHub <span aria-hidden="true">↗</span></a>
   </header>
   <main class="wrap">
-    <section class="project" id="syncguard" aria-labelledby="syncguard-title">
+    <section class="project" id="syncguard" aria-labelledby="syncguard-title" data-permalink="https://chidori31.github.io/chidori31/syncguard/">
       <div class="copy">
         <p class="project-label"><span>02</span> SyncGuard</p>
         <h1 id="syncguard-title">What happens when 1C goes offline?</h1>
@@ -47,7 +47,7 @@
 <a href="#checks-healthy" aria-controls="checks-healthy">Recovery</a>
       </nav>
       <div class="screens">
-        <div class="screen" id="checks-baseline">
+        <div class="screen" id="checks-baseline" data-png="../assets/cards/checks-baseline-en.png">
           <h2 class="mode">Mismatch</h2>
           <div class="small-head"><span>Bitrix24 → 1C</span><strong class="status baseline">BROKEN</strong></div>
         <div class="metrics" data-summary>
@@ -64,7 +64,7 @@
         </table>
           <p class="note">Deal 5821 has no order. The order for 5823 is ₽10,000 short. Both differences count.</p>
         </div>
-<div class="screen" id="checks-outage">
+<div class="screen" id="checks-outage" data-png="../assets/cards/syncguard-en.png">
           <h2 class="mode">1C outage</h2>
           <div class="small-head"><span>Bitrix24 → 1C</span><strong class="status outage">UNKNOWN</strong></div>
         <div class="metrics" data-summary>
@@ -81,7 +81,7 @@
         </table>
           <p class="note">1C returns HTTP 503. With no fresh checks, the two earlier findings stay open.</p>
         </div>
-<div class="screen" id="checks-healthy">
+<div class="screen" id="checks-healthy" data-png="../assets/cards/checks-healthy-en.png">
           <h2 class="mode">Recovery</h2>
           <div class="small-head"><span>Bitrix24 → 1C</span><strong class="status healthy">HEALTHY</strong></div>
         <div class="metrics" data-summary>
@@ -100,6 +100,17 @@
         </div>
       </div>
       <span class="sr" role="status"></span>
+      <div class="sharing" hidden>
+        <button type="button" class="copy-link">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13.9a5 5 0 0 0 7.3.2l3-3a5 5 0 0 0-7.1-7.1l-1.6 1.6M14 10a5 5 0 0 0-7.3-.2l-3 3a5 5 0 0 0 7.1 7.1l1.6-1.6"/></svg>
+          <span>Copy link</span>
+        </button>
+        <a class="save-image" download>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          Save PNG
+        </a>
+        <input type="text" aria-label="Copy this link manually" readonly hidden>
+      </div>
     </div>
     </section>
     <section class="walkthrough" aria-labelledby="try">

@@ -26,7 +26,7 @@
 | [University News](https://github.com/chidori31/university-news-crossposter) | [Добавить один знак](https://chidori31.github.io/chidori31/ru/news/#draft-separate) и узнать, когда редактор вынесет подпись к фото в отдельное сообщение. |
 | [Тренажёр ВСМ](https://github.com/chidori31/vsm-training-platform) | [Показать только завершённые попытки](https://chidori31.github.io/chidori31/ru/vsm/#roster-complete) и проверить, какие решения может разобрать инструктор. |
 
-Для CI показан прогноз по записи реального запуска. В остальных примерах использованы учебные данные.
+Для CI показан прогноз по записи реального запуска. В остальных примерах использованы учебные данные. В [демо](https://chidori31.github.io/chidori31/ru/) можно скопировать ссылку на выбранный результат или сохранить его в PNG.
 
 [Первая задача на TypeScript](https://github.com/chidori31/runbend/issues/2) — добавьте пример с параллельными задачами и проверьте расчёт CLI. Достаточно Node.js и выдуманных данных.
 

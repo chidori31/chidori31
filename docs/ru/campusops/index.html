@@ -31,7 +31,7 @@
     <a class="github" href="https://github.com/chidori31">GitHub <span aria-hidden="true">↗</span></a>
   </header>
   <main class="wrap">
-    <section class="project" id="campusops" aria-labelledby="campusops-title">
+    <section class="project" id="campusops" aria-labelledby="campusops-title" data-permalink="https://chidori31.github.io/chidori31/ru/campusops/">
       <div class="copy">
         <p class="project-label"><span>06</span> CampusOps</p>
         <h1 id="campusops-title">Что сохранится после ошибки?</h1>
@@ -48,7 +48,7 @@
 <a href="#patch-conflict" aria-controls="patch-conflict">Дубликат</a>
       </nav>
       <div class="screens">
-        <div class="screen" id="patch-omit">
+        <div class="screen" id="patch-omit" data-png="../../assets/cards/patch-omit-ru.png">
           <h2 class="mode">Пропуск</h2>
           <div data-summary>
           <div class="small-head"><span>PATCH /devices/{id}</span><b class="status healthy">HTTP 200</b></div>
@@ -61,7 +61,7 @@
         </div>
           <p class="note">Пустой запрос оставил владельца и серийный номер без изменений.</p>
         </div>
-<div class="screen" id="patch-clear">
+<div class="screen" id="patch-clear" data-png="../../assets/cards/patch-clear-ru.png">
           <h2 class="mode">Снять привязку</h2>
           <div data-summary>
           <div class="small-head"><span>PATCH /devices/{id}</span><b class="status healthy">HTTP 200</b></div>
@@ -76,7 +76,7 @@
         </div>
           <p class="note">Устройство может не иметь владельца. Значение null снимает привязку, остальные поля сохраняются.</p>
         </div>
-<div class="screen" id="patch-required">
+<div class="screen" id="patch-required" data-png="../../assets/cards/patch-required-ru.png">
           <h2 class="mode">Статус null</h2>
           <div data-summary>
           <div class="small-head"><span>PATCH /devices/{id}</span><b class="status">HTTP 422</b></div>
@@ -91,7 +91,7 @@
         </div>
           <p class="note">Статус обязателен. API отклоняет null и сохраняет прежнюю запись.</p>
         </div>
-<div class="screen" id="patch-conflict">
+<div class="screen" id="patch-conflict" data-png="../../assets/cards/campusops-ru.png">
           <h2 class="mode">Дубликат</h2>
           <div data-summary>
           <div class="small-head"><span>PATCH /devices/{id}</span><b class="status">HTTP 409</b></div>
@@ -109,6 +109,17 @@
         </div>
       </div>
       <span class="sr" role="status"></span>
+      <div class="sharing" hidden>
+        <button type="button" class="copy-link">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13.9a5 5 0 0 0 7.3.2l3-3a5 5 0 0 0-7.1-7.1l-1.6 1.6M14 10a5 5 0 0 0-7.3-.2l-3 3a5 5 0 0 0 7.1 7.1l1.6-1.6"/></svg>
+          <span>Копировать ссылку</span>
+        </button>
+        <a class="save-image" download>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          Скачать PNG
+        </a>
+        <input type="text" aria-label="Скопируйте ссылку вручную" readonly hidden>
+      </div>
     </div>
     </section>
     <section class="walkthrough" aria-labelledby="try">

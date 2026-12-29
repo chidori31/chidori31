@@ -1,0 +1,85 @@
+// Optional companion to examples.test.mjs. Use the same browser as the card renderer.
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { createServer } from 'node:http'
+import { pageUrl } from './render.mjs'
+
+const pages = new URL('../docs/', import.meta.url)
+const types = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css',
+  png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2' }
+
+export async function checkSharing(chromium, channel) {
+  const browser = await chromium.launch({ channel })
+  // Downloads need a shared origin. Only the two indexes and their assets are served.
+  const server = createServer(async (req, res) => {
+    try {
+      const path = new URL(req.url, 'http://127.0.0.1').pathname.slice(1)
+      const valid = /^(?:(?:ru\/)?index\.html|assets\/(?:cards\/)?[a-z0-9_-]+\.(?:png|svg|js|css|woff2))$/
+      if (req.method !== 'GET' || !valid.test(path)) throw new Error('Unlisted asset')
+      const content = await readFile(new URL(path, pages))
+      res.writeHead(200, { 'Content-Type': types[path.split('.').pop()], 'Content-Length': content.length })
+      res.end(content)
+    } catch {
+      res.writeHead(404).end()
+    }
+  })
+  try {
+    await new Promise((resolve, reject) => {
+      server.once('error', reject)
+      server.listen(0, '127.0.0.1', resolve)
+    })
+    const root = 'http://127.0.0.1:' + server.address().port + '/'
+    const page = await browser.newPage({ acceptDownloads: true })
+    await page.route('**/*', route => route.request().url().startsWith(root) ? route.continue() : route.abort())
+    page.setDefaultTimeout(5000)
+    const errors = []
+    page.on('pageerror', error => errors.push(error.message))
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { value: {
+        writeText: async url => {
+          if (window.deny) throw new Error('Clipboard unavailable')
+          window.lastCopy = url
+        },
+      } })
+    })
+    for (const lang of ['en', 'ru']) {
+      const prefix = lang === 'ru' ? 'ru/' : ''
+      const from = new URL(prefix + 'index.html?local=1', pages)
+      await page.goto(root + prefix + 'index.html?local=1')
+      const downloads = new Set()
+      for (const project of await page.locator('.project').all()) {
+        const slug = await project.getAttribute('id')
+        const copy = project.locator('.copy-link')
+        const field = project.locator('.sharing input')
+        const save = project.locator('.save-image')
+        for (const option of await project.locator('.chooser a').all()) {
+          const id = await option.getAttribute('aria-controls')
+          await option.click()
+          const expected = pageUrl(lang, slug) + '#' + id
+          await copy.click()
+          assert.equal(await page.evaluate(() => window.lastCopy), expected)
+          const png = await project.locator('.screen:visible').getAttribute('data-png')
+          const [image] = await Promise.all([page.waitForEvent('download'), save.click()])
+          assert.equal(image.suggestedFilename(), id + '-' + lang + '.png')
+          const file = await readFile(await image.path())
+          assert.ok(file.equals(await readFile(new URL(png, from))))
+          await image.delete()
+          downloads.add(id)
+          await page.evaluate(() => { window.deny = true })
+          await copy.press('Enter')
+          await field.waitFor()
+          assert.equal(await field.inputValue(), expected)
+          assert.ok(await field.evaluate(el => document.activeElement === el &&
+            el.selectionStart === 0 && el.selectionEnd === el.value.length))
+          await page.evaluate(() => { window.deny = false })
+        }
+      }
+      assert.equal(downloads.size, 30)
+    }
+    assert.deepEqual(errors, [])
+  } finally {
+    server.close()
+    server.closeAllConnections()
+    await browser.close()
+  }
+}

@@ -19,6 +19,14 @@ const link = (url, label, cls = '') => `<a class="${cls}" href="${url}">${label}
 export const slugs = Object.keys(guides(en => en))
 export const pageUrl = (lang, slug = '') => base + (lang === 'ru' ? 'ru/' : '') + (slug ? slug + '/' : '')
 
+// Keep existing preview URLs stable. Other panels get a file named after their own anchor.
+const previews = {
+  'ci-win': 'runbend', 'checks-outage': 'syncguard', 'terms-conflict': 'documents',
+  'order-all': 'buyer', 'queue-promoted': 'training', 'patch-conflict': 'campusops',
+  'draft-separate': 'news', 'roster-complete': 'vsm',
+}
+const image = (id, lang) => 'cards/' + (previews[id] ?? id) + '-' + lang + '.png'
+
 export function render(lang, only = '') {
   if (only && !slugs.includes(only)) throw new RangeError('Unknown project')
   const ru = lang === 'ru'
@@ -51,7 +59,7 @@ export function render(lang, only = '') {
   const selected = projects[index]
   const project = (index, tech, question, text, buttons, proof, demo) => {
     const [id, name] = projects[index]
-    return `<section class="project" id="${id}" aria-labelledby="${id}-title">
+    return `<section class="project" id="${id}" aria-labelledby="${id}-title" data-permalink="${pageUrl(lang, id)}">
       <div class="copy">
         <p class="project-label"><span>0${index + 1}</span> ${name}</p>
         <${level} id="${id}-title">${question}</${level}>
@@ -71,13 +79,24 @@ export function render(lang, only = '') {
           `<a href="#${group}-${id}" aria-controls="${group}-${id}">${name}</a>`))}
       </nav>
       <div class="screens">
-        ${lines(states.map(([id, name, note]) => `<div class="screen" id="${group}-${id}">
+        ${lines(states.map(([id, name, note]) => `<div class="screen" id="${group}-${id}" data-png="${assets}${image(group + '-' + id, lang)}">
           <${sublevel} class="mode">${name}</${sublevel}>
           ${body(id)}
           <p class="note">${note}</p>
         </div>`))}
       </div>
       <span class="sr" role="status"></span>
+      <div class="sharing" hidden>
+        <button type="button" class="copy-link">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13.9a5 5 0 0 0 7.3.2l3-3a5 5 0 0 0-7.1-7.1l-1.6 1.6M14 10a5 5 0 0 0-7.3-.2l-3 3a5 5 0 0 0 7.1 7.1l1.6-1.6"/></svg>
+          <span>${t('Copy link', 'Копировать ссылку')}</span>
+        </button>
+        <a class="save-image" download>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          ${t('Save PNG', 'Скачать PNG')}
+        </a>
+        <input type="text" aria-label="${t('Copy this link manually', 'Скопируйте ссылку вручную')}" readonly hidden>
+      </div>
     </div>`
 
   const runs = [
@@ -306,7 +325,7 @@ export function render(lang, only = '') {
   const next = projects[(index + 1) % projects.length]
   const language = only ? t('../ru/', '../../') + suffix : t('ru/', '../')
   const home = only ? '../' : '#top'
-  const card = only ? 'cards/' + only + '-' + lang + '.png' : 'preview.png'
+  const card = only ? image(only, lang) : 'preview.png'
   const alt = only ? description : projects.map(([,name]) => name).join(' · ')
   const heading = only ? selected[1] + ' · ' + selected[2] : title
   const story = guide ? `
