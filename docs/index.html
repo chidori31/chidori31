@@ -231,7 +231,7 @@
         <p class="project-label"><span>03</span> Document Intelligence</p>
         <h2 id="documents-title">Where do the delivery terms disagree?</h2>
         <p>Compare the same contract with different versions of its annex. The local CLI reports matching lines in Russian and can flag differences in CI. These examples use synthetic documents.</p>
-        <div class="actions"><a class="button" download href="assets/terms-report.md">Sample report · MD <span aria-hidden="true">↓</span></a><a class="code" href="https://github.com/chidori31/document-intelligence">Source <span aria-hidden="true">↗</span></a><a class="case-link" href="documents/">Walkthrough →</a></div>
+        <div class="actions"><a class="button" download href="assets/terms-report.md">10 vs 15 days · MD <span aria-hidden="true">↓</span></a><a class="code" href="https://github.com/chidori31/document-intelligence">Source <span aria-hidden="true">↗</span></a><a class="case-link" href="documents/">Walkthrough →</a></div>
         <p class="tech">Python · SQLite FTS5 · Tesseract</p>
         <div class="source"><a class="" href="https://github.com/chidori31/document-intelligence/blob/release/document-intelligence/README.en.md">Try the two text files <span aria-hidden="true">↗</span></a></div>
       </div>
@@ -250,6 +250,7 @@
           <p lang="ru">Срок поставки: <mark>10 рабочих дней</mark> после подписания договора.</p></div>
 <div class="paper"><div><a class="" href="https://github.com/chidori31/document-intelligence/blob/release/document-intelligence/examples/annex.txt#L2">annex.txt <span aria-hidden="true">↗</span></a> <span>line:2</span></div>
           <p lang="ru">Срок поставки: <mark>15 рабочих дней</mark> после подписания договора.</p></div></div>
+        <div class="source"><a download href="assets/terms-conflict.html">Save this report · HTML (RU) <span aria-hidden="true">↓</span></a></div>
           <p class="note">Both sources specify working days after signing. The counts disagree.</p>
         </div>
 <div class="screen" id="terms-consistent" data-png="assets/cards/terms-consistent-en.png">
@@ -259,6 +260,7 @@
           <p lang="ru">Срок поставки: <mark>10 рабочих дней</mark> после подписания договора.</p></div>
 <div class="paper"><div>annex.txt · edited <span>line:2</span></div>
           <p lang="ru">Срок поставки: <mark>10 рабочих дней</mark> после подписания договора.</p></div></div>
+        <div class="source"><a download href="assets/terms-consistent.html">Save this report · HTML (RU) <span aria-hidden="true">↓</span></a></div>
           <p class="note">The annex now says 10 working days. The recognized terms agree.</p>
         </div>
 <div class="screen" id="terms-ambiguous" data-png="assets/cards/terms-ambiguous-en.png">
@@ -268,12 +270,14 @@
           <p lang="ru">Срок поставки: <mark>10 рабочих дней</mark> после подписания договора.</p></div>
 <div class="paper"><div>annex.txt · edited <span>line:2</span></div>
           <p lang="ru">Срок поставки: <mark>10 дней</mark> после подписания договора.</p></div></div>
+        <div class="source"><a download href="assets/terms-ambiguous.html">Save this report · HTML (RU) <span aria-hidden="true">↓</span></a></div>
           <p class="note">The annex says 10 days without saying whether they are working days.</p>
         </div>
 <div class="screen" id="terms-insufficient_evidence" data-png="assets/cards/terms-insufficient_evidence-en.png">
           <h3 class="mode">No annex</h3>
           <div class="small-head" data-summary><strong class="status insufficient_evidence">insufficient_evidence</strong><span>exit 3</span></div>
         <div class="papers"><div class="paper lone"><b>1 of 2 documents</b><p>The annex is missing. Import a second document to compare terms.</p></div></div>
+        <div class="source"><a download href="assets/terms-insufficient_evidence.html">Save this report · HTML (RU) <span aria-hidden="true">↓</span></a></div>
           <p class="note">One document alone cannot establish agreement. The report withholds source text.</p>
         </div>
       </div>

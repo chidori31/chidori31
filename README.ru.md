@@ -19,7 +19,7 @@
 | Проект | Что попробовать |
 | --- | --- |
 | [SyncGuard](https://github.com/chidori31/SyncGuard) | [Воспроизвести сбой 1С](https://chidori31.github.io/chidori31/ru/syncguard/#checks-outage) и проверить, почему два расхождения со сделками Битрикс24 остаются открытыми. |
-| [Document Intelligence](https://github.com/chidori31/document-intelligence) | [Сравнить договор с приложением](https://chidori31.github.io/chidori31/ru/documents/#terms-conflict) и найти строки, где указаны 10 и 15 рабочих дней. |
+| [Document Intelligence](https://github.com/chidori31/document-intelligence) | [Сравнить договор с приложением](https://chidori31.github.io/chidori31/ru/documents/#terms-conflict) и [открыть отчёт для печати](https://chidori31.github.io/chidori31/assets/terms-conflict.html) со строками, где указаны 10 и 15 рабочих дней. |
 | [Кабинет покупателя](https://github.com/chidori31/buyer-cabinet) | [Открыть заявку](https://chidori31.github.io/buyer-cabinet/), найти `тройник` и выгрузить две найденные строки в CSV. |
 | [Training](https://github.com/chidori31/training-booking-system) | [Проследить за очередью](https://chidori31.github.io/chidori31/ru/training/#queue-promoted) из трёх участников и узнать, кому достанется единственное место после отмены. |
 | [CampusOps](https://github.com/chidori31/campusops-infrastructure-lab) | [Воспроизвести конфликт в PATCH](https://chidori31.github.io/chidori31/ru/campusops/#patch-conflict) и проверить, какие поля сохранились после ответа 409. |
@@ -28,6 +28,10 @@
 
 Для CI показан прогноз по записи реального запуска. В остальных примерах использованы учебные данные. В [демо](https://chidori31.github.io/chidori31/ru/) можно скопировать ссылку на выбранный результат или сохранить его в PNG.
 
+### Что предложили участники
+
 В [первом внешнем PR для Runbend](https://github.com/chidori31/runbend/pull/3) показано, как сокращение работы на 12 секунд даёт больший выигрыш, чем на 40. В [примере и тесте CLI](https://github.com/chidori31/runbend/pull/3/files) четыре учебные задачи и три шага с одним именем.
+
+В [PR для SyncGuard](https://github.com/chidori31/SyncGuard/pull/2) предложили экспорт сверки в JSON. В учебном примере при отсутствии расхождений сумма равна `"0.00"`, а при недоступности источника — `null`.
 
 Если инструмент ошибся, откройте issue в репозитории проекта. Приложите небольшой обезличенный пример и ожидаемый результат.

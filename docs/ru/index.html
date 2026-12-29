@@ -231,7 +231,7 @@
         <p class="project-label"><span>03</span> Document Intelligence</p>
         <h2 id="documents-title">Где расходятся сроки поставки?</h2>
         <p>Сравните один договор с разными версиями приложения. Локальная утилита находит строки со сроками и может остановить проверку CI. Все документы учебные.</p>
-        <div class="actions"><a class="button" download href="../assets/terms-report.md">Пример отчёта · MD <span aria-hidden="true">↓</span></a><a class="code" href="https://github.com/chidori31/document-intelligence">Код <span aria-hidden="true">↗</span></a><a class="case-link" href="documents/">Разбор →</a></div>
+        <div class="actions"><a class="button" download href="../assets/terms-report.md">10 и 15 дней · MD <span aria-hidden="true">↓</span></a><a class="code" href="https://github.com/chidori31/document-intelligence">Код <span aria-hidden="true">↗</span></a><a class="case-link" href="documents/">Разбор →</a></div>
         <p class="tech">Python · SQLite FTS5 · Tesseract</p>
         <div class="source"><a class="" href="https://github.com/chidori31/document-intelligence/blob/release/document-intelligence/README.md">Повторить на двух файлах <span aria-hidden="true">↗</span></a></div>
       </div>
@@ -250,6 +250,7 @@
           <p lang="ru">Срок поставки: <mark>10 рабочих дней</mark> после подписания договора.</p></div>
 <div class="paper"><div><a class="" href="https://github.com/chidori31/document-intelligence/blob/release/document-intelligence/examples/annex.txt#L2">annex.txt <span aria-hidden="true">↗</span></a> <span>line:2</span></div>
           <p lang="ru">Срок поставки: <mark>15 рабочих дней</mark> после подписания договора.</p></div></div>
+        <div class="source"><a download href="../assets/terms-conflict.html">Скачать этот отчёт · HTML <span aria-hidden="true">↓</span></a></div>
           <p class="note">В обоих файлах указаны рабочие дни после подписания. Их количество различается.</p>
         </div>
 <div class="screen" id="terms-consistent" data-png="../assets/cards/terms-consistent-ru.png">
@@ -259,6 +260,7 @@
           <p lang="ru">Срок поставки: <mark>10 рабочих дней</mark> после подписания договора.</p></div>
 <div class="paper"><div>annex.txt · правка <span>line:2</span></div>
           <p lang="ru">Срок поставки: <mark>10 рабочих дней</mark> после подписания договора.</p></div></div>
+        <div class="source"><a download href="../assets/terms-consistent.html">Скачать этот отчёт · HTML <span aria-hidden="true">↓</span></a></div>
           <p class="note">В приложении теперь указано 10 рабочих дней. Распознанные условия совпадают.</p>
         </div>
 <div class="screen" id="terms-ambiguous" data-png="../assets/cards/terms-ambiguous-ru.png">
@@ -268,13 +270,15 @@
           <p lang="ru">Срок поставки: <mark>10 рабочих дней</mark> после подписания договора.</p></div>
 <div class="paper"><div>annex.txt · правка <span>line:2</span></div>
           <p lang="ru">Срок поставки: <mark>10 дней</mark> после подписания договора.</p></div></div>
+        <div class="source"><a download href="../assets/terms-ambiguous.html">Скачать этот отчёт · HTML <span aria-hidden="true">↓</span></a></div>
           <p class="note">В приложении указано 10 дней без уточнения, рабочие они или календарные.</p>
         </div>
 <div class="screen" id="terms-insufficient_evidence" data-png="../assets/cards/terms-insufficient_evidence-ru.png">
           <h3 class="mode">Нет файла</h3>
           <div class="small-head" data-summary><strong class="status insufficient_evidence">insufficient_evidence</strong><span>exit 3</span></div>
         <div class="papers"><div class="paper lone"><b>1 из 2 документов</b><p>Приложение отсутствует. Добавьте второй документ со сроком поставки.</p></div></div>
-          <p class="note">Для сравнения нужен второй документ. В Markdown-отчёте нет исходного текста.</p>
+        <div class="source"><a download href="../assets/terms-insufficient_evidence.html">Скачать этот отчёт · HTML <span aria-hidden="true">↓</span></a></div>
+          <p class="note">Для сравнения нужен второй документ. Отчёт скрывает исходный текст.</p>
         </div>
       </div>
       <span class="sr" role="status"></span>

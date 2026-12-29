@@ -30,14 +30,20 @@ Follow the [SyncGuard walkthrough at e93f04e](https://github.com/chidori31/SyncG
 
 ## Delivery terms
 
-Use the [two synthetic files at d404859](https://github.com/chidori31/document-intelligence/tree/d4048594e2dc7f7b179358fb8b53b17ed0427e98/examples) and the [CLI guide](https://github.com/chidori31/document-intelligence/blob/d4048594e2dc7f7b179358fb8b53b17ed0427e98/README.en.md). Start in an empty collection. Compare after each of the following steps.
+Use the [two synthetic files at 8e08c10](https://github.com/chidori31/document-intelligence/tree/8e08c101df5daee37b2bab0b4b28a1672d874359/examples) and the [CLI guide](https://github.com/chidori31/document-intelligence/blob/8e08c101df5daee37b2bab0b4b28a1672d874359/README.en.md). Start in an empty collection. Compare after each of the following steps.
 
 1. Index only `contract.txt` to get `insufficient_evidence`.
 2. Add `annex.txt` with `15 рабочих дней` to get `conflict`. [Download the report](docs/assets/terms-report.md).
 3. Reindex the annex with `10 рабочих дней` to get `consistent`.
 4. Reindex it with `10 дней` to get `ambiguous`.
 
-The exit codes shown are for `compare --require-consistent`. The rules only recognize supported phrasings.
+Each state has its own printable HTML file. Run the following after each step, using a fresh output name each time. The selection always includes both IDs. Until the annex is indexed, the file only reports the missing evidence.
+
+```sh
+python cli.py --db demo.db --org demo compare --document-id contract --document-id annex --format html --output result.html --require-consistent
+```
+
+The CLI emits a report even on exit code 3. The four results are [missing evidence](docs/assets/terms-insufficient_evidence.html), [different terms](docs/assets/terms-conflict.html), [matching terms](docs/assets/terms-consistent.html) and [unspecified day type](docs/assets/terms-ambiguous.html). These are the exact outputs of the [offline formatter](https://github.com/chidori31/document-intelligence/blob/8e08c101df5daee37b2bab0b4b28a1672d874359/comparison_report.py). Only supported phrasings are recognized.
 
 ## Buyer cabinet
 

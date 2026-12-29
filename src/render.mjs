@@ -171,13 +171,13 @@ export function render(lang, only = '') {
     ['conflict', t('15 days', '15 дней'), t('Both sources specify working days after signing. The counts disagree.', 'В обоих файлах указаны рабочие дни после подписания. Их количество различается.')],
     ['consistent', t('10 days', '10 дней'), t('The annex now says 10 working days. The recognized terms agree.', 'В приложении теперь указано 10 рабочих дней. Распознанные условия совпадают.')],
     ['ambiguous', t('Unclear', 'Без типа'), t('The annex says 10 days without saying whether they are working days.', 'В приложении указано 10 дней без уточнения, рабочие они или календарные.')],
-    ['insufficient_evidence', t('No annex', 'Нет файла'), t('One document alone cannot establish agreement. The report withholds source text.', 'Для сравнения нужен второй документ. В Markdown-отчёте нет исходного текста.')],
+    ['insufficient_evidence', t('No annex', 'Нет файла'), t('One document alone cannot establish agreement. The report withholds source text.', 'Для сравнения нужен второй документ. Отчёт скрывает исходный текст.')],
   ]
   const documents = project(2, 'Python · SQLite FTS5 · Tesseract',
     t('Where do the delivery terms disagree?', 'Где расходятся сроки поставки?'),
     t('Compare the same contract with different versions of its annex. The local CLI reports matching lines in Russian and can flag differences in CI. These examples use synthetic documents.',
       'Сравните один договор с разными версиями приложения. Локальная утилита находит строки со сроками и может остановить проверку CI. Все документы учебные.'),
-    download('terms-report.md', t('Sample report · MD', 'Пример отчёта · MD')) + code('document-intelligence'),
+    download('terms-report.md', t('10 vs 15 days · MD', '10 и 15 дней · MD')) + code('document-intelligence'),
     link(di + t('README.en.md', 'README.md'), t('Try the two text files', 'Повторить на двух файлах')),
     choices('terms', t('Choose the annex wording', 'Выбрать версию приложения'), versions, id => {
       const example = data.terms[id]
@@ -185,7 +185,8 @@ export function render(lang, only = '') {
         <div class="papers">${example.terms.length ? lines(example.terms.map(([file, loc, term, anchor]) =>
           `<div class="paper"><div>${file === 'annex' && id !== 'conflict' ? t('annex.txt · edited', 'annex.txt · правка') : link(di + 'examples/' + file + '.txt#L' + loc.split(':')[1], file + '.txt')} <span>${loc}</span></div>
           <p lang="ru">Срок поставки: <mark>${term}</mark> ${anchor}.</p></div>`)) :
-          `<div class="paper lone"><b>${t('1 of 2 documents', '1 из 2 документов')}</b><p>${t('The annex is missing. Import a second document to compare terms.', 'Приложение отсутствует. Добавьте второй документ со сроком поставки.')}</p></div>`}</div>`
+          `<div class="paper lone"><b>${t('1 of 2 documents', '1 из 2 документов')}</b><p>${t('The annex is missing. Import a second document to compare terms.', 'Приложение отсутствует. Добавьте второй документ со сроком поставки.')}</p></div>`}</div>
+        <div class="source"><a download href="${assets}terms-${id}.html">${t('Save this report · HTML (RU)', 'Скачать этот отчёт · HTML')} <span aria-hidden="true">↓</span></a></div>`
     }))
 
   const filters = [
@@ -340,7 +341,8 @@ export function render(lang, only = '') {
       <p class="lesson">${guide.lesson}</p>
 ${only === 'buyer' ? link(cabinet + '#paid/pending', t('View the missing item', 'Открыть товар вне счёта')) : ''}
 ${only === 'runbend' ? link(repo + '/runbend/pull/3', t('See how 12 seconds can beat 40 in a community example', 'Как 12 секунд могут дать больше, чем 40. Пример из PR')) : ''}
-${only === 'syncguard' ? link(repo + '/SyncGuard/blob/main/' + t('README.en.md#try-the-rules-without-docker', 'README.md#сверка-без-docker'), t('Try seven checks in Python without Docker', 'Семь проверок на Python без Docker')) : ''}
+${only === 'syncguard' ? link(repo + '/SyncGuard/blob/main/' + t('README.en.md#try-the-rules-without-docker', 'README.md#сверка-без-docker'), t('Try seven checks in Python without Docker', 'Семь проверок на Python без Docker')) + ' ' +
+  link(repo + '/SyncGuard/pull/2', t('See how the proposed JSON export handles an outage', 'Как в предложенном экспорте JSON отражается сбой 1С')) : ''}
 ${only === 'documents' ? link(di + t('README.en.md#compare-a-specific-pair', 'README.md#как-выбрать-документы-для-сравнения'), t('Compare the contract with a revised annex', 'Сравнить договор с новой редакцией приложения')) : ''}
     </section>
     <nav class="related" aria-label="${t('More projects','Другие проекты')}">

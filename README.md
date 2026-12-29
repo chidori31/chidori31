@@ -19,7 +19,7 @@ Would the result hold? In the [next 11 comparable Vite runs](https://chidori31.g
 | Project | What to try |
 | --- | --- |
 | [SyncGuard](https://github.com/chidori31/SyncGuard) | [Replay a 1C outage](https://chidori31.github.io/chidori31/syncguard/#checks-outage) and see why two Bitrix24 incidents stay open. |
-| [Document Intelligence](https://github.com/chidori31/document-intelligence) | [Compare a contract and its annex](https://chidori31.github.io/chidori31/documents/#terms-conflict) and trace 10 vs. 15 working days back to the source lines. |
+| [Document Intelligence](https://github.com/chidori31/document-intelligence) | [Compare a contract and its annex](https://chidori31.github.io/chidori31/documents/#terms-conflict) and [open the printable report](https://chidori31.github.io/chidori31/assets/terms-conflict.html) showing where 10 and 15 working days appear. |
 | [Buyer cabinet](https://github.com/chidori31/buyer-cabinet) | [Open the order](https://chidori31.github.io/buyer-cabinet/en/), search for `tee` and export the two matching rows as CSV. |
 | [Training](https://github.com/chidori31/training-booking-system) | [Cancel the only seat](https://chidori31.github.io/chidori31/training/#queue-promoted) and check who gets it when three people sign up. |
 | [CampusOps](https://github.com/chidori31/campusops-infrastructure-lab) | [Replay a rejected PATCH](https://chidori31.github.io/chidori31/campusops/#patch-conflict) and check whether either field changed after HTTP 409. |
@@ -28,6 +28,10 @@ Would the result hold? In the [next 11 comparable Vite runs](https://chidori31.g
 
 The CI replay is a projection based on recorded timings. All other examples use synthetic data. Select a result in the [gallery](https://chidori31.github.io/chidori31/) to copy its direct link or save a PNG.
 
+### Community contributions
+
 [A contribution to Runbend](https://github.com/chidori31/runbend/pull/3) shows how a 12-second cut can beat a 40-second cut. The [example and CLI test](https://github.com/chidori31/runbend/pull/3/files) use four synthetic jobs and the same step name three times.
+
+A [proposed JSON export for SyncGuard](https://github.com/chidori31/SyncGuard/pull/2) preserves the difference between a healthy check (`"0.00"`) and an unavailable source (`null`). Both examples use synthetic data.
 
 Found a case that a tool gets wrong? Open an issue in its repository with a small, anonymized example and the result you expected.

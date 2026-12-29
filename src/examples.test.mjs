@@ -77,6 +77,31 @@ test('the example report references both terms and no raw text appears on refusa
   assert.match(md, /conflict/)
 })
 
+test('each agreement scenario downloads its own self-contained CLI report in both guides', () => {
+  for (const [status, example] of Object.entries(data.terms)) {
+    const file = 'terms-' + status + '.html'
+    const report = read('../docs/assets/' + file)
+    assert.ok(report.includes('<code>' + status + '</code>'))
+    assert.equal((report.match(/<article /g) || []).length, example.terms.length)
+    assert.ok(report.includes("default-src 'none'") && report.includes('@media print'))
+    assert.doesNotMatch(report, /<script|https?:\/\//i)
+    for (const row of example.terms) {
+      for (const value of row) assert.ok(report.includes(value))
+    }
+    if (!example.terms.length) {
+      assert.match(report, /1 из 2/)
+      assert.doesNotMatch(report, /подписания|contract|annex/)
+    }
+    for (const lang of ['en', 'ru']) {
+      for (const slug of ['', 'documents']) {
+        const panel = render(lang, slug).split('id="terms-' + status + '"')[1].split('<p class="note">')[0]
+        assert.ok(panel.includes('assets/' + file + '"'))
+        assert.equal((panel.match(/<a download /g) || []).length, 1)
+      }
+    }
+  }
+})
+
 test('the two matching order lines keep the unpriced amount blank', () => {
   const [header, priced, pending, last] = read('../docs/assets/tees.csv').split('\r\n')
   assert.ok(header.startsWith('\uFEFF'))
@@ -319,6 +344,7 @@ test('every page has its own title, description and language for link previews',
 test('standalone guides link to a reviewed example for further reading', () => {
   for (const lang of ['en', 'ru']) {
     assert.ok(render(lang, 'runbend').includes('github.com/chidori31/runbend/pull/3"'))
+    assert.ok(render(lang, 'syncguard').includes('github.com/chidori31/SyncGuard/pull/2"'))
     assert.match(render(lang, 'syncguard'), /SyncGuard\/blob\/main\/README(?:\.en)?\.md#(?:try-the-rules-without-docker|сверка-без-docker)"/)
     assert.match(render(lang, 'documents'), /release\/document-intelligence\/README(?:\.en)?\.md#(?:compare-a-specific-pair|как-выбрать-документы-для-сравнения)"/)
   }
