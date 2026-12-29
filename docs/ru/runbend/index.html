@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Runbend · Время сборки · chidori31</title>
+  <meta name="description" content="Уберите 98 секунд из Windows и посмотрите, почему сборка Vite всё равно длится 6:16. Сравните с macOS и одним шагом в шести задачах.">
+  <link rel="canonical" href="https://chidori31.github.io/chidori31/ru/runbend/">
+  <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/runbend/">
+  <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/runbend/">
+  <link rel="alternate" hreflang="x-default" href="https://chidori31.github.io/chidori31/runbend/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chidori31.github.io/chidori31/ru/runbend/">
+  <meta property="og:title" content="Runbend · Время сборки · chidori31">
+  <meta property="og:description" content="Уберите 98 секунд из Windows и посмотрите, почему сборка Vite всё равно длится 6:16. Сравните с macOS и одним шагом в шести задачах.">
+  <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/cards/runbend-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Уберите 98 секунд из Windows и посмотрите, почему сборка Vite всё равно длится 6:16. Сравните с macOS и одним шагом в шести задачах.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f8fb">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/app.js"></script>
+</head>
+<body id="top" class="single">
+  <a class="skip" href="#runbend">К примеру</a>
+  <header class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a id="language" lang="en" hreflang="en" href="../../runbend/">English</a>
+    <a class="github" href="https://github.com/chidori31">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="project" id="runbend" aria-labelledby="runbend-title">
+      <div class="copy">
+        <p class="project-label"><span>01</span> Runbend</p>
+        <h1 id="runbend-title">Какую задачу CI ускорить первой?</h1>
+        <p>Сократите вдвое одну задачу или общий шаг шести задач в записи сборки Vite. Сравните экономию машинного времени с тем, на сколько раньше закончится сборка.</p>
+        <div class="actions"><a class="button" href="https://chidori31.github.io/runbend/#demo=vite&amp;job=161260266265&amp;cut=50&amp;a_job=161260266313&amp;a_cut=50">Сравнить задачи <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/runbend">Код <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">TypeScript · GitHub Actions · MIT</p>
+        <div class="source"><a class="" href="https://chidori31.github.io/runbend/series/ru/">Сравнить следующие 11 запусков <span aria-hidden="true">↗</span></a> · Модель сохраняет задержки старта. <a class="" href="https://github.com/chidori31/runbend/blob/main/docs/field-notes.md">Методика <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="lab ci" data-replay>
+      <nav class="chooser" aria-label="Ускорить вдвое задачу, две задачи или шаг">
+        <a href="#ci-mac" aria-controls="ci-mac">macOS</a>
+<a href="#ci-win" aria-controls="ci-win">Windows</a>
+<a href="#ci-both" aria-controls="ci-both">Обе</a>
+<a href="#ci-step" aria-controls="ci-step">Test serve</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="ci-mac">
+          <h2 class="mode">macOS</h2>
+          <div class="small-head"><span>vitejs/vite · CI</span><a class="" href="https://chidori31.github.io/runbend/#demo=vite&amp;job=161260266265&amp;cut=50">Все задачи <span aria-hidden="true">↗</span></a></div>
+        <div class="times" data-summary>
+          <div><small>Запись</small><strong>6:16</strong></div>
+          <div><small>Прогноз</small><strong>3:38</strong></div>
+          <div><small>Выигрыш</small><strong>158 с</strong></div>
+        </div>
+        <div class="tracks">
+          <div class="track"><span>macOS</span><div class="rail" aria-hidden="true"><i style="left:3.99%;width:94.15%"><b style="width:50.00%"></b></i></div><span>3:12</span></div>
+<div class="track"><span>Windows</span><div class="rail" aria-hidden="true"><i style="left:3.72%;width:52.39%"><b style="width:100.00%"></b></i></div><span>3:31</span></div>
+<div class="track"><span>Ubuntu¹</span><div class="rail" aria-hidden="true"><i style="left:4.79%;width:45.48%"><b style="width:100.00%"></b></i></div><span>3:09</span></div>
+        </div>
+        <div class="caption"><span>3 из 9 задач · ¹Node 22</span><span>Сумма по задачам −177 с</span></div>
+          <p class="note">Последней финиширует Windows в 3:31. Ещё 3 с ожидания и 4 с проверки дают 3:38.</p>
+        </div>
+<div class="screen" id="ci-win">
+          <h2 class="mode">Windows</h2>
+          <div class="small-head"><span>vitejs/vite · CI</span><a class="" href="https://chidori31.github.io/runbend/#demo=vite&amp;job=161260266313&amp;cut=50">Все задачи <span aria-hidden="true">↗</span></a></div>
+        <div class="times" data-summary>
+          <div><small>Запись</small><strong>6:16</strong></div>
+          <div><small>Прогноз</small><strong>6:16</strong></div>
+          <div><small>Выигрыш</small><strong>0 с</strong></div>
+        </div>
+        <div class="tracks">
+          <div class="track"><span>macOS</span><div class="rail" aria-hidden="true"><i style="left:3.99%;width:94.15%"><b style="width:100.00%"></b></i></div><span>6:09</span></div>
+<div class="track"><span>Windows</span><div class="rail" aria-hidden="true"><i style="left:3.72%;width:52.39%"><b style="width:50.25%"></b></i></div><span>1:53</span></div>
+<div class="track"><span>Ubuntu¹</span><div class="rail" aria-hidden="true"><i style="left:4.79%;width:45.48%"><b style="width:100.00%"></b></i></div><span>3:09</span></div>
+        </div>
+        <div class="caption"><span>3 из 9 задач · ¹Node 22</span><span>Сумма по задачам −98 с</span></div>
+          <p class="note">Windows экономит 98 с. Финальная проверка по-прежнему ждёт macOS.</p>
+        </div>
+<div class="screen" id="ci-both">
+          <h2 class="mode">Обе</h2>
+          <div class="small-head"><span>vitejs/vite · CI</span><a class="" href="https://chidori31.github.io/runbend/#demo=vite&amp;job=161260266265,161260266313&amp;cut=50">Все задачи <span aria-hidden="true">↗</span></a></div>
+        <div class="times" data-summary>
+          <div><small>Запись</small><strong>6:16</strong></div>
+          <div><small>Прогноз</small><strong>3:19</strong></div>
+          <div><small>Выигрыш</small><strong>177 с</strong></div>
+        </div>
+        <div class="tracks">
+          <div class="track"><span>macOS</span><div class="rail" aria-hidden="true"><i style="left:3.99%;width:94.15%"><b style="width:50.00%"></b></i></div><span>3:12</span></div>
+<div class="track"><span>Windows</span><div class="rail" aria-hidden="true"><i style="left:3.72%;width:52.39%"><b style="width:50.25%"></b></i></div><span>1:53</span></div>
+<div class="track"><span>Ubuntu¹</span><div class="rail" aria-hidden="true"><i style="left:4.79%;width:45.48%"><b style="width:100.00%"></b></i></div><span>3:09</span></div>
+        </div>
+        <div class="caption"><span>3 из 9 задач · ¹Node 22</span><span>Сумма по задачам −275 с</span></div>
+          <p class="note">macOS заканчивает в 3:12. Последняя задача Ubuntu завершается всего на 3 с раньше.</p>
+        </div>
+<div class="screen" id="ci-step">
+          <h2 class="mode">Test serve</h2>
+          <div class="small-head"><span>vitejs/vite · CI</span><a class="" href="https://chidori31.github.io/runbend/#demo=vite&amp;step=Test+serve&amp;cut=50">Все задачи <span aria-hidden="true">↗</span></a></div>
+        <div class="times" data-summary>
+          <div><small>Запись</small><strong>6:16</strong></div>
+          <div><small>Прогноз</small><strong>5:25</strong></div>
+          <div><small>Выигрыш</small><strong>51 с</strong></div>
+        </div>
+        <div class="tracks">
+          <div class="track"><span>macOS</span><div class="rail" aria-hidden="true"><i style="left:3.99%;width:94.15%"><b style="width:85.59%"></b></i></div><span>5:18</span></div>
+<div class="track"><span>Windows</span><div class="rail" aria-hidden="true"><i style="left:3.72%;width:52.39%"><b style="width:86.80%"></b></i></div><span>3:05</span></div>
+<div class="track"><span>Ubuntu¹</span><div class="rail" aria-hidden="true"><i style="left:4.79%;width:45.48%"><b style="width:84.80%"></b></i></div><span>2:43</span></div>
+        </div>
+        <div class="caption"><span>3 из 9 задач · ¹Node 22</span><span>Сумма по задачам −172 с</span></div>
+          <p class="note">Ускорили шаг вдвое в шести задачах. Из 172 с сэкономленной работы на время сборки повлияла 51 с.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+    <section class="walkthrough" aria-labelledby="try">
+      <h2 id="try">Как проверить</h2>
+      <ol>
+        <li><a class="guide-step" href="#ci-win">Начните с Windows <span aria-hidden="true">↑</span></a><p>После сокращения задача заканчивается в 1:53 вместо 3:31. Финальная проверка всё ещё ждёт окончания macOS в 6:09.</p></li>
+<li><a class="guide-step" href="#ci-mac">Ускорьте macOS <span aria-hidden="true">↑</span></a><p>При сокращении на 50% macOS заканчивает в 3:12. Теперь последней приходит Windows в 3:31. Добавьте семь секунд на ожидание и проверку.</p></li>
+      </ol>
+      <p class="lesson">Модель сохраняет наблюдавшиеся паузы. В следующих одиннадцати сопоставимых запусках расчётная экономия от ускорения macOS составила от 0 до 146 секунд.</p>
+
+<a class="" href="https://github.com/chidori31/runbend/issues/2">Задача для первого вклада <span aria-hidden="true">↗</span></a>
+    </section>
+    <nav class="related" aria-label="Другие проекты">
+      <a href="../">← Все проекты</a>
+      <a href="../syncguard/">SyncGuard →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a class="" href="https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md">Данные и методика <span aria-hidden="true">↗</span></a>
+    <a href="../../assets/FONT-LICENSE.txt">Golos Text · OFL</a>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+</body>
+</html>

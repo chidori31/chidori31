@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Training · Очередь · chidori31</title>
+  <meta name="description" content="Проследите, кому достанется единственное место после отмены. Узнайте, что произойдёт при повторной записи и когда можно скачать событие календаря.">
+  <link rel="canonical" href="https://chidori31.github.io/chidori31/ru/training/">
+  <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/training/">
+  <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/training/">
+  <link rel="alternate" hreflang="x-default" href="https://chidori31.github.io/chidori31/training/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chidori31.github.io/chidori31/ru/training/">
+  <meta property="og:title" content="Training · Очередь · chidori31">
+  <meta property="og:description" content="Проследите, кому достанется единственное место после отмены. Узнайте, что произойдёт при повторной записи и когда можно скачать событие календаря.">
+  <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/cards/training-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Проследите, кому достанется единственное место после отмены. Узнайте, что произойдёт при повторной записи и когда можно скачать событие календаря.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f8fb">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/app.js"></script>
+</head>
+<body id="top" class="single">
+  <a class="skip" href="#training">К примеру</a>
+  <header class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a id="language" lang="en" hreflang="en" href="../../training/">English</a>
+    <a class="github" href="https://github.com/chidori31">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="project" id="training" aria-labelledby="training-title">
+      <div class="copy">
+        <p class="project-label"><span>05</span> Training</p>
+        <h1 id="training-title">Кому достанется место?</h1>
+        <p>Три человека записываются на занятие с одним местом. Проследите за отменой, подтверждением и новой записью на примере трёх тестовых аккаунтов.</p>
+        <div class="actions"><a class="button" href="https://github.com/chidori31/training-booking-system/blob/main/README.md">Демо в двух окнах <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/training-booking-system">Код <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">Next.js · TypeScript · PostgreSQL</p>
+        <div class="source"><a class="" href="https://github.com/chidori31/training-booking-system/blob/main/tests/booking.test.mjs">Тест с десятью заявками на одно место <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="lab queue" data-replay>
+      <nav class="chooser" aria-label="Изменения очереди">
+        <a href="#queue-full" aria-controls="queue-full">Одно место</a>
+<a href="#queue-promoted" aria-controls="queue-promoted">A отменяет</a>
+<a href="#queue-confirmed" aria-controls="queue-confirmed">B подтверждает</a>
+<a href="#queue-return" aria-controls="queue-return">A вернулся</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="queue-full">
+          <h2 class="mode">Одно место</h2>
+          <div class="small-head"><span>Мобильность · 09:00</span><span>Занято 1/1</span></div>
+        <table data-summary>
+          <caption class="sr">Очередь после действия</caption>
+          <thead><tr><th>Участник</th><th>Статус</th><th>В очереди</th></tr></thead>
+          <tbody><tr><th scope="row">A</th><td class="CONFIRMED">Подтверждено</td><td>—</td></tr>
+<tr><th scope="row">B</th><td class="WAITLISTED">В очереди</td><td>1</td></tr>
+<tr><th scope="row">C</th><td class="WAITLISTED">В очереди</td><td>2</td></tr></tbody>
+        </table>
+          <p class="note">Участник A подтвердил единственное место. B записался раньше C и стоит первым в очереди.</p>
+        </div>
+<div class="screen" id="queue-promoted">
+          <h2 class="mode">A отменяет</h2>
+          <div class="small-head"><span>Мобильность · 09:00</span><span>Занято 1/1</span></div>
+        <table data-summary>
+          <caption class="sr">Очередь после действия</caption>
+          <thead><tr><th>Участник</th><th>Статус</th><th>В очереди</th></tr></thead>
+          <tbody><tr><th scope="row">A</th><td class="unknown">Нет записи</td><td>—</td></tr>
+<tr><th scope="row">B</th><td class="RESERVED">Место получено</td><td>—</td></tr>
+<tr><th scope="row">C</th><td class="WAITLISTED">В очереди</td><td>1</td></tr></tbody>
+        </table>
+          <p class="note">Отмена и передача места проходят в одной транзакции. Место достаётся B, а C становится первым в очереди.</p>
+        </div>
+<div class="screen" id="queue-confirmed">
+          <h2 class="mode">B подтверждает</h2>
+          <div class="small-head"><span>Мобильность · 09:00</span><span>Занято 1/1</span></div>
+        <table data-summary>
+          <caption class="sr">Очередь после действия</caption>
+          <thead><tr><th>Участник</th><th>Статус</th><th>В очереди</th></tr></thead>
+          <tbody><tr><th scope="row">A</th><td class="unknown">Нет записи</td><td>—</td></tr>
+<tr><th scope="row">B</th><td class="CONFIRMED">Подтверждено</td><td>—</td></tr>
+<tr><th scope="row">C</th><td class="WAITLISTED">В очереди</td><td>1</td></tr></tbody>
+        </table><div class="calendar"><a class="button" download href="../../assets/workout.ics">Пример · 30.12.2026 · .ics <span aria-hidden="true">↓</span></a></div>
+          <p class="note">После подтверждения B может скачать событие. В файле указаны название занятия и время с 06:00 до 06:45 UTC. В Москве это 09:00–09:45.</p>
+        </div>
+<div class="screen" id="queue-return">
+          <h2 class="mode">A вернулся</h2>
+          <div class="small-head"><span>Мобильность · 09:00</span><span>Занято 1/1</span></div>
+        <table data-summary>
+          <caption class="sr">Очередь после действия</caption>
+          <thead><tr><th>Участник</th><th>Статус</th><th>В очереди</th></tr></thead>
+          <tbody><tr><th scope="row">A</th><td class="WAITLISTED">В очереди</td><td>2</td></tr>
+<tr><th scope="row">B</th><td class="CONFIRMED">Подтверждено</td><td>—</td></tr>
+<tr><th scope="row">C</th><td class="WAITLISTED">В очереди</td><td>1</td></tr></tbody>
+        </table>
+          <p class="note">A записался повторно и встал в конец очереди. Теперь C получит место первым.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+    <section class="walkthrough" aria-labelledby="try">
+      <h2 id="try">Как проверить</h2>
+      <ol>
+        <li><a class="guide-step" href="#queue-promoted">Отмените первую запись <span aria-hidden="true">↑</span></a><p>B записался в очередь раньше C. При отмене место переходит к B, а C становится первым в очереди. Вместимость занятия остаётся прежней.</p></li>
+<li><a class="guide-step" href="#queue-return">Запишите A повторно <span aria-hidden="true">↑</span></a><p>После подтверждения B участник A возвращается. Новая запись попадает в конец очереди после C. Прежняя позиция не восстанавливается.</p></li>
+      </ol>
+      <p class="lesson">В состоянии с подтверждением доступен пример события на 45 минут. Время записано в UTC, сведений об участнике нет. При отмене скачанный файл сам не обновляется.</p>
+
+
+    </section>
+    <nav class="related" aria-label="Другие проекты">
+      <a href="../">← Все проекты</a>
+      <a href="../campusops/">CampusOps →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a class="" href="https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md">Данные и методика <span aria-hidden="true">↗</span></a>
+    <a href="../../assets/FONT-LICENSE.txt">Golos Text · OFL</a>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+</body>
+</html>

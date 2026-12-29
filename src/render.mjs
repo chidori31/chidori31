@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs'
 
+import { guides } from './guides.mjs'
+
 const data = JSON.parse(readFileSync(new URL('./observations.json', import.meta.url), 'utf8'))
 const samples = JSON.parse(readFileSync(new URL('./samples.json', import.meta.url), 'utf8'))
 const repo = 'https://github.com/chidori31'
@@ -14,16 +16,24 @@ const mark = '<span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
 const external = '<span aria-hidden="true">↗</span>'
 const link = (url, label, cls = '') => `<a class="${cls}" href="${url}">${label} ${external}</a>`
 
-export function render(lang) {
+export const slugs = Object.keys(guides(en => en))
+export const pageUrl = (lang, slug = '') => base + (lang === 'ru' ? 'ru/' : '') + (slug ? slug + '/' : '')
+
+export function render(lang, only = '') {
+  if (only && !slugs.includes(only)) throw new RangeError('Unknown project')
   const ru = lang === 'ru'
   const t = (en, rus) => ru ? rus : en
-  const assets = ru ? '../assets/' : 'assets/'
-  const url = base + (ru ? 'ru/' : '')
+  const assets = (only ? '../' : '') + (ru ? '../assets/' : 'assets/')
+  const url = pageUrl(lang, only)
+  const suffix = only ? only + '/' : ''
+  const guide = guides(t)[only]
+  const level = only ? 'h1' : 'h2'
+  const sublevel = only ? 'h2' : 'h3'
   const number = n => new Intl.NumberFormat(ru ? 'ru-RU' : 'en-US').format(n)
   const money = n => number(n) + ' ₽'
   const sec = t('s', ' с')
   const title = t('CI and data checks', 'Проверка CI и данных')
-  const description = t(
+  const description = guide?.description ?? t(
     'Eight projects by chidori31. Replay a Vite build, reconcile orders, check a contract or follow a queue. Try 30 cases with links to the code.',
     'Восемь проектов chidori31. Разберите сборку Vite, сверьте заказы, сравните сроки и проверьте работу очереди. 30 примеров со ссылками на код.'
   )
@@ -37,14 +47,16 @@ export function render(lang) {
     ['news', 'University News', t('Draft review', 'Черновик')],
     ['vsm', t('VSM Training', 'ВСМ'), t('Group progress', 'Группа')],
   ]
+  const index = projects.findIndex(([id]) => id === only)
+  const selected = projects[index]
   const project = (index, tech, question, text, buttons, proof, demo) => {
     const [id, name] = projects[index]
     return `<section class="project" id="${id}" aria-labelledby="${id}-title">
       <div class="copy">
         <p class="project-label"><span>0${index + 1}</span> ${name}</p>
-        <h2 id="${id}-title">${question}</h2>
+        <${level} id="${id}-title">${question}</${level}>
         <p>${text}</p>
-        <div class="actions">${buttons}</div>
+        <div class="actions">${buttons}${only ? '' : `<a class="case-link" href="${id}/">${t('Walkthrough','Разбор')} →</a>`}</div>
         <p class="tech">${tech}</p>
         <div class="source">${proof}</div>
       </div>
@@ -60,7 +72,7 @@ export function render(lang) {
       </nav>
       <div class="screens">
         ${lines(states.map(([id, name, note]) => `<div class="screen" id="${group}-${id}">
-          <h3 class="mode">${name}</h3>
+          <${sublevel} class="mode">${name}</${sublevel}>
           ${body(id)}
           <p class="note">${note}</p>
         </div>`))}
@@ -290,37 +302,63 @@ export function render(lang) {
       </div>`
     }))
 
+  const cases = [run, sync, documents, buyer, training, campus, news, group]
+  const next = projects[(index + 1) % projects.length]
+  const language = only ? t('../ru/', '../../') + suffix : t('ru/', '../')
+  const home = only ? '../' : '#top'
+  const card = only ? 'cards/' + only + '-' + lang + '.png' : 'preview.png'
+  const alt = only ? description : projects.map(([,name]) => name).join(' · ')
+  const heading = only ? selected[1] + ' · ' + selected[2] : title
+  const story = guide ? `
+    <section class="walkthrough" aria-labelledby="try">
+      <h2 id="try">${t('Try it in two steps', 'Как проверить')}</h2>
+      <ol>
+        ${lines(guide.steps.map(([scene, label, explanation]) =>
+          `<li><a class="guide-step" href="#${scene}">${label} <span aria-hidden="true">↑</span></a><p>${explanation}</p></li>`))}
+      </ol>
+      <p class="lesson">${guide.lesson}</p>
+${only === 'buyer' ? link(site + '/buyer-cabinet/#paid/pending', t('View the missing item', 'Открыть товар вне счёта')) : ''}
+${only === 'runbend' ? link(repo + '/runbend/issues/2', t('Try a first contribution', 'Задача для первого вклада')) : ''}
+    </section>
+    <nav class="related" aria-label="${t('More projects','Другие проекты')}">
+      <a href="../">← ${t('All projects', 'Все проекты')}</a>
+      <a href="../${next[0]}/">${next[1]} →</a>
+    </nav>` : ''
+
   return `<!doctype html>
 <html lang="${lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${title} · chidori31</title>
+  <title>${heading} · chidori31</title>
   <meta name="description" content="${description}">
   <link rel="canonical" href="${url}">
-  <link rel="alternate" hreflang="en" href="${base}">
-  <link rel="alternate" hreflang="ru" href="${base}ru/">
-  <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="en" href="${base}${suffix}">
+  <link rel="alternate" hreflang="ru" href="${base}ru/${suffix}">
+  <link rel="alternate" hreflang="x-default" href="${base}${suffix}">
+  <meta property="og:type" content="${only ? 'article' : 'website'}">
   <meta property="og:url" content="${url}">
-  <meta property="og:title" content="${title} · chidori31">
+  <meta property="og:title" content="${heading} · chidori31">
   <meta property="og:description" content="${description}">
-  <meta property="og:image" content="${base}assets/preview.png">
-  <meta property="og:image:alt" content="Runbend · SyncGuard · Document Intelligence · Buyer cabinet · Training · CampusOps · University News · VSM Training">
+  <meta property="og:image" content="${base}assets/${card}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${alt}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f7f8fb">
   <link rel="icon" href="${assets}icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${assets}style.css">
   <script defer src="${assets}app.js"></script>
 </head>
-<body id="top">
-  <a class="skip" href="#runbend">${t('Skip to projects', 'К проектам')}</a>
+<body id="top"${only ? ' class="single"' : ''}>
+  <a class="skip" href="#${only || 'runbend'}">${only ? t('Skip to example', 'К примеру') : t('Skip to projects', 'К проектам')}</a>
   <header class="wrap">
-    <a class="brand" href="#top">${mark}chidori31</a>
-    <a id="language" lang="${t('ru', 'en')}" hreflang="${t('ru', 'en')}" href="${t('ru/', '../')}">${t('По-русски', 'English')}</a>
+    <a class="brand" href="${home}">${mark}chidori31</a>
+    <a id="language" lang="${t('ru', 'en')}" hreflang="${t('ru', 'en')}" href="${language}">${t('По-русски', 'English')}</a>
     ${link(repo, 'GitHub', 'github')}
   </header>
   <main class="wrap">
-    <div class="intro">
+    ${only ? cases[index] + story : `<div class="intro">
       <h1>${t('Developer tools<br>for <em>CI and data.</em>', 'Инструменты<br>для <em>CI и данных.</em>')}</h1>
       <div class="index">
         <p>${t('Eight projects, 30 examples. Change a scenario, inspect the result and follow the link to the code.', 'Восемь проектов и 30 примеров. Выберите сценарий, проверьте результат и откройте код.')}</p>
@@ -328,10 +366,10 @@ export function render(lang) {
           `<a href="#${id}"><span>0${i + 1}</span>${name}</a>`))}</nav>
       </div>
     </div>
-    ${lines([run, sync, documents, buyer, training, campus, news, group])}
+    ${lines(cases)}`}
   </main>
   <footer class="wrap">
-    <a class="brand" href="#top">${mark}chidori31</a>
+    <a class="brand" href="${home}">${mark}chidori31</a>
     ${link(repo + '/chidori31/blob/main/EXAMPLES.md', t('Data and methods', 'Данные и методика'))}
     <a href="${assets}FONT-LICENSE.txt">Golos Text · OFL</a>
     <a href="#top">${t('Back to top', 'Наверх')} ↑</a>

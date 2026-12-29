@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ВСМ · Группа · chidori31</title>
+  <meta name="description" content="В учебной группе восемь человек. Отберите завершённые попытки, проверьте доступность разбора и отличите отсутствие оценки от нуля.">
+  <link rel="canonical" href="https://chidori31.github.io/chidori31/ru/vsm/">
+  <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/vsm/">
+  <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/vsm/">
+  <link rel="alternate" hreflang="x-default" href="https://chidori31.github.io/chidori31/vsm/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chidori31.github.io/chidori31/ru/vsm/">
+  <meta property="og:title" content="ВСМ · Группа · chidori31">
+  <meta property="og:description" content="В учебной группе восемь человек. Отберите завершённые попытки, проверьте доступность разбора и отличите отсутствие оценки от нуля.">
+  <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/cards/vsm-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="В учебной группе восемь человек. Отберите завершённые попытки, проверьте доступность разбора и отличите отсутствие оценки от нуля.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f8fb">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/app.js"></script>
+</head>
+<body id="top" class="single">
+  <a class="skip" href="#vsm">К примеру</a>
+  <header class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a id="language" lang="en" hreflang="en" href="../../vsm/">English</a>
+    <a class="github" href="https://github.com/chidori31">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="project" id="vsm" aria-labelledby="vsm-title">
+      <div class="copy">
+        <p class="project-label"><span>08</span> ВСМ</p>
+        <h1 id="vsm-title">Какие попытки уже можно разобрать?</h1>
+        <p>Отберите участников по состоянию задания. Номера 01–08 помогут проследить за вымышленными участниками при смене фильтра.</p>
+        <div class="actions"><a class="button" href="https://github.com/chidori31/vsm-training-platform/blob/main/docs/TRAINING_GUIDE.md#учебная-группа">Пример для инструктора <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/vsm-training-platform">Код <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">React · TypeScript · FastAPI · PostgreSQL</p>
+        <div class="source"><a class="" href="https://github.com/chidori31/vsm-training-platform/blob/main/frontend/src/training/Roster.test.tsx">Тесты поиска и фильтров <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="lab roster" data-replay>
+      <nav class="chooser" aria-label="Состояние задания">
+        <a href="#roster-all" aria-controls="roster-all">Вся группа</a>
+<a href="#roster-waiting" aria-controls="roster-waiting">Не начато</a>
+<a href="#roster-active" aria-controls="roster-active">В процессе</a>
+<a href="#roster-complete" aria-controls="roster-complete">Завершено</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="roster-all">
+          <h2 class="mode">Вся группа</h2>
+          <div data-summary>
+        <div class="small-head"><span>В списке · 8/8</span><span>Для разбора · 4</span></div>
+        <ol class="people" aria-label="Восемь участников">
+          <li class="selected complete"><b>01</b><span>Завершено</span></li>
+<li class="selected active"><b>02</b><span>В процессе</span></li>
+<li class="selected waiting"><b>03</b><span>Не начато</span></li>
+<li class="selected complete"><b>04</b><span>Завершено</span></li>
+<li class="selected active"><b>05</b><span>В процессе</span></li>
+<li class="selected waiting"><b>06</b><span>Не начато</span></li>
+<li class="selected complete"><b>07</b><span>Завершено</span></li>
+<li class="selected complete"><b>08</b><span>Завершено</span></li>
+        </ol>
+      </div>
+          <p class="note">Четверо из восьми завершили задание. Двое ещё работают и двое пока не приступили.</p>
+        </div>
+<div class="screen" id="roster-waiting">
+          <h2 class="mode">Не начато</h2>
+          <div data-summary>
+        <div class="small-head"><span>В списке · 2/8</span><span>Для разбора · 0</span></div>
+        <ol class="people" aria-label="Восемь участников">
+          <li class="excluded"><b>01</b><span>Скрыт</span></li>
+<li class="excluded"><b>02</b><span>Скрыт</span></li>
+<li class="selected waiting"><b>03</b><span>Не начато</span></li>
+<li class="excluded"><b>04</b><span>Скрыт</span></li>
+<li class="excluded"><b>05</b><span>Скрыт</span></li>
+<li class="selected waiting"><b>06</b><span>Не начато</span></li>
+<li class="excluded"><b>07</b><span>Скрыт</span></li>
+<li class="excluded"><b>08</b><span>Скрыт</span></li>
+        </ol>
+      </div>
+          <p class="note">Участники 03 и 06 пока не приступили. Баллов ещё нет, и интерфейс оставляет их без оценки.</p>
+        </div>
+<div class="screen" id="roster-active">
+          <h2 class="mode">В процессе</h2>
+          <div data-summary>
+        <div class="small-head"><span>В списке · 2/8</span><span>Для разбора · 0</span></div>
+        <ol class="people" aria-label="Восемь участников">
+          <li class="excluded"><b>01</b><span>Скрыт</span></li>
+<li class="selected active"><b>02</b><span>В процессе</span></li>
+<li class="excluded"><b>03</b><span>Скрыт</span></li>
+<li class="excluded"><b>04</b><span>Скрыт</span></li>
+<li class="selected active"><b>05</b><span>В процессе</span></li>
+<li class="excluded"><b>06</b><span>Скрыт</span></li>
+<li class="excluded"><b>07</b><span>Скрыт</span></li>
+<li class="excluded"><b>08</b><span>Скрыт</span></li>
+        </ol>
+      </div>
+          <p class="note">Два участника проходят задание. Инструктор сможет перейти к разбору после завершения.</p>
+        </div>
+<div class="screen" id="roster-complete">
+          <h2 class="mode">Завершено</h2>
+          <div data-summary>
+        <div class="small-head"><span>В списке · 4/8</span><span>Для разбора · 4</span></div>
+        <ol class="people" aria-label="Восемь участников">
+          <li class="selected complete"><b>01</b><span>Завершено</span></li>
+<li class="excluded"><b>02</b><span>Скрыт</span></li>
+<li class="excluded"><b>03</b><span>Скрыт</span></li>
+<li class="selected complete"><b>04</b><span>Завершено</span></li>
+<li class="excluded"><b>05</b><span>Скрыт</span></li>
+<li class="excluded"><b>06</b><span>Скрыт</span></li>
+<li class="selected complete"><b>07</b><span>Завершено</span></li>
+<li class="selected complete"><b>08</b><span>Завершено</span></li>
+        </ol>
+      </div>
+          <p class="note">У каждой из четырёх попыток есть кнопка разбора. Сводка затруднений при смене фильтра сохраняется для всей группы.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+    <section class="walkthrough" aria-labelledby="try">
+      <h2 id="try">Как проверить</h2>
+      <ol>
+        <li><a class="guide-step" href="#roster-complete">Отберите завершённые попытки <span aria-hidden="true">↑</span></a><p>Четверо закончили задание. Инструктор может открыть каждую из этих попыток. Для сравнения на схеме остаются номера остальных участников.</p></li>
+<li><a class="guide-step" href="#roster-waiting">Найдите участников без оценки <span aria-hidden="true">↑</span></a><p>Участники 03 и 06 ещё не начали. Нулевая оценка ошибочно записала бы им результат за задание, которое они пока не выполняли.</p></li>
+      </ol>
+      <p class="lesson">В приложении строки вне фильтра скрыты. После разбора инструктор возвращается к тому же списку. При смене задания фильтр сбрасывается.</p>
+
+
+    </section>
+    <nav class="related" aria-label="Другие проекты">
+      <a href="../">← Все проекты</a>
+      <a href="../runbend/">Runbend →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a class="" href="https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md">Данные и методика <span aria-hidden="true">↗</span></a>
+    <a href="../../assets/FONT-LICENSE.txt">Golos Text · OFL</a>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+</body>
+</html>

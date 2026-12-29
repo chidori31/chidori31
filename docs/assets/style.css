@@ -86,6 +86,64 @@ h2 { font-size: clamp(2rem, 3.04vw, 2.8rem); line-height: 1.11; letter-spacing: 
 .tech, .source { font-size: .84rem; line-height: 1.55 }
 .source { margin-top: 7px; color: var(--muted) }
 .source a { color: var(--blue); font-weight: 500 }
+.case-link, .guide-step, .walkthrough > a, .related a {
+  color: var(--blue);
+  font-weight: 550;
+  display: inline-block;
+  padding-block: 7px;
+}
+.case-link { font-size: .9rem }
+.single h1 {
+  font-size: clamp(2.15rem, 3.65vw, 3.3rem);
+  line-height: 1.06;
+  letter-spacing: -.055em;
+  margin: 20px 0 16px;
+}
+.walkthrough { padding: clamp(30px, 4vw, 60px) 0 }
+.walkthrough h2 {
+  font-size: clamp(1.7rem, 2.5vw, 2.1rem);
+  margin: 0 0 1.1em;
+}
+.walkthrough ol {
+  display: grid;
+  gap: 20px 6vw;
+  grid-template-columns: repeat(auto-fit, minmax(min(345px, 100%), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: steps;
+}
+.walkthrough li {
+  counter-increment: steps;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 3px 14px;
+}
+.walkthrough li::before {
+  content: '0' counter(steps);
+  grid-row: 1/3;
+  padding-top: 11px;
+  font: 600 .85rem/1.5 var(--mono);
+}
+.guide-step { font-size: 1.08rem; justify-self: start }
+.walkthrough li p { color: var(--muted) }
+.lesson {
+  margin-top: 32px;
+  padding-left: 18px;
+  max-width: 77ch;
+  border-left: 3px solid var(--blue);
+}
+.walkthrough > a { margin: 12px 0 0 21px }
+.related {
+  padding-block: 15px;
+  display: flex;
+  gap: 4px 20px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--line);
+}
 .lab {
   --pad: clamp(21px, 2.2vw, 34px);
   background: white;
@@ -122,7 +180,7 @@ h2 { font-size: clamp(2rem, 3.04vw, 2.8rem); line-height: 1.11; letter-spacing: 
 .chooser a[aria-current]:hover { color: white; background: #193ac3 }
 .chooser a:focus-visible { outline-offset: 1px }
 .lab:not(.ready) .screen + .screen { margin-top: 2rem; border-top: 1px solid; padding-top: 1.5rem }
-.mode { margin: 0 0 1rem }
+.mode { margin: 0 0 1rem; font-size: 1.17rem; letter-spacing: -.02em }
 .small-head, .caption, .subtotal, .item, .paper div {
   display: flex;
   align-items: center;

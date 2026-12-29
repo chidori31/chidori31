@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document Intelligence · Source lines · chidori31</title>
+  <meta name="description" content="Compare a contract and its annex line by line. See when 10 days, 15 working days and a missing source lead to different results in a local Python CLI.">
+  <link rel="canonical" href="https://chidori31.github.io/chidori31/documents/">
+  <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/documents/">
+  <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/documents/">
+  <link rel="alternate" hreflang="x-default" href="https://chidori31.github.io/chidori31/documents/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chidori31.github.io/chidori31/documents/">
+  <meta property="og:title" content="Document Intelligence · Source lines · chidori31">
+  <meta property="og:description" content="Compare a contract and its annex line by line. See when 10 days, 15 working days and a missing source lead to different results in a local Python CLI.">
+  <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/cards/documents-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Compare a contract and its annex line by line. See when 10 days, 15 working days and a missing source lead to different results in a local Python CLI.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f8fb">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/app.js"></script>
+</head>
+<body id="top" class="single">
+  <a class="skip" href="#documents">Skip to example</a>
+  <header class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a id="language" lang="ru" hreflang="ru" href="../ru/documents/">По-русски</a>
+    <a class="github" href="https://github.com/chidori31">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="project" id="documents" aria-labelledby="documents-title">
+      <div class="copy">
+        <p class="project-label"><span>03</span> Document Intelligence</p>
+        <h1 id="documents-title">Where do the delivery terms disagree?</h1>
+        <p>Compare the same contract with different versions of its annex. The local CLI reports matching lines in Russian and can flag differences in CI. These examples use synthetic documents.</p>
+        <div class="actions"><a class="button" download href="../assets/terms-report.md">Sample report · MD <span aria-hidden="true">↓</span></a><a class="code" href="https://github.com/chidori31/document-intelligence">Source <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">Python · SQLite FTS5 · Tesseract</p>
+        <div class="source"><a class="" href="https://github.com/chidori31/document-intelligence/blob/release/document-intelligence/README.en.md">Try the two text files <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="lab terms" data-replay>
+      <nav class="chooser" aria-label="Choose the annex wording">
+        <a href="#terms-conflict" aria-controls="terms-conflict">15 days</a>
+<a href="#terms-consistent" aria-controls="terms-consistent">10 days</a>
+<a href="#terms-ambiguous" aria-controls="terms-ambiguous">Unclear</a>
+<a href="#terms-insufficient_evidence" aria-controls="terms-insufficient_evidence">No annex</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="terms-conflict">
+          <h2 class="mode">15 days</h2>
+          <div class="small-head" data-summary><strong class="status conflict">conflict</strong><span>exit 3</span></div>
+        <div class="papers"><div class="paper"><div><a class="" href="https://github.com/chidori31/document-intelligence/blob/release/document-intelligence/examples/contract.txt#L3">contract.txt <span aria-hidden="true">↗</span></a> <span>line:3</span></div>
+          <p lang="ru">Срок поставки: <mark>10 рабочих дней</mark> после подписания договора.</p></div>
+<div class="paper"><div><a class="" href="https://github.com/chidori31/document-intelligence/blob/release/document-intelligence/examples/annex.txt#L2">annex.txt <span aria-hidden="true">↗</span></a> <span>line:2</span></div>
+          <p lang="ru">Срок поставки: <mark>15 рабочих дней</mark> после подписания договора.</p></div></div>
+          <p class="note">Both sources specify working days after signing. The counts disagree.</p>
+        </div>
+<div class="screen" id="terms-consistent">
+          <h2 class="mode">10 days</h2>
+          <div class="small-head" data-summary><strong class="status consistent">consistent</strong><span>exit 0</span></div>
+        <div class="papers"><div class="paper"><div><a class="" href="https://github.com/chidori31/document-intelligence/blob/release/document-intelligence/examples/contract.txt#L3">contract.txt <span aria-hidden="true">↗</span></a> <span>line:3</span></div>
+          <p lang="ru">Срок поставки: <mark>10 рабочих дней</mark> после подписания договора.</p></div>
+<div class="paper"><div>annex.txt · edited <span>line:2</span></div>
+          <p lang="ru">Срок поставки: <mark>10 рабочих дней</mark> после подписания договора.</p></div></div>
+          <p class="note">The annex now says 10 working days. The recognized terms agree.</p>
+        </div>
+<div class="screen" id="terms-ambiguous">
+          <h2 class="mode">Unclear</h2>
+          <div class="small-head" data-summary><strong class="status ambiguous">ambiguous</strong><span>exit 3</span></div>
+        <div class="papers"><div class="paper"><div><a class="" href="https://github.com/chidori31/document-intelligence/blob/release/document-intelligence/examples/contract.txt#L3">contract.txt <span aria-hidden="true">↗</span></a> <span>line:3</span></div>
+          <p lang="ru">Срок поставки: <mark>10 рабочих дней</mark> после подписания договора.</p></div>
+<div class="paper"><div>annex.txt · edited <span>line:2</span></div>
+          <p lang="ru">Срок поставки: <mark>10 дней</mark> после подписания договора.</p></div></div>
+          <p class="note">The annex says 10 days without saying whether they are working days.</p>
+        </div>
+<div class="screen" id="terms-insufficient_evidence">
+          <h2 class="mode">No annex</h2>
+          <div class="small-head" data-summary><strong class="status insufficient_evidence">insufficient_evidence</strong><span>exit 3</span></div>
+        <div class="papers"><div class="paper lone"><b>1 of 2 documents</b><p>The annex is missing. Import a second document to compare terms.</p></div></div>
+          <p class="note">One document alone cannot establish agreement. The report withholds source text.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+    <section class="walkthrough" aria-labelledby="try">
+      <h2 id="try">Try it in two steps</h2>
+      <ol>
+        <li><a class="guide-step" href="#terms-conflict">Find the conflicting lines <span aria-hidden="true">↑</span></a><p>The contract says ten working days after signing. The annex gives fifteen. The exported Markdown report includes a line reference for each term.</p></li>
+<li><a class="guide-step" href="#terms-ambiguous">Remove the day type <span aria-hidden="true">↑</span></a><p>The two numbers now match. The annex does not say whether the days are working or calendar days, so the comparison remains ambiguous.</p></li>
+      </ol>
+      <p class="lesson">With only one file, the tool cannot make a comparison. The strict CLI option returns exit code 3 for each result that needs review.</p>
+
+
+    </section>
+    <nav class="related" aria-label="More projects">
+      <a href="../">← All projects</a>
+      <a href="../buyer/">Buyer cabinet →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a class="" href="https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md">Data and methods <span aria-hidden="true">↗</span></a>
+    <a href="../assets/FONT-LICENSE.txt">Golos Text · OFL</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабинет покупателя · Выгрузка CSV · chidori31</title>
+  <meta name="description" content="В заявке десять позиций, в счёте девять. Сравните два тройника, проверьте сумму 5 880 ₽ и скачайте только найденные строки в CSV.">
+  <link rel="canonical" href="https://chidori31.github.io/chidori31/ru/buyer/">
+  <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/buyer/">
+  <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/buyer/">
+  <link rel="alternate" hreflang="x-default" href="https://chidori31.github.io/chidori31/buyer/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chidori31.github.io/chidori31/ru/buyer/">
+  <meta property="og:title" content="Кабинет покупателя · Выгрузка CSV · chidori31">
+  <meta property="og:description" content="В заявке десять позиций, в счёте девять. Сравните два тройника, проверьте сумму 5 880 ₽ и скачайте только найденные строки в CSV.">
+  <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/cards/buyer-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="В заявке десять позиций, в счёте девять. Сравните два тройника, проверьте сумму 5 880 ₽ и скачайте только найденные строки в CSV.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f8fb">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/app.js"></script>
+</head>
+<body id="top" class="single">
+  <a class="skip" href="#buyer">К примеру</a>
+  <header class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a id="language" lang="en" hreflang="en" href="../../buyer/">English</a>
+    <a class="github" href="https://github.com/chidori31">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="project" id="buyer" aria-labelledby="buyer-title">
+      <div class="copy">
+        <p class="project-label"><span>04</span> Кабинет покупателя</p>
+        <h1 id="buyer-title">Какие товары вошли в счёт?</h1>
+        <p>В учебной заявке десять позиций. Найдите «тройник» в кабинете или переключите фильтр для двух найденных товаров здесь. В CSV сохраняются пустые ячейки для неизвестных цен.</p>
+        <div class="actions"><a class="button" href="https://chidori31.github.io/buyer-cabinet/">Открыть заявку <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/buyer-cabinet">Код <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">JavaScript · CSS · HTML</p>
+        <div class="source"><a download href="../../assets/tees.csv">Скачать обе строки · CSV ↓</a></div>
+      </div>
+      <div class="lab order" data-replay>
+      <nav class="chooser" aria-label="Фильтр двух найденных товаров">
+        <a href="#order-all" aria-controls="order-all">Две позиции</a>
+<a href="#order-priced" aria-controls="order-priced">Подобраны</a>
+<a href="#order-pending" aria-controls="order-pending">Ждут подбора</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="order-all">
+          <h2 class="mode">Две позиции</h2>
+          <div class="small-head"><span>№ 853933</span><span lang="ru">«тройник»</span></div>
+        <div class="items"><div class="item"><div><b lang="ru">Тройник DN110 45°</b><small>DEMO-005 · 6 шт.</small></div><b>5 880 ₽</b></div>
+<div class="item"><div><b lang="ru">Тройник DN160/110 45°</b><small>Ждёт подбора · 4 шт.</small></div><b>—</b></div></div>
+        <div class="subtotal" data-summary><span>По подобранным</span><strong>5 880 ₽</strong></div>
+          <p class="note">Цена есть только у первой строки. В исходном счёте по-прежнему 131 786 ₽.</p>
+        </div>
+<div class="screen" id="order-priced">
+          <h2 class="mode">Подобраны</h2>
+          <div class="small-head"><span>№ 853933</span><span lang="ru">«тройник»</span></div>
+        <div class="items"><div class="item"><div><b lang="ru">Тройник DN110 45°</b><small>DEMO-005 · 6 шт.</small></div><b>5 880 ₽</b></div></div>
+        <div class="subtotal" data-summary><span>По подобранным</span><strong>5 880 ₽</strong></div>
+          <p class="note">Шесть тройников по 980 ₽ стоят 5 880 ₽.</p>
+        </div>
+<div class="screen" id="order-pending">
+          <h2 class="mode">Ждут подбора</h2>
+          <div class="small-head"><span>№ 853933</span><span lang="ru">«тройник»</span></div>
+        <div class="items"><div class="item"><div><b lang="ru">Тройник DN160/110 45°</b><small>Ждёт подбора · 4 шт.</small></div><b>—</b></div></div>
+        <div class="subtotal" data-summary><span>По подобранным</span><strong>—</strong></div>
+          <p class="note">Для четырёх тройников цена пока неизвестна. В CSV ячейка суммы останется пустой.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+    <section class="walkthrough" aria-labelledby="try">
+      <h2 id="try">Как проверить</h2>
+      <ol>
+        <li><a class="guide-step" href="#order-priced">Пересчитайте строку с ценой <span aria-hidden="true">↑</span></a><p>Шесть тройников по 980 ₽ дают 5 880 ₽. Это сумма отфильтрованных строк. Исходный счёт по-прежнему включает девять позиций.</p></li>
+<li><a class="guide-step" href="#order-pending">Проверьте вторую позицию <span aria-hidden="true">↑</span></a><p>Для четырёх тройников другого размера цена ещё неизвестна. В CSV пустыми остаются и цена за единицу, и сумма строки.</p></li>
+      </ol>
+      <p class="lesson">После оплаты сумма счёта остаётся 131 786 ₽. В кабинете можно открыть одну позицию, которую поставщик не смог подобрать.</p>
+<a class="" href="https://chidori31.github.io/buyer-cabinet/#paid/pending">Открыть товар вне счёта <span aria-hidden="true">↗</span></a>
+
+    </section>
+    <nav class="related" aria-label="Другие проекты">
+      <a href="../">← Все проекты</a>
+      <a href="../training/">Training →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a class="" href="https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md">Данные и методика <span aria-hidden="true">↗</span></a>
+    <a href="../../assets/FONT-LICENSE.txt">Golos Text · OFL</a>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+</body>
+</html>

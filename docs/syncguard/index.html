@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SyncGuard · Order reconciliation · chidori31</title>
+  <meta name="description" content="Reconcile three Bitrix24 deals with 1C orders. A failed API call leaves two discrepancies open until fresh data confirms the fix.">
+  <link rel="canonical" href="https://chidori31.github.io/chidori31/syncguard/">
+  <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/syncguard/">
+  <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/syncguard/">
+  <link rel="alternate" hreflang="x-default" href="https://chidori31.github.io/chidori31/syncguard/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chidori31.github.io/chidori31/syncguard/">
+  <meta property="og:title" content="SyncGuard · Order reconciliation · chidori31">
+  <meta property="og:description" content="Reconcile three Bitrix24 deals with 1C orders. A failed API call leaves two discrepancies open until fresh data confirms the fix.">
+  <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/cards/syncguard-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Reconcile three Bitrix24 deals with 1C orders. A failed API call leaves two discrepancies open until fresh data confirms the fix.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f8fb">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/app.js"></script>
+</head>
+<body id="top" class="single">
+  <a class="skip" href="#syncguard">Skip to example</a>
+  <header class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a id="language" lang="ru" hreflang="ru" href="../ru/syncguard/">По-русски</a>
+    <a class="github" href="https://github.com/chidori31">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="project" id="syncguard" aria-labelledby="syncguard-title">
+      <div class="copy">
+        <p class="project-label"><span>02</span> SyncGuard</p>
+        <h1 id="syncguard-title">What happens when 1C goes offline?</h1>
+        <p>Follow three won Bitrix24 deals through a reconciliation, an outage and recovery. Each view is a snapshot from local REST and OData simulators with synthetic data.</p>
+        <div class="actions"><a class="button" href="https://github.com/chidori31/SyncGuard/blob/main/README.en.md">Run with Docker <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/SyncGuard">Source <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">Python · FastAPI · PostgreSQL · MIT</p>
+        <div class="source"><a class="" href="https://github.com/chidori31/SyncGuard/blob/main/docs/images/missing-order.png">Inspect deal 5821 <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="lab checks" data-replay>
+      <nav class="chooser" aria-label="Reconciliation snapshots">
+        <a href="#checks-baseline" aria-controls="checks-baseline">Mismatch</a>
+<a href="#checks-outage" aria-controls="checks-outage">1C outage</a>
+<a href="#checks-healthy" aria-controls="checks-healthy">Recovery</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="checks-baseline">
+          <h2 class="mode">Mismatch</h2>
+          <div class="small-head"><span>Bitrix24 → 1C</span><strong class="status baseline">BROKEN</strong></div>
+        <div class="metrics" data-summary>
+          <div><small>Value at risk</small><strong>194,000 ₽</strong></div>
+          <div><small>Open incidents</small><strong>2</strong></div>
+          <div><small>Checked</small><strong>3/3</strong></div>
+        </div>
+        <table>
+          <caption class="sr">Comparison by deal</caption>
+          <thead><tr><th>Deal</th><th>Bitrix24</th><th>1C</th><th>Result</th></tr></thead>
+          <tbody><tr><th scope="row">5821</th><td>184,000 ₽</td><td>—</td><td class="missing_target">Missing</td></tr>
+<tr><th scope="row">5822</th><td>50,000 ₽</td><td>50,000 ₽</td><td class="healthy_match">Matched</td></tr>
+<tr><th scope="row">5823</th><td>100,000 ₽</td><td>90,000 ₽</td><td class="wrong_amount">−10,000 ₽</td></tr></tbody>
+        </table>
+          <p class="note">Deal 5821 has no order. The order for 5823 is ₽10,000 short. Both differences count.</p>
+        </div>
+<div class="screen" id="checks-outage">
+          <h2 class="mode">1C outage</h2>
+          <div class="small-head"><span>Bitrix24 → 1C</span><strong class="status outage">UNKNOWN</strong></div>
+        <div class="metrics" data-summary>
+          <div><small>Value at risk</small><strong>194,000 ₽</strong></div>
+          <div><small>Open incidents</small><strong>2</strong></div>
+          <div><small>Checked</small><strong>0/3</strong></div>
+        </div>
+        <table>
+          <caption class="sr">Comparison by deal</caption>
+          <thead><tr><th>Deal</th><th>Bitrix24</th><th>1C</th><th>Result</th></tr></thead>
+          <tbody><tr><th scope="row">5821</th><td>184,000 ₽</td><td>—</td><td class="unknown">HTTP 503</td></tr>
+<tr><th scope="row">5822</th><td>50,000 ₽</td><td>—</td><td class="unknown">HTTP 503</td></tr>
+<tr><th scope="row">5823</th><td>100,000 ₽</td><td>—</td><td class="unknown">HTTP 503</td></tr></tbody>
+        </table>
+          <p class="note">1C returns HTTP 503. With no fresh checks, the two earlier findings stay open.</p>
+        </div>
+<div class="screen" id="checks-healthy">
+          <h2 class="mode">Recovery</h2>
+          <div class="small-head"><span>Bitrix24 → 1C</span><strong class="status healthy">HEALTHY</strong></div>
+        <div class="metrics" data-summary>
+          <div><small>Value at risk</small><strong>0 ₽</strong></div>
+          <div><small>Open incidents</small><strong>0</strong></div>
+          <div><small>Checked</small><strong>3/3</strong></div>
+        </div>
+        <table>
+          <caption class="sr">Comparison by deal</caption>
+          <thead><tr><th>Deal</th><th>Bitrix24</th><th>1C</th><th>Result</th></tr></thead>
+          <tbody><tr><th scope="row">5821</th><td>184,000 ₽</td><td>184,000 ₽</td><td class="healthy_match">Matched</td></tr>
+<tr><th scope="row">5822</th><td>50,000 ₽</td><td>50,000 ₽</td><td class="healthy_match">Matched</td></tr>
+<tr><th scope="row">5823</th><td>100,000 ₽</td><td>100,000 ₽</td><td class="healthy_match">Matched</td></tr></tbody>
+        </table>
+          <p class="note">1C responds again. All three orders match, so the two incidents can close.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+    <section class="walkthrough" aria-labelledby="try">
+      <h2 id="try">Try it in two steps</h2>
+      <ol>
+        <li><a class="guide-step" href="#checks-baseline">Check the amount <span aria-hidden="true">↑</span></a><p>Deal 5821 has no matching order for ₽184,000. For 5823 the order is ₽90,000 against ₽100,000. The gap adds ₽10,000.</p></li>
+<li><a class="guide-step" href="#checks-outage">Take 1C offline <span aria-hidden="true">↑</span></a><p>HTTP 503 leaves zero fresh observations. UNKNOWN tells the operator that the two earlier findings are still unresolved.</p></li>
+      </ol>
+      <p class="lesson">In Recovery, three new matches let the operator close the incidents. The amount tracks open differences in this synthetic dataset.</p>
+
+
+    </section>
+    <nav class="related" aria-label="More projects">
+      <a href="../">← All projects</a>
+      <a href="../documents/">Document Intelligence →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a class="" href="https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md">Data and methods <span aria-hidden="true">↗</span></a>
+    <a href="../assets/FONT-LICENSE.txt">Golos Text · OFL</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

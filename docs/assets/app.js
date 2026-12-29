@@ -3,10 +3,12 @@ const groups = [...document.querySelectorAll('[data-replay]')].map(element => ({
   element,
   links: [...element.querySelectorAll('.chooser a')],
   status: element.querySelector('[role=status]'),
+  walkthrough: element.closest('.project').querySelector('.case-link'),
 }))
 const language = document.getElementById('language')
 
 function select(group, active, announce = false) {
+  if (group.walkthrough) group.walkthrough.hash = active.hash
   for (const link of group.links) {
     const current = link === active
     const panel = document.getElementById(link.getAttribute('aria-controls'))
@@ -35,7 +37,9 @@ function restore() {
   const target = document.getElementById(hash.slice(1))
   language.hash = target ? hash : ''
   if (target?.classList.contains('screen')) {
-    target.closest('.project').scrollIntoView()
+    // On a narrow walkthrough the selected result may be a whole screen below its title.
+    const compact = document.body.classList.contains('single') && matchMedia('(max-width: 880px)').matches
+    target.closest(compact ? '.lab' : '.project').scrollIntoView()
   }
 }
 

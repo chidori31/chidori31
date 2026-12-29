@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusOps · Обновления · chidori31</title>
+  <meta name="description" content="Сравните четыре запроса PATCH для одного ноутбука. Проверьте разницу между пропуском поля и null, затем проверьте данные после конфликта серийного номера.">
+  <link rel="canonical" href="https://chidori31.github.io/chidori31/ru/campusops/">
+  <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/campusops/">
+  <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/campusops/">
+  <link rel="alternate" hreflang="x-default" href="https://chidori31.github.io/chidori31/campusops/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chidori31.github.io/chidori31/ru/campusops/">
+  <meta property="og:title" content="CampusOps · Обновления · chidori31">
+  <meta property="og:description" content="Сравните четыре запроса PATCH для одного ноутбука. Проверьте разницу между пропуском поля и null, затем проверьте данные после конфликта серийного номера.">
+  <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/cards/campusops-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Сравните четыре запроса PATCH для одного ноутбука. Проверьте разницу между пропуском поля и null, затем проверьте данные после конфликта серийного номера.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f8fb">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/app.js"></script>
+</head>
+<body id="top" class="single">
+  <a class="skip" href="#campusops">К примеру</a>
+  <header class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a id="language" lang="en" hreflang="en" href="../../campusops/">English</a>
+    <a class="github" href="https://github.com/chidori31">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="project" id="campusops" aria-labelledby="campusops-title">
+      <div class="copy">
+        <p class="project-label"><span>06</span> CampusOps</p>
+        <h1 id="campusops-title">Что сохранится после ошибки?</h1>
+        <p>Перед каждым запросом ноутбук закреплён за сотрудником. Измените одно или два поля и проверьте ответ следующего GET на локальном стенде.</p>
+        <div class="actions"><a class="button" href="https://github.com/chidori31/campusops-infrastructure-lab/blob/main/tests/test_patch.py">Посмотреть тесты <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/campusops-infrastructure-lab">Код <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">Python · FastAPI · SQLAlchemy · PostgreSQL</p>
+        <div class="source"><a class="" href="https://github.com/chidori31/campusops-infrastructure-lab/blob/main/README.md">Поднять тестовый стенд <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="lab patch" data-replay>
+      <nav class="chooser" aria-label="Изменение устройства">
+        <a href="#patch-omit" aria-controls="patch-omit">Пропуск</a>
+<a href="#patch-clear" aria-controls="patch-clear">Снять привязку</a>
+<a href="#patch-required" aria-controls="patch-required">Статус null</a>
+<a href="#patch-conflict" aria-controls="patch-conflict">Дубликат</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="patch-omit">
+          <h2 class="mode">Пропуск</h2>
+          <div data-summary>
+          <div class="small-head"><span>PATCH /devices/{id}</span><b class="status healthy">HTTP 200</b></div>
+          <pre><code>{}</code></pre>
+          <table>
+            <caption class="sr">Значения после запроса</caption>
+            <thead><tr><th>Номер</th><th>Статус</th><th>Владелец</th></tr></thead>
+            <tbody><tr><th scope="row">LAB-PATCH</th><td>active</td><td>Назначен</td></tr></tbody>
+          </table>
+        </div>
+          <p class="note">Пустой запрос оставил владельца и серийный номер без изменений.</p>
+        </div>
+<div class="screen" id="patch-clear">
+          <h2 class="mode">Снять привязку</h2>
+          <div data-summary>
+          <div class="small-head"><span>PATCH /devices/{id}</span><b class="status healthy">HTTP 200</b></div>
+          <pre><code>{
+  "owner_id": null
+}</code></pre>
+          <table>
+            <caption class="sr">Значения после запроса</caption>
+            <thead><tr><th>Номер</th><th>Статус</th><th>Владелец</th></tr></thead>
+            <tbody><tr><th scope="row">LAB-PATCH</th><td>active</td><td>Нет</td></tr></tbody>
+          </table>
+        </div>
+          <p class="note">Устройство может не иметь владельца. Значение null снимает привязку, остальные поля сохраняются.</p>
+        </div>
+<div class="screen" id="patch-required">
+          <h2 class="mode">Статус null</h2>
+          <div data-summary>
+          <div class="small-head"><span>PATCH /devices/{id}</span><b class="status">HTTP 422</b></div>
+          <pre><code>{
+  "status": null
+}</code></pre>
+          <table>
+            <caption class="sr">Значения после запроса</caption>
+            <thead><tr><th>Номер</th><th>Статус</th><th>Владелец</th></tr></thead>
+            <tbody><tr><th scope="row">LAB-PATCH</th><td>active</td><td>Назначен</td></tr></tbody>
+          </table>
+        </div>
+          <p class="note">Статус обязателен. API отклоняет null и сохраняет прежнюю запись.</p>
+        </div>
+<div class="screen" id="patch-conflict">
+          <h2 class="mode">Дубликат</h2>
+          <div data-summary>
+          <div class="small-head"><span>PATCH /devices/{id}</span><b class="status">HTTP 409</b></div>
+          <pre><code>{
+  "serial_number": "LAB-2",
+  "owner_id": null
+}</code></pre>
+          <table>
+            <caption class="sr">Значения после запроса</caption>
+            <thead><tr><th>Номер</th><th>Статус</th><th>Владелец</th></tr></thead>
+            <tbody><tr><th scope="row">LAB-PATCH</th><td>active</td><td>Назначен</td></tr></tbody>
+          </table>
+        </div>
+          <p class="note">Номер LAB-2 уже занят. База отклоняет изменение, и привязка к владельцу сохраняется.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+    <section class="walkthrough" aria-labelledby="try">
+      <h2 id="try">Как проверить</h2>
+      <ol>
+        <li><a class="guide-step" href="#patch-clear">Снимите привязку <span aria-hidden="true">↑</span></a><p>Без owner_id ноутбук остаётся за сотрудником. Значение null снимает привязку, поскольку поле необязательное. В обоих случаях номер остаётся LAB-PATCH.</p></li>
+<li><a class="guide-step" href="#patch-conflict">Добавьте занятый номер <span aria-hidden="true">↑</span></a><p>Теперь тот же запрос пытается присвоить номер LAB-2. API отвечает 409. Следующее чтение показывает прежний номер и прежнего владельца.</p></li>
+      </ol>
+      <p class="lesson">Оба изменения должны примениться вместе. Для недопустимого значения обязательного поля API возвращает 422 ещё до попытки применить изменения.</p>
+
+
+    </section>
+    <nav class="related" aria-label="Другие проекты">
+      <a href="../">← Все проекты</a>
+      <a href="../news/">University News →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a class="" href="https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md">Данные и методика <span aria-hidden="true">↗</span></a>
+    <a href="../../assets/FONT-LICENSE.txt">Golos Text · OFL</a>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+</body>
+</html>

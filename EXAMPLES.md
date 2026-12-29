@@ -78,4 +78,21 @@ The [recorded outputs](src/samples.json) list visible rows and the number of ena
 
 ## Local development
 
-Use Node.js 22+ and run `node src/build.mjs` followed by `node --test src/examples.test.mjs`. The build reads the checked-in snapshots and writes both HTML pages. Serve `docs` with `python -m http.server 8000 --bind 127.0.0.1 --directory docs`. No dependencies are required. The font files are Golos Text under the [SIL Open Font License](docs/assets/FONT-LICENSE.txt).
+Use Node.js 22+ and run `node src/build.mjs` followed by `node --test src/examples.test.mjs`. The build reads the checked-in snapshots and writes two index pages, sixteen walkthroughs and a sitemap. Serve `docs` with `python -m http.server 8000 --bind 127.0.0.1 --directory docs`. No dependencies are required. The font files are Golos Text under the [SIL Open Font License](docs/assets/FONT-LICENSE.txt).
+
+## Sharing an example
+
+Use the **Walkthrough** link after selecting a scenario. For example, [a 1C outage](https://chidori31.github.io/chidori31/syncguard/#checks-outage) opens the two unresolved incidents at once. The language switch keeps the scenario. Each project has one social preview per language. The scenario after `#` determines which panel opens in the browser.
+
+[The same order after payment](https://chidori31.github.io/buyer-cabinet/#paid/pending) opens the full buyer cabinet with only the unavailable item visible. The URL holds a scenario and a row filter. It omits search text.
+
+### Refresh the share cards
+
+The PNG files are already checked in. To refresh them after editing a case, run `node src/build.mjs` and use an optional local Playwright installation with Chromium. From the repository root run
+
+```sh
+node --input-type=module -e "import { makeCards } from './src/cards.mjs'; import { chromium } from 'playwright'; await makeCards(chromium)"
+node --test src/examples.test.mjs
+```
+
+Pass `'msedge'` as a second argument to use an installed Edge browser. The tool opens local HTML with networking disabled. It renders the same panels used in the walkthroughs and checks that they fit the 1200 × 630 frame.

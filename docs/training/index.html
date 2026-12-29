@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Training · Waitlist · chidori31</title>
+  <meta name="description" content="Follow three members competing for a single place. See how a cancelled reservation advances the waitlist and when a calendar download becomes available.">
+  <link rel="canonical" href="https://chidori31.github.io/chidori31/training/">
+  <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/training/">
+  <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/training/">
+  <link rel="alternate" hreflang="x-default" href="https://chidori31.github.io/chidori31/training/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chidori31.github.io/chidori31/training/">
+  <meta property="og:title" content="Training · Waitlist · chidori31">
+  <meta property="og:description" content="Follow three members competing for a single place. See how a cancelled reservation advances the waitlist and when a calendar download becomes available.">
+  <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/cards/training-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Follow three members competing for a single place. See how a cancelled reservation advances the waitlist and when a calendar download becomes available.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f8fb">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/app.js"></script>
+</head>
+<body id="top" class="single">
+  <a class="skip" href="#training">Skip to example</a>
+  <header class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a id="language" lang="ru" hreflang="ru" href="../ru/training/">По-русски</a>
+    <a class="github" href="https://github.com/chidori31">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="project" id="training" aria-labelledby="training-title">
+      <div class="copy">
+        <p class="project-label"><span>05</span> Training</p>
+        <h1 id="training-title">Who gets the last seat?</h1>
+        <p>Three people sign up for a one-seat class. Follow a cancellation, a confirmation and a new booking using snapshots from three synthetic accounts.</p>
+        <div class="actions"><a class="button" href="https://github.com/chidori31/training-booking-system/blob/main/README.en.md">Try in two windows <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/training-booking-system">Source <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">Next.js · TypeScript · PostgreSQL</p>
+        <div class="source"><a class="" href="https://github.com/chidori31/training-booking-system/blob/main/tests/booking.test.mjs">Ten simultaneous requests for one place <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="lab queue" data-replay>
+      <nav class="chooser" aria-label="Waitlist timeline">
+        <a href="#queue-full" aria-controls="queue-full">One seat</a>
+<a href="#queue-promoted" aria-controls="queue-promoted">A cancels</a>
+<a href="#queue-confirmed" aria-controls="queue-confirmed">B confirms</a>
+<a href="#queue-return" aria-controls="queue-return">A returns</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="queue-full">
+          <h2 class="mode">One seat</h2>
+          <div class="small-head"><span>Mobility · 09:00</span><span>Booked 1/1</span></div>
+        <table data-summary>
+          <caption class="sr">Waitlist after this step</caption>
+          <thead><tr><th>Member</th><th>Status</th><th>Position</th></tr></thead>
+          <tbody><tr><th scope="row">A</th><td class="CONFIRMED">Confirmed</td><td>—</td></tr>
+<tr><th scope="row">B</th><td class="WAITLISTED">Waiting</td><td>1</td></tr>
+<tr><th scope="row">C</th><td class="WAITLISTED">Waiting</td><td>2</td></tr></tbody>
+        </table>
+          <p class="note">A has confirmed the only seat. B signed up before C, so B is first in line.</p>
+        </div>
+<div class="screen" id="queue-promoted">
+          <h2 class="mode">A cancels</h2>
+          <div class="small-head"><span>Mobility · 09:00</span><span>Booked 1/1</span></div>
+        <table data-summary>
+          <caption class="sr">Waitlist after this step</caption>
+          <thead><tr><th>Member</th><th>Status</th><th>Position</th></tr></thead>
+          <tbody><tr><th scope="row">A</th><td class="unknown">No booking</td><td>—</td></tr>
+<tr><th scope="row">B</th><td class="RESERVED">Reserved</td><td>—</td></tr>
+<tr><th scope="row">C</th><td class="WAITLISTED">Waiting</td><td>1</td></tr></tbody>
+        </table>
+          <p class="note">The cancellation and the new reservation commit together. B gets the seat and C moves up.</p>
+        </div>
+<div class="screen" id="queue-confirmed">
+          <h2 class="mode">B confirms</h2>
+          <div class="small-head"><span>Mobility · 09:00</span><span>Booked 1/1</span></div>
+        <table data-summary>
+          <caption class="sr">Waitlist after this step</caption>
+          <thead><tr><th>Member</th><th>Status</th><th>Position</th></tr></thead>
+          <tbody><tr><th scope="row">A</th><td class="unknown">No booking</td><td>—</td></tr>
+<tr><th scope="row">B</th><td class="CONFIRMED">Confirmed</td><td>—</td></tr>
+<tr><th scope="row">C</th><td class="WAITLISTED">Waiting</td><td>1</td></tr></tbody>
+        </table><div class="calendar"><a class="button" download href="../assets/workout.ics">Sample · 30 Dec 2026 · .ics <span aria-hidden="true">↓</span></a></div>
+          <p class="note">B can now download a calendar event. The file names the class and records 06:00–06:45 UTC, or 09:00–09:45 in Moscow.</p>
+        </div>
+<div class="screen" id="queue-return">
+          <h2 class="mode">A returns</h2>
+          <div class="small-head"><span>Mobility · 09:00</span><span>Booked 1/1</span></div>
+        <table data-summary>
+          <caption class="sr">Waitlist after this step</caption>
+          <thead><tr><th>Member</th><th>Status</th><th>Position</th></tr></thead>
+          <tbody><tr><th scope="row">A</th><td class="WAITLISTED">Waiting</td><td>2</td></tr>
+<tr><th scope="row">B</th><td class="CONFIRMED">Confirmed</td><td>—</td></tr>
+<tr><th scope="row">C</th><td class="WAITLISTED">Waiting</td><td>1</td></tr></tbody>
+        </table>
+          <p class="note">A signs up again and joins the back of the line. C keeps the first position.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+    <section class="walkthrough" aria-labelledby="try">
+      <h2 id="try">Try it in two steps</h2>
+      <ol>
+        <li><a class="guide-step" href="#queue-promoted">Cancel the first reservation <span aria-hidden="true">↑</span></a><p>B joined the queue before C. The cancellation hands the place to B and advances C to first in line. Capacity stays at one.</p></li>
+<li><a class="guide-step" href="#queue-return">Book again as A <span aria-hidden="true">↑</span></a><p>A comes back after B confirms. The new booking sits behind C. Going back to the class does not restore an earlier position.</p></li>
+      </ol>
+      <p class="lesson">The confirmed state includes a sample calendar file. It records a 45-minute class in UTC and contains no attendee information. Later cancellations do not update a downloaded file.</p>
+
+
+    </section>
+    <nav class="related" aria-label="More projects">
+      <a href="../">← All projects</a>
+      <a href="../campusops/">CampusOps →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a class="" href="https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md">Data and methods <span aria-hidden="true">↗</span></a>
+    <a href="../assets/FONT-LICENSE.txt">Golos Text · OFL</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

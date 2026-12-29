@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SyncGuard · Сверка заказов · chidori31</title>
+  <meta name="description" content="Проверьте три сделки Битрикс24 и заказы 1С. При сбое API два расхождения на 194 000 ₽ остаются открыты до успешной повторной сверки.">
+  <link rel="canonical" href="https://chidori31.github.io/chidori31/ru/syncguard/">
+  <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/syncguard/">
+  <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/syncguard/">
+  <link rel="alternate" hreflang="x-default" href="https://chidori31.github.io/chidori31/syncguard/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chidori31.github.io/chidori31/ru/syncguard/">
+  <meta property="og:title" content="SyncGuard · Сверка заказов · chidori31">
+  <meta property="og:description" content="Проверьте три сделки Битрикс24 и заказы 1С. При сбое API два расхождения на 194 000 ₽ остаются открыты до успешной повторной сверки.">
+  <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/cards/syncguard-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Проверьте три сделки Битрикс24 и заказы 1С. При сбое API два расхождения на 194 000 ₽ остаются открыты до успешной повторной сверки.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f8fb">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/app.js"></script>
+</head>
+<body id="top" class="single">
+  <a class="skip" href="#syncguard">К примеру</a>
+  <header class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a id="language" lang="en" hreflang="en" href="../../syncguard/">English</a>
+    <a class="github" href="https://github.com/chidori31">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="project" id="syncguard" aria-labelledby="syncguard-title">
+      <div class="copy">
+        <p class="project-label"><span>02</span> SyncGuard</p>
+        <h1 id="syncguard-title">Что покажет сверка при сбое 1С?</h1>
+        <p>Проследите за тремя сделками Битрикс24 до сбоя 1С, во время него и после восстановления. Данные учебные. Результаты получены на локальном стенде с симуляторами REST и OData.</p>
+        <div class="actions"><a class="button" href="https://github.com/chidori31/SyncGuard/blob/main/README.md">Запуск в Docker <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/SyncGuard">Код <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">Python · FastAPI · PostgreSQL · MIT</p>
+        <div class="source"><a class="" href="https://github.com/chidori31/SyncGuard/blob/main/docs/images/missing-order.png">Разбор сделки 5821 <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="lab checks" data-replay>
+      <nav class="chooser" aria-label="Состояния сверки">
+        <a href="#checks-baseline" aria-controls="checks-baseline">Расхождения</a>
+<a href="#checks-outage" aria-controls="checks-outage">Сбой 1С</a>
+<a href="#checks-healthy" aria-controls="checks-healthy">Восстановление</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="checks-baseline">
+          <h2 class="mode">Расхождения</h2>
+          <div class="small-head"><span>Bitrix24 → 1C</span><strong class="status baseline">BROKEN</strong></div>
+        <div class="metrics" data-summary>
+          <div><small>Сумма под риском</small><strong>194 000 ₽</strong></div>
+          <div><small>Инциденты</small><strong>2</strong></div>
+          <div><small>Проверено</small><strong>3/3</strong></div>
+        </div>
+        <table>
+          <caption class="sr">Сверка по сделкам</caption>
+          <thead><tr><th>Сделка</th><th>Bitrix24</th><th>1C</th><th>Итог</th></tr></thead>
+          <tbody><tr><th scope="row">5821</th><td>184 000 ₽</td><td>—</td><td class="missing_target">Нет заказа</td></tr>
+<tr><th scope="row">5822</th><td>50 000 ₽</td><td>50 000 ₽</td><td class="healthy_match">Совпало</td></tr>
+<tr><th scope="row">5823</th><td>100 000 ₽</td><td>90 000 ₽</td><td class="wrong_amount">−10 000 ₽</td></tr></tbody>
+        </table>
+          <p class="note">У сделки 5821 нет заказа. В заказе по сделке 5823 не хватает 10 000 ₽. В сумму вошли оба расхождения.</p>
+        </div>
+<div class="screen" id="checks-outage">
+          <h2 class="mode">Сбой 1С</h2>
+          <div class="small-head"><span>Bitrix24 → 1C</span><strong class="status outage">UNKNOWN</strong></div>
+        <div class="metrics" data-summary>
+          <div><small>Сумма под риском</small><strong>194 000 ₽</strong></div>
+          <div><small>Инциденты</small><strong>2</strong></div>
+          <div><small>Проверено</small><strong>0/3</strong></div>
+        </div>
+        <table>
+          <caption class="sr">Сверка по сделкам</caption>
+          <thead><tr><th>Сделка</th><th>Bitrix24</th><th>1C</th><th>Итог</th></tr></thead>
+          <tbody><tr><th scope="row">5821</th><td>184 000 ₽</td><td>—</td><td class="unknown">HTTP 503</td></tr>
+<tr><th scope="row">5822</th><td>50 000 ₽</td><td>—</td><td class="unknown">HTTP 503</td></tr>
+<tr><th scope="row">5823</th><td>100 000 ₽</td><td>—</td><td class="unknown">HTTP 503</td></tr></tbody>
+        </table>
+          <p class="note">1С отвечает HTTP 503. Сверить сделки заново не удалось. Два прежних инцидента остаются открытыми.</p>
+        </div>
+<div class="screen" id="checks-healthy">
+          <h2 class="mode">Восстановление</h2>
+          <div class="small-head"><span>Bitrix24 → 1C</span><strong class="status healthy">HEALTHY</strong></div>
+        <div class="metrics" data-summary>
+          <div><small>Сумма под риском</small><strong>0 ₽</strong></div>
+          <div><small>Инциденты</small><strong>0</strong></div>
+          <div><small>Проверено</small><strong>3/3</strong></div>
+        </div>
+        <table>
+          <caption class="sr">Сверка по сделкам</caption>
+          <thead><tr><th>Сделка</th><th>Bitrix24</th><th>1C</th><th>Итог</th></tr></thead>
+          <tbody><tr><th scope="row">5821</th><td>184 000 ₽</td><td>184 000 ₽</td><td class="healthy_match">Совпало</td></tr>
+<tr><th scope="row">5822</th><td>50 000 ₽</td><td>50 000 ₽</td><td class="healthy_match">Совпало</td></tr>
+<tr><th scope="row">5823</th><td>100 000 ₽</td><td>100 000 ₽</td><td class="healthy_match">Совпало</td></tr></tbody>
+        </table>
+          <p class="note">1С снова отвечает. Все три заказа совпали со сделками, оба инцидента закрыты.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+    <section class="walkthrough" aria-labelledby="try">
+      <h2 id="try">Как проверить</h2>
+      <ol>
+        <li><a class="guide-step" href="#checks-baseline">Проверьте сумму <span aria-hidden="true">↑</span></a><p>Для сделки 5821 нет заказа на 184 000 ₽. По сделке 5823 заказ на 90 000 ₽ при сумме сделки 100 000 ₽. Разница добавляет ещё 10 000 ₽.</p></li>
+<li><a class="guide-step" href="#checks-outage">Откройте сбой 1С <span aria-hidden="true">↑</span></a><p>При HTTP 503 нет свежих наблюдений. Статус UNKNOWN предупреждает оператора, что два прежних расхождения ещё не проверены заново.</p></li>
+      </ol>
+      <p class="lesson">После восстановления все три суммы совпадают, и система закрывает инциденты. Число в рублях показывает сумму открытых расхождений в учебном наборе.</p>
+
+
+    </section>
+    <nav class="related" aria-label="Другие проекты">
+      <a href="../">← Все проекты</a>
+      <a href="../documents/">Document Intelligence →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a class="" href="https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md">Данные и методика <span aria-hidden="true">↗</span></a>
+    <a href="../../assets/FONT-LICENSE.txt">Golos Text · OFL</a>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buyer cabinet · CSV export · chidori31</title>
+  <meta name="description" content="Search a ten-line order, keep one unpriced fitting visible and check why two results add up to ₽5,880 while the invoice stays at ₽131,786.">
+  <link rel="canonical" href="https://chidori31.github.io/chidori31/buyer/">
+  <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/buyer/">
+  <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/buyer/">
+  <link rel="alternate" hreflang="x-default" href="https://chidori31.github.io/chidori31/buyer/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chidori31.github.io/chidori31/buyer/">
+  <meta property="og:title" content="Buyer cabinet · CSV export · chidori31">
+  <meta property="og:description" content="Search a ten-line order, keep one unpriced fitting visible and check why two results add up to ₽5,880 while the invoice stays at ₽131,786.">
+  <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/cards/buyer-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Search a ten-line order, keep one unpriced fitting visible and check why two results add up to ₽5,880 while the invoice stays at ₽131,786.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f8fb">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/app.js"></script>
+</head>
+<body id="top" class="single">
+  <a class="skip" href="#buyer">Skip to example</a>
+  <header class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a id="language" lang="ru" hreflang="ru" href="../ru/buyer/">По-русски</a>
+    <a class="github" href="https://github.com/chidori31">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="project" id="buyer" aria-labelledby="buyer-title">
+      <div class="copy">
+        <p class="project-label"><span>04</span> Buyer cabinet</p>
+        <h1 id="buyer-title">Which items are on the invoice?</h1>
+        <p>The sample order has ten lines. Search for “тройник” in the full app, or filter the two matching fittings here. The CSV preserves unknown prices as blank fields.</p>
+        <div class="actions"><a class="button" href="https://chidori31.github.io/buyer-cabinet/">Open the order <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/buyer-cabinet">Source <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">JavaScript · CSS · HTML</p>
+        <div class="source"><a download href="../assets/tees.csv">Download both rows · CSV ↓</a></div>
+      </div>
+      <div class="lab order" data-replay>
+      <nav class="chooser" aria-label="Filter the two matching items">
+        <a href="#order-all" aria-controls="order-all">Both lines</a>
+<a href="#order-priced" aria-controls="order-priced">Priced</a>
+<a href="#order-pending" aria-controls="order-pending">Pending</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="order-all">
+          <h2 class="mode">Both lines</h2>
+          <div class="small-head"><span>№ 853933</span><span lang="ru">«тройник»</span></div>
+        <div class="items"><div class="item"><div><b lang="ru">Тройник DN110 45°</b><small>DEMO-005 · 6 pcs</small></div><b>5,880 ₽</b></div>
+<div class="item"><div><b lang="ru">Тройник DN160/110 45°</b><small>Pending · 4 pcs</small></div><b>—</b></div></div>
+        <div class="subtotal" data-summary><span>Priced subtotal</span><strong>5,880 ₽</strong></div>
+          <p class="note">Only the first line has a price. The full invoice still totals ₽131,786.</p>
+        </div>
+<div class="screen" id="order-priced">
+          <h2 class="mode">Priced</h2>
+          <div class="small-head"><span>№ 853933</span><span lang="ru">«тройник»</span></div>
+        <div class="items"><div class="item"><div><b lang="ru">Тройник DN110 45°</b><small>DEMO-005 · 6 pcs</small></div><b>5,880 ₽</b></div></div>
+        <div class="subtotal" data-summary><span>Priced subtotal</span><strong>5,880 ₽</strong></div>
+          <p class="note">Six fittings at ₽980 each add up to ₽5,880.</p>
+        </div>
+<div class="screen" id="order-pending">
+          <h2 class="mode">Pending</h2>
+          <div class="small-head"><span>№ 853933</span><span lang="ru">«тройник»</span></div>
+        <div class="items"><div class="item"><div><b lang="ru">Тройник DN160/110 45°</b><small>Pending · 4 pcs</small></div><b>—</b></div></div>
+        <div class="subtotal" data-summary><span>Priced subtotal</span><strong>—</strong></div>
+          <p class="note">Four fittings have no confirmed price. Their CSV amount is blank.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+    <section class="walkthrough" aria-labelledby="try">
+      <h2 id="try">Try it in two steps</h2>
+      <ol>
+        <li><a class="guide-step" href="#order-priced">Check the priced line <span aria-hidden="true">↑</span></a><p>Six fittings at ₽980 give ₽5,880. That is the filtered subtotal. The original invoice still covers nine lines.</p></li>
+<li><a class="guide-step" href="#order-pending">Inspect the pending line <span aria-hidden="true">↑</span></a><p>Four fittings of another size have no supplier price. The CSV keeps both the unit price and line amount empty.</p></li>
+      </ol>
+      <p class="lesson">The example invoice stays at ₽131,786 after payment. Open the full app to see which item the supplier could not source.</p>
+<a class="" href="https://chidori31.github.io/buyer-cabinet/#paid/pending">View the missing item <span aria-hidden="true">↗</span></a>
+
+    </section>
+    <nav class="related" aria-label="More projects">
+      <a href="../">← All projects</a>
+      <a href="../training/">Training →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a class="" href="https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md">Data and methods <span aria-hidden="true">↗</span></a>
+    <a href="../assets/FONT-LICENSE.txt">Golos Text · OFL</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

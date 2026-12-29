@@ -18,14 +18,16 @@ Would the result hold? In the [next 11 comparable Vite runs](https://chidori31.g
 
 | Project | What to try |
 | --- | --- |
-| [SyncGuard](https://github.com/chidori31/SyncGuard) | [Replay a 1C outage](https://chidori31.github.io/chidori31/#checks-outage) and see why two Bitrix24 incidents stay open. |
-| [Document Intelligence](https://github.com/chidori31/document-intelligence) | [Compare a contract and its annex](https://chidori31.github.io/chidori31/#terms-conflict) and trace 10 vs. 15 working days back to the source lines. |
+| [SyncGuard](https://github.com/chidori31/SyncGuard) | [Replay a 1C outage](https://chidori31.github.io/chidori31/syncguard/#checks-outage) and see why two Bitrix24 incidents stay open. |
+| [Document Intelligence](https://github.com/chidori31/document-intelligence) | [Compare a contract and its annex](https://chidori31.github.io/chidori31/documents/#terms-conflict) and trace 10 vs. 15 working days back to the source lines. |
 | [Buyer cabinet](https://github.com/chidori31/buyer-cabinet) | [Open the order](https://chidori31.github.io/buyer-cabinet/), search for `тройник` and export just those two rows as CSV. |
-| [Training](https://github.com/chidori31/training-booking-system) | [Cancel the only seat](https://chidori31.github.io/chidori31/#queue-promoted) and check who gets it when three people sign up. |
-| [CampusOps](https://github.com/chidori31/campusops-infrastructure-lab) | [Replay a rejected PATCH](https://chidori31.github.io/chidori31/#patch-conflict) and check whether either field changed after HTTP 409. |
-| [University News](https://github.com/chidori31/university-news-crossposter) | [Add one character](https://chidori31.github.io/chidori31/#draft-separate) and see when the editor moves a caption into a separate message. |
-| [VSM Training](https://github.com/chidori31/vsm-training-platform) | [Filter a training group](https://chidori31.github.io/chidori31/#roster-complete) to find which attempts an instructor can review. |
+| [Training](https://github.com/chidori31/training-booking-system) | [Cancel the only seat](https://chidori31.github.io/chidori31/training/#queue-promoted) and check who gets it when three people sign up. |
+| [CampusOps](https://github.com/chidori31/campusops-infrastructure-lab) | [Replay a rejected PATCH](https://chidori31.github.io/chidori31/campusops/#patch-conflict) and check whether either field changed after HTTP 409. |
+| [University News](https://github.com/chidori31/university-news-crossposter) | [Add one character](https://chidori31.github.io/chidori31/news/#draft-separate) and see when the editor moves a caption into a separate message. |
+| [VSM Training](https://github.com/chidori31/vsm-training-platform) | [Filter a training group](https://chidori31.github.io/chidori31/vsm/#roster-complete) to find which attempts an instructor can review. |
 
 The CI replay is a projection based on recorded timings. All other examples use synthetic data.
+
+[Try a first contribution in TypeScript](https://github.com/chidori31/runbend/issues/2). Add a small parallel workflow and check its timing in a CLI test. All you need is Node.js and invented data.
 
 Found a case that a tool gets wrong? Open an issue in its repository with a small, anonymized example and the result you expected.

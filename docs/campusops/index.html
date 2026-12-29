@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusOps · Updates · chidori31</title>
+  <meta name="description" content="Replay four PATCH requests on a device record. Compare an omitted field, an explicit null, a rejected status and a conflicting serial number.">
+  <link rel="canonical" href="https://chidori31.github.io/chidori31/campusops/">
+  <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/campusops/">
+  <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/campusops/">
+  <link rel="alternate" hreflang="x-default" href="https://chidori31.github.io/chidori31/campusops/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chidori31.github.io/chidori31/campusops/">
+  <meta property="og:title" content="CampusOps · Updates · chidori31">
+  <meta property="og:description" content="Replay four PATCH requests on a device record. Compare an omitted field, an explicit null, a rejected status and a conflicting serial number.">
+  <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/cards/campusops-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Replay four PATCH requests on a device record. Compare an omitted field, an explicit null, a rejected status and a conflicting serial number.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f8fb">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/app.js"></script>
+</head>
+<body id="top" class="single">
+  <a class="skip" href="#campusops">Skip to example</a>
+  <header class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a id="language" lang="ru" hreflang="ru" href="../ru/campusops/">По-русски</a>
+    <a class="github" href="https://github.com/chidori31">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="project" id="campusops" aria-labelledby="campusops-title">
+      <div class="copy">
+        <p class="project-label"><span>06</span> CampusOps</p>
+        <h1 id="campusops-title">Which changes survive a failed update?</h1>
+        <p>Each request starts with the same assigned laptop. Change one or two fields and inspect the next GET response from a local API test.</p>
+        <div class="actions"><a class="button" href="https://github.com/chidori31/campusops-infrastructure-lab/blob/main/tests/test_patch.py">Read the tests <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/campusops-infrastructure-lab">Source <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">Python · FastAPI · SQLAlchemy · PostgreSQL</p>
+        <div class="source"><a class="" href="https://github.com/chidori31/campusops-infrastructure-lab/blob/main/README.en.md">Run the isolated test stack <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="lab patch" data-replay>
+      <nav class="chooser" aria-label="Device update cases">
+        <a href="#patch-omit" aria-controls="patch-omit">Omit</a>
+<a href="#patch-clear" aria-controls="patch-clear">Clear owner</a>
+<a href="#patch-required" aria-controls="patch-required">Null status</a>
+<a href="#patch-conflict" aria-controls="patch-conflict">Duplicate</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="patch-omit">
+          <h2 class="mode">Omit</h2>
+          <div data-summary>
+          <div class="small-head"><span>PATCH /devices/{id}</span><b class="status healthy">HTTP 200</b></div>
+          <pre><code>{}</code></pre>
+          <table>
+            <caption class="sr">Stored values after the request</caption>
+            <thead><tr><th>Serial</th><th>Status</th><th>Owner</th></tr></thead>
+            <tbody><tr><th scope="row">LAB-PATCH</th><td>active</td><td>Assigned</td></tr></tbody>
+          </table>
+        </div>
+          <p class="note">An empty patch leaves the existing owner and serial number intact.</p>
+        </div>
+<div class="screen" id="patch-clear">
+          <h2 class="mode">Clear owner</h2>
+          <div data-summary>
+          <div class="small-head"><span>PATCH /devices/{id}</span><b class="status healthy">HTTP 200</b></div>
+          <pre><code>{
+  "owner_id": null
+}</code></pre>
+          <table>
+            <caption class="sr">Stored values after the request</caption>
+            <thead><tr><th>Serial</th><th>Status</th><th>Owner</th></tr></thead>
+            <tbody><tr><th scope="row">LAB-PATCH</th><td>active</td><td>None</td></tr></tbody>
+          </table>
+        </div>
+          <p class="note">The owner is optional. Passing null clears the assignment and leaves the other fields alone.</p>
+        </div>
+<div class="screen" id="patch-required">
+          <h2 class="mode">Null status</h2>
+          <div data-summary>
+          <div class="small-head"><span>PATCH /devices/{id}</span><b class="status">HTTP 422</b></div>
+          <pre><code>{
+  "status": null
+}</code></pre>
+          <table>
+            <caption class="sr">Stored values after the request</caption>
+            <thead><tr><th>Serial</th><th>Status</th><th>Owner</th></tr></thead>
+            <tbody><tr><th scope="row">LAB-PATCH</th><td>active</td><td>Assigned</td></tr></tbody>
+          </table>
+        </div>
+          <p class="note">Status is required. The API rejects null and keeps the original row.</p>
+        </div>
+<div class="screen" id="patch-conflict">
+          <h2 class="mode">Duplicate</h2>
+          <div data-summary>
+          <div class="small-head"><span>PATCH /devices/{id}</span><b class="status">HTTP 409</b></div>
+          <pre><code>{
+  "serial_number": "LAB-2",
+  "owner_id": null
+}</code></pre>
+          <table>
+            <caption class="sr">Stored values after the request</caption>
+            <thead><tr><th>Serial</th><th>Status</th><th>Owner</th></tr></thead>
+            <tbody><tr><th scope="row">LAB-PATCH</th><td>active</td><td>Assigned</td></tr></tbody>
+          </table>
+        </div>
+          <p class="note">Another device uses LAB-2. The database rejects the edit and the owner stays assigned.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+    <section class="walkthrough" aria-labelledby="try">
+      <h2 id="try">Try it in two steps</h2>
+      <ol>
+        <li><a class="guide-step" href="#patch-clear">Clear the assignment <span aria-hidden="true">↑</span></a><p>Omitting owner_id leaves the employee assigned. Sending null clears this optional field. The serial number stays LAB-PATCH in both cases.</p></li>
+<li><a class="guide-step" href="#patch-conflict">Add a conflicting serial <span aria-hidden="true">↑</span></a><p>Now the same request also sets the serial to LAB-2. The API returns 409. The subsequent read shows both the old serial and the assigned owner.</p></li>
+      </ol>
+      <p class="lesson">The two changes must succeed together. An invalid required field follows a different path and returns 422 before an update can be applied.</p>
+
+
+    </section>
+    <nav class="related" aria-label="More projects">
+      <a href="../">← All projects</a>
+      <a href="../news/">University News →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a class="" href="https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md">Data and methods <span aria-hidden="true">↗</span></a>
+    <a href="../assets/FONT-LICENSE.txt">Golos Text · OFL</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

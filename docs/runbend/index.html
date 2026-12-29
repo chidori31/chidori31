@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Runbend · CI timings · chidori31</title>
+  <meta name="description" content="On a Vite build, cutting Windows by 98 seconds saves no waiting. Try macOS, both jobs or one step across the matrix and compare the projected finish.">
+  <link rel="canonical" href="https://chidori31.github.io/chidori31/runbend/">
+  <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/runbend/">
+  <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/runbend/">
+  <link rel="alternate" hreflang="x-default" href="https://chidori31.github.io/chidori31/runbend/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chidori31.github.io/chidori31/runbend/">
+  <meta property="og:title" content="Runbend · CI timings · chidori31">
+  <meta property="og:description" content="On a Vite build, cutting Windows by 98 seconds saves no waiting. Try macOS, both jobs or one step across the matrix and compare the projected finish.">
+  <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/cards/runbend-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="On a Vite build, cutting Windows by 98 seconds saves no waiting. Try macOS, both jobs or one step across the matrix and compare the projected finish.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f8fb">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/app.js"></script>
+</head>
+<body id="top" class="single">
+  <a class="skip" href="#runbend">Skip to example</a>
+  <header class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a id="language" lang="ru" hreflang="ru" href="../ru/runbend/">По-русски</a>
+    <a class="github" href="https://github.com/chidori31">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="project" id="runbend" aria-labelledby="runbend-title">
+      <div class="copy">
+        <p class="project-label"><span>01</span> Runbend</p>
+        <h1 id="runbend-title">Which CI job is worth speeding up?</h1>
+        <p>Halve a job in a recorded Vite build, or halve the same step across six jobs. Compare elapsed time with the work removed.</p>
+        <div class="actions"><a class="button" href="https://chidori31.github.io/runbend/#demo=vite&amp;job=161260266265&amp;cut=50&amp;a_job=161260266313&amp;a_cut=50">Compare two jobs <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/runbend">Source <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">TypeScript · GitHub Actions · MIT</p>
+        <div class="source"><a class="" href="https://chidori31.github.io/runbend/series/">Compare the next 11 runs <span aria-hidden="true">↗</span></a> · Recorded delays stay fixed. <a class="" href="https://github.com/chidori31/runbend/blob/main/docs/field-notes.md">Method <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="lab ci" data-replay>
+      <nav class="chooser" aria-label="Halve one job, two jobs or a step">
+        <a href="#ci-mac" aria-controls="ci-mac">macOS</a>
+<a href="#ci-win" aria-controls="ci-win">Windows</a>
+<a href="#ci-both" aria-controls="ci-both">Both</a>
+<a href="#ci-step" aria-controls="ci-step">Test serve</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="ci-mac">
+          <h2 class="mode">macOS</h2>
+          <div class="small-head"><span>vitejs/vite · CI</span><a class="" href="https://chidori31.github.io/runbend/#demo=vite&amp;job=161260266265&amp;cut=50">Full replay <span aria-hidden="true">↗</span></a></div>
+        <div class="times" data-summary>
+          <div><small>Recorded</small><strong>6:16</strong></div>
+          <div><small>Projected</small><strong>3:38</strong></div>
+          <div><small>Saved</small><strong>158s</strong></div>
+        </div>
+        <div class="tracks">
+          <div class="track"><span>macOS</span><div class="rail" aria-hidden="true"><i style="left:3.99%;width:94.15%"><b style="width:50.00%"></b></i></div><span>3:12</span></div>
+<div class="track"><span>Windows</span><div class="rail" aria-hidden="true"><i style="left:3.72%;width:52.39%"><b style="width:100.00%"></b></i></div><span>3:31</span></div>
+<div class="track"><span>Ubuntu¹</span><div class="rail" aria-hidden="true"><i style="left:4.79%;width:45.48%"><b style="width:100.00%"></b></i></div><span>3:09</span></div>
+        </div>
+        <div class="caption"><span>3 of 9 jobs · ¹Node 22</span><span>Total job time −177s</span></div>
+          <p class="note">Windows finishes last at 3:31. A 3s delay and a 4s check bring the total to 3:38.</p>
+        </div>
+<div class="screen" id="ci-win">
+          <h2 class="mode">Windows</h2>
+          <div class="small-head"><span>vitejs/vite · CI</span><a class="" href="https://chidori31.github.io/runbend/#demo=vite&amp;job=161260266313&amp;cut=50">Full replay <span aria-hidden="true">↗</span></a></div>
+        <div class="times" data-summary>
+          <div><small>Recorded</small><strong>6:16</strong></div>
+          <div><small>Projected</small><strong>6:16</strong></div>
+          <div><small>Saved</small><strong>0s</strong></div>
+        </div>
+        <div class="tracks">
+          <div class="track"><span>macOS</span><div class="rail" aria-hidden="true"><i style="left:3.99%;width:94.15%"><b style="width:100.00%"></b></i></div><span>6:09</span></div>
+<div class="track"><span>Windows</span><div class="rail" aria-hidden="true"><i style="left:3.72%;width:52.39%"><b style="width:50.25%"></b></i></div><span>1:53</span></div>
+<div class="track"><span>Ubuntu¹</span><div class="rail" aria-hidden="true"><i style="left:4.79%;width:45.48%"><b style="width:100.00%"></b></i></div><span>3:09</span></div>
+        </div>
+        <div class="caption"><span>3 of 9 jobs · ¹Node 22</span><span>Total job time −98s</span></div>
+          <p class="note">Windows saves 98 seconds, but the final check still waits for macOS.</p>
+        </div>
+<div class="screen" id="ci-both">
+          <h2 class="mode">Both</h2>
+          <div class="small-head"><span>vitejs/vite · CI</span><a class="" href="https://chidori31.github.io/runbend/#demo=vite&amp;job=161260266265,161260266313&amp;cut=50">Full replay <span aria-hidden="true">↗</span></a></div>
+        <div class="times" data-summary>
+          <div><small>Recorded</small><strong>6:16</strong></div>
+          <div><small>Projected</small><strong>3:19</strong></div>
+          <div><small>Saved</small><strong>177s</strong></div>
+        </div>
+        <div class="tracks">
+          <div class="track"><span>macOS</span><div class="rail" aria-hidden="true"><i style="left:3.99%;width:94.15%"><b style="width:50.00%"></b></i></div><span>3:12</span></div>
+<div class="track"><span>Windows</span><div class="rail" aria-hidden="true"><i style="left:3.72%;width:52.39%"><b style="width:50.25%"></b></i></div><span>1:53</span></div>
+<div class="track"><span>Ubuntu¹</span><div class="rail" aria-hidden="true"><i style="left:4.79%;width:45.48%"><b style="width:100.00%"></b></i></div><span>3:09</span></div>
+        </div>
+        <div class="caption"><span>3 of 9 jobs · ¹Node 22</span><span>Total job time −275s</span></div>
+          <p class="note">macOS finishes at 3:12. The last Ubuntu job finishes just 3 seconds earlier.</p>
+        </div>
+<div class="screen" id="ci-step">
+          <h2 class="mode">Test serve</h2>
+          <div class="small-head"><span>vitejs/vite · CI</span><a class="" href="https://chidori31.github.io/runbend/#demo=vite&amp;step=Test+serve&amp;cut=50">Full replay <span aria-hidden="true">↗</span></a></div>
+        <div class="times" data-summary>
+          <div><small>Recorded</small><strong>6:16</strong></div>
+          <div><small>Projected</small><strong>5:25</strong></div>
+          <div><small>Saved</small><strong>51s</strong></div>
+        </div>
+        <div class="tracks">
+          <div class="track"><span>macOS</span><div class="rail" aria-hidden="true"><i style="left:3.99%;width:94.15%"><b style="width:85.59%"></b></i></div><span>5:18</span></div>
+<div class="track"><span>Windows</span><div class="rail" aria-hidden="true"><i style="left:3.72%;width:52.39%"><b style="width:86.80%"></b></i></div><span>3:05</span></div>
+<div class="track"><span>Ubuntu¹</span><div class="rail" aria-hidden="true"><i style="left:4.79%;width:45.48%"><b style="width:84.80%"></b></i></div><span>2:43</span></div>
+        </div>
+        <div class="caption"><span>3 of 9 jobs · ¹Node 22</span><span>Total job time −172s</span></div>
+          <p class="note">Halving this step in six jobs saves 172 seconds of work. Only 51 seconds move the finish.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+    <section class="walkthrough" aria-labelledby="try">
+      <h2 id="try">Try it in two steps</h2>
+      <ol>
+        <li><a class="guide-step" href="#ci-win">Start with Windows <span aria-hidden="true">↑</span></a><p>The job ends at 1:53 instead of 3:31. The final check still waits until macOS finishes at 6:09.</p></li>
+<li><a class="guide-step" href="#ci-mac">Move the bottleneck <span aria-hidden="true">↑</span></a><p>The same 50% cut on macOS moves its finish to 3:12. Windows now sets the pace at 3:31. Add seven seconds for the delay and check.</p></li>
+      </ol>
+      <p class="lesson">This estimate keeps the observed gaps. In the next eleven comparable runs, the projected saving for macOS ranged from 0 to 146 seconds.</p>
+
+<a class="" href="https://github.com/chidori31/runbend/issues/2">Try a first contribution <span aria-hidden="true">↗</span></a>
+    </section>
+    <nav class="related" aria-label="More projects">
+      <a href="../">← All projects</a>
+      <a href="../syncguard/">SyncGuard →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a class="" href="https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md">Data and methods <span aria-hidden="true">↗</span></a>
+    <a href="../assets/FONT-LICENSE.txt">Golos Text · OFL</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

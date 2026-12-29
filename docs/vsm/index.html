@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VSM Training · Group progress · chidori31</title>
+  <meta name="description" content="Inspect a fictional group of eight learners. Find completed attempts an instructor can review, then separate a missing score from a score of zero.">
+  <link rel="canonical" href="https://chidori31.github.io/chidori31/vsm/">
+  <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/vsm/">
+  <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/vsm/">
+  <link rel="alternate" hreflang="x-default" href="https://chidori31.github.io/chidori31/vsm/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chidori31.github.io/chidori31/vsm/">
+  <meta property="og:title" content="VSM Training · Group progress · chidori31">
+  <meta property="og:description" content="Inspect a fictional group of eight learners. Find completed attempts an instructor can review, then separate a missing score from a score of zero.">
+  <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/cards/vsm-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Inspect a fictional group of eight learners. Find completed attempts an instructor can review, then separate a missing score from a score of zero.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f8fb">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/app.js"></script>
+</head>
+<body id="top" class="single">
+  <a class="skip" href="#vsm">Skip to example</a>
+  <header class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a id="language" lang="ru" hreflang="ru" href="../ru/vsm/">По-русски</a>
+    <a class="github" href="https://github.com/chidori31">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="project" id="vsm" aria-labelledby="vsm-title">
+      <div class="copy">
+        <p class="project-label"><span>08</span> VSM Training</p>
+        <h1 id="vsm-title">Which attempts are ready for review?</h1>
+        <p>Filter a fictional training group by progress. Numbers 01–08 track the same people as you switch filters.</p>
+        <div class="actions"><a class="button" href="https://github.com/chidori31/vsm-training-platform/blob/main/docs/GROUP_REVIEW.md">Instructor guide <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/vsm-training-platform">Source <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">React · TypeScript · FastAPI · PostgreSQL</p>
+        <div class="source"><a class="" href="https://github.com/chidori31/vsm-training-platform/blob/main/frontend/src/training/Roster.test.tsx">Search and filter tests <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="lab roster" data-replay>
+      <nav class="chooser" aria-label="Filter by assignment status">
+        <a href="#roster-all" aria-controls="roster-all">Everyone</a>
+<a href="#roster-waiting" aria-controls="roster-waiting">Not started</a>
+<a href="#roster-active" aria-controls="roster-active">In progress</a>
+<a href="#roster-complete" aria-controls="roster-complete">Completed</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="roster-all">
+          <h2 class="mode">Everyone</h2>
+          <div data-summary>
+        <div class="small-head"><span>Visible · 8/8</span><span>Reviewable · 4</span></div>
+        <ol class="people" aria-label="Eight participants">
+          <li class="selected complete"><b>01</b><span>Completed</span></li>
+<li class="selected active"><b>02</b><span>In progress</span></li>
+<li class="selected waiting"><b>03</b><span>Not started</span></li>
+<li class="selected complete"><b>04</b><span>Completed</span></li>
+<li class="selected active"><b>05</b><span>In progress</span></li>
+<li class="selected waiting"><b>06</b><span>Not started</span></li>
+<li class="selected complete"><b>07</b><span>Completed</span></li>
+<li class="selected complete"><b>08</b><span>Completed</span></li>
+        </ol>
+      </div>
+          <p class="note">Four of eight participants have a completed run to review. Two are working and two have yet to start.</p>
+        </div>
+<div class="screen" id="roster-waiting">
+          <h2 class="mode">Not started</h2>
+          <div data-summary>
+        <div class="small-head"><span>Visible · 2/8</span><span>Reviewable · 0</span></div>
+        <ol class="people" aria-label="Eight participants">
+          <li class="excluded"><b>01</b><span>Hidden</span></li>
+<li class="excluded"><b>02</b><span>Hidden</span></li>
+<li class="selected waiting"><b>03</b><span>Not started</span></li>
+<li class="excluded"><b>04</b><span>Hidden</span></li>
+<li class="excluded"><b>05</b><span>Hidden</span></li>
+<li class="selected waiting"><b>06</b><span>Not started</span></li>
+<li class="excluded"><b>07</b><span>Hidden</span></li>
+<li class="excluded"><b>08</b><span>Hidden</span></li>
+        </ol>
+      </div>
+          <p class="note">Participants 03 and 06 have yet to start. Their scores are missing, so the interface leaves them ungraded.</p>
+        </div>
+<div class="screen" id="roster-active">
+          <h2 class="mode">In progress</h2>
+          <div data-summary>
+        <div class="small-head"><span>Visible · 2/8</span><span>Reviewable · 0</span></div>
+        <ol class="people" aria-label="Eight participants">
+          <li class="excluded"><b>01</b><span>Hidden</span></li>
+<li class="selected active"><b>02</b><span>In progress</span></li>
+<li class="excluded"><b>03</b><span>Hidden</span></li>
+<li class="excluded"><b>04</b><span>Hidden</span></li>
+<li class="selected active"><b>05</b><span>In progress</span></li>
+<li class="excluded"><b>06</b><span>Hidden</span></li>
+<li class="excluded"><b>07</b><span>Hidden</span></li>
+<li class="excluded"><b>08</b><span>Hidden</span></li>
+        </ol>
+      </div>
+          <p class="note">Two participants are still working. Their attempts are not available for instructor review yet.</p>
+        </div>
+<div class="screen" id="roster-complete">
+          <h2 class="mode">Completed</h2>
+          <div data-summary>
+        <div class="small-head"><span>Visible · 4/8</span><span>Reviewable · 4</span></div>
+        <ol class="people" aria-label="Eight participants">
+          <li class="selected complete"><b>01</b><span>Completed</span></li>
+<li class="excluded"><b>02</b><span>Hidden</span></li>
+<li class="excluded"><b>03</b><span>Hidden</span></li>
+<li class="selected complete"><b>04</b><span>Completed</span></li>
+<li class="excluded"><b>05</b><span>Hidden</span></li>
+<li class="excluded"><b>06</b><span>Hidden</span></li>
+<li class="selected complete"><b>07</b><span>Completed</span></li>
+<li class="selected complete"><b>08</b><span>Completed</span></li>
+        </ol>
+      </div>
+          <p class="note">All four visible attempts have a review button. Changing filters keeps the difficulty summary for the whole group.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+    <section class="walkthrough" aria-labelledby="try">
+      <h2 id="try">Try it in two steps</h2>
+      <ol>
+        <li><a class="guide-step" href="#roster-complete">Find completed attempts <span aria-hidden="true">↑</span></a><p>Four participants have finished. The instructor can open each of their attempts. The other four keep their place here so the two groups are easy to compare.</p></li>
+<li><a class="guide-step" href="#roster-waiting">Find missing scores <span aria-hidden="true">↑</span></a><p>Participants 03 and 06 have yet to start. A score of zero would incorrectly record a result for a task they have never attempted.</p></li>
+      </ol>
+      <p class="lesson">The full application hides unmatched rows. The instructor can return from an attempt to the same filtered group. Switching assignments clears the filter.</p>
+
+
+    </section>
+    <nav class="related" aria-label="More projects">
+      <a href="../">← All projects</a>
+      <a href="../runbend/">Runbend →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a class="" href="https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md">Data and methods <span aria-hidden="true">↗</span></a>
+    <a href="../assets/FONT-LICENSE.txt">Golos Text · OFL</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

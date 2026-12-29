@@ -179,3 +179,55 @@ for (const [lang, file] of [['en', 'index.html'], ['ru', 'ru/index.html']]) {
     assert.doesNotMatch(built, /<script[^>]+src="https?:/)
   })
 }
+
+const site = 'https://chidori31.github.io/chidori31/'
+const slugs = ['runbend', 'syncguard', 'documents', 'buyer', 'training', 'campusops', 'news', 'vsm']
+
+for (const lang of ['en', 'ru']) {
+  const prefix = lang === 'ru' ? 'ru/' : ''
+  const other = lang === 'ru' ? '' : 'ru/'
+  for (const [index, slug] of slugs.entries()) {
+    test(`${lang} · ${slug} has a standalone walkthrough, working links and a preview`, () => {
+      const file = prefix + slug + '/index.html'
+      const from = new URL(file, publicDir)
+      const built = read('../docs/' + file)
+      assert.equal(built, render(lang, slug), 'Run node src/build.mjs')
+      assert.equal((built.match(/<h1 /g) || []).length, 1)
+      assert.match(built, /<h2 class="mode">/)
+      assert.doesNotMatch(built, /<h3 class="mode">/)
+      assert.equal((built.match(/ data-replay/g) || []).length, 1)
+      assert.equal((built.match(/class="guide-step"/g) || []).length, 2)
+      const ids = [...built.matchAll(/ id="([^"]+)"/g)].map(m => m[1])
+      assert.equal(ids.length, new Set(ids).size)
+      for (const [, target] of built.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+        if (target.startsWith('https://')) continue
+        if (target.startsWith('#')) {
+          assert.ok(ids.includes(target.slice(1)), target)
+          continue
+        }
+        const file = new URL(target.endsWith('/') ? target + 'index.html' : target, from)
+        assert.ok(file.href.startsWith(publicDir.href) && existsSync(file), target)
+      }
+      const language = built.match(/<a id="language"[^>]+ href="([^"]+)"/)[1]
+      assert.equal(new URL(language, from).href, new URL(other + slug + '/', publicDir).href)
+      assert.ok(built.includes(`rel="canonical" href="${site}${prefix}${slug}/"`))
+      assert.ok(built.includes(`hreflang="en" href="${site}${slug}/"`))
+      assert.ok(built.includes(`hreflang="ru" href="${site}ru/${slug}/"`))
+      const card = `assets/cards/${slug}-${lang}.png`
+      assert.ok(built.includes(`property="og:image" content="${site}${card}"`))
+      const png = readFileSync(new URL(card, publicDir))
+      assert.equal(png.toString('ascii', 1, 4), 'PNG')
+      assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630])
+      assert.ok(built.includes(`../${slugs[(index + 1) % slugs.length]}/`))
+      assert.ok(render(lang).includes(`class="case-link" href="${slug}/"`))
+      assert.doesNotMatch(built, /<script[^>]+src="https?:/)
+    })
+  }
+}
+
+test('the sitemap lists the two indexes and each localized case exactly once', () => {
+  const urls = [...read('../docs/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1])
+  const expected = ['', 'ru/'].flatMap(prefix => [site + prefix, ...slugs.map(slug => site + prefix + slug + '/')])
+  assert.deepEqual(urls.sort(), expected.sort())
+  assert.throws(() => render('en', 'missing'), RangeError)
+})
