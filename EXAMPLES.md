@@ -6,14 +6,17 @@ The pages display recorded outputs. Each scenario is a link you can copy. Switch
 
 ## CI replay
 
-Use [Runbend at 92994ca](https://github.com/chidori31/runbend/tree/92994ca94f780510725533ba824f1ccba915393e) and the bundled [Vite snapshot](https://github.com/chidori31/runbend/blob/92994ca94f780510725533ba824f1ccba915393e/src/input/sample.json). After building, run these from the Runbend repository.
+Use [Runbend v0.2.0](https://github.com/chidori31/runbend/tree/v0.2.0) and the bundled [Vite snapshot](https://github.com/chidori31/runbend/blob/v0.2.0/src/input/sample.json). After building, run these from the Runbend repository.
 
 ```sh
 node dist/runbend.mjs --demo --job 161260266265 --json
 node dist/runbend.mjs --demo --job 161260266313 --json
 node dist/runbend.mjs --demo --job 161260266265 --job 161260266313 --json
 node dist/runbend.mjs --demo --step "Test serve" --json
+node dist/runbend.mjs --demo --step "Test serve" --vs --target 4m --json
 ```
+
+The final command reproduces [the comparison in the profile](https://chidori31.github.io/runbend/#demo=vite&target=240&cap=50&a_step=Test+serve&a_cut=50). Alternative A removes 172 job seconds and saves 51 elapsed seconds. B removes three seconds from the initial check and 133 from macOS. B finishes 85 seconds earlier while removing 36 fewer job seconds. The [signed differences](src/samples.json) are B minus A. The profile graphic is the viewer’s native PNG export.
 
 The figure shows three of the nine timed jobs. Each row in [the data](src/observations.json) contains the original start, original finish and projected finish in seconds. macOS and Windows ran Node 26. The Ubuntu row ran Node 22. In these four cases the three rows include the last matrix job. The final gate starts three seconds later and lasts four seconds. The projections preserve the observed gaps. Actual runtime can vary with queues, caching and runner availability.
 
@@ -47,6 +50,25 @@ The snapshots come from `upcomingWorkouts` after each group of `changeBooking` c
 Use the isolated [CampusOps tests at 0a68efb](https://github.com/chidori31/campusops-infrastructure-lab/blob/0a68efbfc50aaeec63179d44190d3f6a52aed403/tests/test_patch.py). The starting laptop has serial `LAB-PATCH`, status `active` and an assigned employee. A second device has serial `LAB-2`. Start each case from that same state.
 
 Send each `request` in [the snapshots](src/observations.json) to `PATCH /devices/{id}` using FastAPI TestClient with PostgreSQL 18. Read the stored row with `GET /devices/{id}` after each response, including failures. `code` is the HTTP status from PATCH. `serial`, `status` and `assigned` describe the subsequent GET. The employee identifier is represented only by whether it still matches.
+
+## News drafts
+
+Use [University News at 3df4db3](https://github.com/chidori31/university-news-crossposter/tree/3df4db323affcdc00f9f8c8de3a3aa0f6bb2e407). From the root of that repository, run the following with Python 3.12.
+
+```sh
+python -m app.preview --demo --json
+python -m app.preview --demo --attachments 1 --json --html review.html
+```
+
+These reproduce the first two states and [the offline report](docs/assets/workshop.html). The source is a fictional workshop notice in Russian. Its link uses example.org. No live platform is contacted.
+
+For the other two states, read `examples/workshop.txt` as UTF-8, strip the final line break and append 743 or 744 lowercase ASCII `x` characters. Feed the resulting UTF-8 bytes to `python -m app.preview - --attachments 1 --json` without appending another line break. The [measurements](src/samples.json) count characters in the serialized strings. The 1,024-character cutoff belongs to this version of the editor. The report makes no external API calls.
+
+## Assignment filters
+
+Use [VSM Training at 3c8f8c7](https://github.com/chidori31/vsm-training-platform/tree/3c8f8c72f2047910d9ae211d4f92fc818812e5a7). The [eight-person fixture](https://github.com/chidori31/vsm-training-platform/blob/3c8f8c72f2047910d9ae211d4f92fc818812e5a7/docs/screenshots/group.png) has eight fictional participants in the initial row order. Numbers 01–08 correspond to the display order. Rows 01, 04, 07 and 08 have completed runs, 02 and 05 are active and 03 and 06 have yet to start.
+
+The [recorded outputs](src/samples.json) list visible rows and the number of enabled review actions after each filter was clicked in the actual instructor component with that fixture. Hidden positions stay visible as muted placeholders here so you can follow the same person between views. The application itself removes filtered rows. [Component tests](https://github.com/chidori31/vsm-training-platform/blob/3c8f8c72f2047910d9ae211d4f92fc818812e5a7/frontend/src/training/Roster.test.tsx) exercise the behavior on a smaller fixture.
 
 ## Local development
 

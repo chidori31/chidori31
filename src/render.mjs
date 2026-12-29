@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 
 const data = JSON.parse(readFileSync(new URL('./observations.json', import.meta.url), 'utf8'))
+const samples = JSON.parse(readFileSync(new URL('./samples.json', import.meta.url), 'utf8'))
 const repo = 'https://github.com/chidori31'
 const site = 'https://chidori31.github.io'
 const base = site + '/chidori31/'
@@ -23,8 +24,8 @@ export function render(lang) {
   const sec = t('s', ' с')
   const title = t('CI and data checks', 'Проверка CI и данных')
   const description = t(
-    'Six examples by chidori31. Replay a Vite build, reconcile orders, compare contracts, export CSV, follow a waitlist and check API writes.',
-    'Шесть примеров chidori31. Разберите сборку Vite, сверьте заказы, сравните сроки, выгрузите CSV, проследите за очередью и проверьте запись через API.'
+    'Eight projects by chidori31. Replay a Vite build, reconcile orders, check a contract or follow a queue. Try 30 cases with links to the code.',
+    'Восемь проектов chidori31. Разберите сборку Vite, сверьте заказы, сравните сроки и проверьте работу очереди. 30 примеров со ссылками на код.'
   )
   const projects = [
     ['runbend', 'Runbend', t('CI timings', 'Время сборки')],
@@ -33,6 +34,8 @@ export function render(lang) {
     ['buyer', t('Buyer cabinet', 'Кабинет покупателя'), t('CSV export', 'Выгрузка CSV')],
     ['training', 'Training', t('Waitlist', 'Очередь')],
     ['campusops', 'CampusOps', t('Updates', 'Обновления')],
+    ['news', 'University News', t('Draft review', 'Черновик')],
+    ['vsm', t('VSM Training', 'ВСМ'), t('Group progress', 'Группа')],
   ]
   const project = (index, tech, question, text, buttons, proof, demo) => {
     const [id, name] = projects[index]
@@ -79,7 +82,7 @@ export function render(lang) {
     t('Which CI job is worth speeding up?', 'Какую задачу CI ускорить первой?'),
     t('Halve a job in a recorded Vite build, or halve the same step across six jobs. Compare elapsed time with the work removed.',
       'Сократите вдвое одну задачу или общий шаг шести задач в записи сборки Vite. Сравните экономию машинного времени с тем, на сколько раньше закончится сборка.'),
-    link(rb, t('Open Runbend', 'Открыть Runbend'), 'button') + code('runbend'),
+    link(rb + '#demo=vite&amp;job=161260266265&amp;cut=50&amp;a_job=161260266313&amp;a_cut=50', t('Compare two jobs', 'Сравнить задачи'), 'button') + code('runbend'),
     link(repo + '/runbend/blob/main/docs/field-notes.md', t('Reproduce the calculation', 'Проверить расчёт')) +
       t(' · Recorded start delays stay fixed.', ' · Модель сохраняет задержки старта.'),
     choices('ci', t('Halve one job, two jobs or a step', 'Ускорить вдвое задачу, две задачи или шаг'), runs, id => {
@@ -229,6 +232,63 @@ export function render(lang) {
         </div>`
     }))
 
+  const postModes = [
+    ['photo', t('One photo', 'Одно фото'), t('The editor attaches this short caption in Telegram. An immediate VK post with media is disabled in this client.', 'В Telegram текст станет подписью к фото. В этом редакторе немедленная отправка в VK с вложением отключена.')],
+    ['text', t('Text only', 'Без фото'), t('The VK version expands the link into a label and URL. The other two clients keep the HTML.', 'В версии для VK после подписи появляется полный адрес. В остальных версиях сохраняется HTML.')],
+    ['limit', t('1,024 chars', '1024 знака'), t('At exactly 1,024 characters including markup, this Telegram client still uses a caption.', 'В этом клиенте Telegram подпись ещё помещается. В 1024 знака входит разметка.')],
+    ['separate', t('1,025 chars', '1025 знаков'), t('One more character moves the text into its own Telegram message before the photo. The VK rule still depends on the attachment.', 'Один лишний знак переносит текст в отдельное сообщение перед фото в Telegram. Для VK по-прежнему важно наличие вложения.')],
+  ]
+  const posting = {
+    text: t('Text', 'Текст'), caption: t('Photo caption', 'Подпись к фото'),
+    separate: t('Text first', 'Сначала текст'), blocked: t('Blocked', 'Отключено'),
+    with_media: t('Text + media', 'Текст и фото'),
+  }
+  const news = project(6, 'Python · FastAPI · SQLite',
+    t('Can one character split a post?', 'Когда подпись станет сообщением?'),
+    t('Change the attachment or the length of a workshop announcement. These are decisions made by the editor before any network request.',
+      'Измените длину анонса мастерской или уберите фото. Посмотрите, как редактор подготовит текст для трёх площадок до отправки.'),
+    download('workshop.html', t('Offline report (RU)', 'Скачать отчёт')) + code('university-news-crossposter'),
+    link(repo + '/university-news-crossposter/blob/main/' + t('README.en.md','README.md'), t('Try the offline CLI', 'Проверить через CLI')),
+    choices('draft', t('Draft and attachment', 'Текст и вложение'), postModes, id => {
+      const row = samples.drafts[id]
+      const channels = [['Telegram', row.telegram], ['MAX', row.max], ['VK', row.vk]]
+      return `<div data-summary>
+        <div class="small-head"><span>HTML · ${number(row.characters)}</span><span>${t('Photos','Фото')} · ${row.attachments}</span></div>
+        <table>
+          <caption class="sr">${t('Immediate posting rules', 'Правила немедленной публикации')}</caption>
+          <thead><tr><th>${t('Channel','Канал')}</th><th>${t('Characters','Знаков')}</th><th>${t('Editor decision','Решение')}</th></tr></thead>
+          <tbody>${lines(channels.map(([name, mode]) =>
+            `<tr><th scope="row">${name}</th><td>${number(name === 'VK' ? row.plain : row.characters)}</td><td data-delivery="${mode}">${posting[mode]}</td></tr>`))}</tbody>
+        </table>
+      </div>`
+    }))
+
+  const rosterModes = [
+    ['all', t('Everyone', 'Вся группа'), t('Four of eight participants have a completed run to review. Two are working and two have yet to start.', 'Четверо из восьми завершили задание. Двое ещё работают и двое пока не приступили.')],
+    ['waiting', t('Not started', 'Не начато'), t('Participants 03 and 06 have yet to start. Their scores are missing, so the interface leaves them ungraded.', 'Участники 03 и 06 пока не приступили. Баллов ещё нет, и интерфейс оставляет их без оценки.')],
+    ['active', t('In progress', 'В процессе'), t('Two participants are still working. Their attempts are not available for instructor review yet.', 'Два участника проходят задание. Инструктор сможет перейти к разбору после завершения.')],
+    ['complete', t('Completed', 'Завершено'), t('All four visible attempts have a review button. Changing filters keeps the difficulty summary for the whole group.', 'У каждой из четырёх попыток есть кнопка разбора. Сводка затруднений при смене фильтра сохраняется для всей группы.')],
+  ]
+  const group = project(7, 'React · TypeScript · FastAPI · PostgreSQL',
+    t('Which attempts are ready for review?', 'Какие попытки уже можно разобрать?'),
+    t('Filter a fictional training group by progress. Numbers 01–08 track the same people as you switch filters.',
+      'Отберите участников по состоянию задания. Номера 01–08 помогут проследить за вымышленными участниками при смене фильтра.'),
+    link(repo + '/vsm-training-platform/blob/main/docs/' + t('GROUP_REVIEW.md','TRAINING_GUIDE.md#учебная-группа'), t('Instructor guide', 'Пример для инструктора'), 'button') + code('vsm-training-platform'),
+    link(repo + '/vsm-training-platform/blob/main/frontend/src/training/Roster.test.tsx', t('Search and filter tests', 'Тесты поиска и фильтров')),
+    choices('roster', t('Filter by assignment status','Состояние задания'), rosterModes, id => {
+      const row = samples.roster[id]
+      return `<div data-summary>
+        <div class="small-head"><span>${t('Visible', 'В списке')} · ${row.ids.length}/8</span><span>${t('Reviewable', 'Для разбора')} · ${row.review}</span></div>
+        <ol class="people" aria-label="${t('Eight participants','Восемь участников')}">
+          ${lines(samples.roster.all.ids.map(n => {
+            const state = rosterModes.slice(1).find(([key]) => samples.roster[key].ids.includes(n))
+            const shown = row.ids.includes(n)
+            return `<li class="${shown ? 'selected ' + state[0] : 'excluded'}"><b>0${n}</b><span>${shown ? state[1] : t('Hidden','Скрыт')}</span></li>`
+          }))}
+        </ol>
+      </div>`
+    }))
+
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -244,7 +304,7 @@ export function render(lang) {
   <meta property="og:title" content="${title} · chidori31">
   <meta property="og:description" content="${description}">
   <meta property="og:image" content="${base}assets/preview.png">
-  <meta property="og:image:alt" content="Runbend · SyncGuard · Document Intelligence · Buyer cabinet · Training · CampusOps">
+  <meta property="og:image:alt" content="Runbend · SyncGuard · Document Intelligence · Buyer cabinet · Training · CampusOps · University News · VSM Training">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f7f8fb">
   <link rel="icon" href="${assets}icon.svg" type="image/svg+xml">
@@ -262,12 +322,12 @@ export function render(lang) {
     <div class="intro">
       <h1>${t('Developer tools<br>for <em>CI and data.</em>', 'Инструменты<br>для <em>CI и данных.</em>')}</h1>
       <div class="index">
-        <p>${t('Explore six projects in your browser. Switch between scenarios, check the results and follow the links to the code.', 'Сравните результаты разных сценариев и откройте код проекта. Все шесть примеров работают в браузере.')}</p>
+        <p>${t('Eight projects, 30 examples. Change a scenario, inspect the result and follow the link to the code.', 'Восемь проектов и 30 примеров. Выберите сценарий, проверьте результат и откройте код.')}</p>
         <nav aria-label="${t('Projects', 'Проекты')}">${lines(projects.map(([id, name], i) =>
           `<a href="#${id}"><span>0${i + 1}</span>${name}</a>`))}</nav>
       </div>
     </div>
-    ${lines([run, sync, documents, buyer, training, campus])}
+    ${lines([run, sync, documents, buyer, training, campus, news, group])}
   </main>
   <footer class="wrap">
     <a class="brand" href="#top">${mark}chidori31</a>

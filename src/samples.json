@@ -1,0 +1,79 @@
+{
+  "drafts": {
+    "text": {
+      "attachments": 0,
+      "characters": 281,
+      "plain": 251,
+      "telegram": "text",
+      "max": "text",
+      "vk": "text"
+    },
+    "photo": {
+      "attachments": 1,
+      "characters": 281,
+      "plain": 251,
+      "telegram": "caption",
+      "max": "with_media",
+      "vk": "blocked"
+    },
+    "limit": {
+      "attachments": 1,
+      "characters": 1024,
+      "plain": 994,
+      "telegram": "caption",
+      "max": "with_media",
+      "vk": "blocked"
+    },
+    "separate": {
+      "attachments": 1,
+      "characters": 1025,
+      "plain": 995,
+      "telegram": "separate",
+      "max": "with_media",
+      "vk": "blocked"
+    }
+  },
+  "roster": {
+    "all": {
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "review": 4
+    },
+    "active": {
+      "ids": [
+        2,
+        5
+      ],
+      "review": 0
+    },
+    "complete": {
+      "ids": [
+        1,
+        4,
+        7,
+        8
+      ],
+      "review": 4
+    },
+    "waiting": {
+      "ids": [
+        3,
+        6
+      ],
+      "review": 0
+    }
+  },
+  "comparison": {
+    "projected": -85,
+    "saved": 85,
+    "workSaved": -36
+  }
+}

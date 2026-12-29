@@ -5,6 +5,7 @@ import { render } from './render.mjs'
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8')
 const data = JSON.parse(read('./observations.json'))
+const samples = JSON.parse(read('./samples.json'))
 const publicDir = new URL('../docs/', import.meta.url)
 
 test('elapsed CI time follows the last matrix job, then the 3s delay and 4s check', () => {
@@ -94,6 +95,42 @@ test('omission, clearing, invalid null and duplicate serial have distinct outcom
   }
 })
 
+test('one additional HTML character changes the Telegram decision while VK depends on media', () => {
+  const { text, photo, limit, separate } = samples.drafts
+  for (const draft of [text, photo, limit, separate]) {
+    assert.equal(draft.vk, draft.attachments ? 'blocked' : 'text')
+    assert.equal(draft.max, draft.attachments ? 'with_media' : 'text')
+    assert.equal(draft.characters - draft.plain, 30)
+  }
+  assert.equal(photo.characters, text.characters)
+  assert.equal(text.telegram, 'text')
+  assert.equal(limit.telegram, 'caption')
+  assert.equal(separate.telegram, 'separate')
+  assert.equal(limit.characters, 1024)
+  assert.equal(separate.characters, 1025)
+  const report = read('../docs/assets/workshop.html')
+  assert.ok(report.includes('HTML · ' + photo.characters + ' знак'))
+  assert.ok(report.includes('Текст · ' + photo.plain + ' знак'))
+  assert.doesNotMatch(report, /<(script|form|iframe|img|a)\b/i)
+})
+
+test('three mutually exclusive instructor filters cover the group and reviews only show for completed rows', () => {
+  const { all, waiting, active, complete } = samples.roster
+  assert.deepEqual([...waiting.ids, ...active.ids, ...complete.ids].sort((a,b) => a-b), all.ids)
+  assert.equal(new Set(all.ids).size, 8)
+  assert.equal(complete.ids.length, 4)
+  for (const row of [all, waiting, active, complete]) {
+    assert.equal(row.review, row.ids.filter(id => complete.ids.includes(id)).length)
+  }
+})
+
+test('the four-minute target removes less job time and saves more waiting than the repeated-step change', () => {
+  const a = data.runs.step
+  const b = {projected: 240, saved: 136, workSaved: 136}
+  assert.equal(a.observed, b.projected + b.saved)
+  for (const [key, delta] of Object.entries(samples.comparison)) assert.equal(b[key] - a[key], delta)
+})
+
 for (const [lang, file] of [['en', 'index.html'], ['ru', 'ru/index.html']]) {
   test(`${lang} page is up to date and all local targets exist`, () => {
     const built = read('../docs/' + file)
@@ -101,7 +138,9 @@ for (const [lang, file] of [['en', 'index.html'], ['ru', 'ru/index.html']]) {
     const ids = [...built.matchAll(/ id="([^"]+)"/g)].map(match => match[1])
     assert.equal(ids.length, new Set(ids).size)
     const keys = [...built.matchAll(/ aria-controls="([^"]+)"/g)].map(match => match[1])
-    assert.equal(keys.length, 22)
+    assert.equal(keys.length, 30)
+    assert.equal(built.match(/<section class="project"/g)?.length, 8)
+    assert.match(built, /a_job=161260266313&amp;a_cut=50/)
     for (const key of keys) assert.ok(ids.includes(key), key)
     const from = new URL(file, publicDir)
     for (const [, target] of built.matchAll(/\b(?:href|src)="([^"]+)"/g)) {

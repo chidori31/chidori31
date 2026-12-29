@@ -2,15 +2,15 @@
 
 I build tools in Python and TypeScript for tracing slow CI runs, missing orders and conflicting documents.
 
-[**Try six examples in your browser →**](https://chidori31.github.io/chidori31/) · [How the examples work](https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md) · [По-русски](https://github.com/chidori31/chidori31/blob/main/README.ru.md)
+[**Try eight projects in your browser →**](https://chidori31.github.io/chidori31/) · [How the examples work](https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md) · [По-русски](https://github.com/chidori31/chidori31/blob/main/README.ru.md)
 
 ### [Runbend](https://github.com/chidori31/runbend) · Which CI job should you speed up?
 
-On [one Vite run](https://github.com/vitejs/vite/actions/runs/52150544006), halving `Test serve` across six jobs would remove **172 seconds of work** and save **51 seconds of waiting**. The jobs overlap. Try changing the Windows job alone and watch what happens to the finish time.
+On [one Vite run](https://github.com/vitejs/vite/actions/runs/52150544006), halving `Test serve` across six jobs would remove 172 seconds of work and save 51 seconds of waiting. Targeting two jobs instead could bring CI down to **4:00**. That is **85 seconds earlier** with 36 fewer job seconds cut.
 
-[![Runbend projects a change from 6m 16s to 5m 25s when Test serve is halved across six parallel jobs.](docs/assets/runbend.png)](https://chidori31.github.io/runbend/#demo=vite&step=Test+serve&cut=50)
+[![Runbend compares a 5:25 finish after halving Test serve with a 4:00 plan for the same run.](docs/assets/runbend.png)](https://chidori31.github.io/runbend/#demo=vite&target=240&cap=50&a_step=Test+serve&a_cut=50)
 
-[Replay this run](https://chidori31.github.io/runbend/#demo=vite&step=Test+serve&cut=50) · [Try Windows alone](https://chidori31.github.io/runbend/#demo=vite&job=161260266313&cut=50) · [Use the CLI](https://github.com/chidori31/runbend/blob/main/docs/cli.md)
+[**Compare both plans**](https://chidori31.github.io/runbend/#demo=vite&target=240&cap=50&a_step=Test+serve&a_cut=50) · [Windows vs. macOS](https://chidori31.github.io/runbend/#demo=vite&job=161260266265&cut=50&a_job=161260266313&a_cut=50) · [Offline viewer and CLI](https://github.com/chidori31/runbend/releases/latest)
 
 ### More projects
 
@@ -21,6 +21,8 @@ On [one Vite run](https://github.com/vitejs/vite/actions/runs/52150544006), halv
 | [Buyer cabinet](https://github.com/chidori31/buyer-cabinet) | [Open the order](https://chidori31.github.io/buyer-cabinet/), search for `тройник` and export just those two rows as CSV. |
 | [Training](https://github.com/chidori31/training-booking-system) | [Cancel the only seat](https://chidori31.github.io/chidori31/#queue-promoted) and check who gets it when three people sign up. |
 | [CampusOps](https://github.com/chidori31/campusops-infrastructure-lab) | [Replay a rejected PATCH](https://chidori31.github.io/chidori31/#patch-conflict) and check whether either field changed after HTTP 409. |
+| [University News](https://github.com/chidori31/university-news-crossposter) | [Add one character](https://chidori31.github.io/chidori31/#draft-separate) and see when the editor moves a caption into a separate message. |
+| [VSM Training](https://github.com/chidori31/vsm-training-platform) | [Filter a training group](https://chidori31.github.io/chidori31/#roster-complete) to find which attempts an instructor can review. |
 
 The CI replay is a projection based on recorded timings. All other examples use synthetic data.
 

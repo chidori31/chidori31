@@ -164,7 +164,40 @@ tbody tr { border-top: 1px solid #e1e4eb }
 .queue .note, .patch .note { margin-top: 4px }
 .queue .CONFIRMED, .queue .RESERVED { color: #027352 }
 .queue .WAITLISTED { color: #83470b }
-.queue .chooser, .patch .chooser { display: grid; grid-template-columns: repeat(2, 1fr) }
+.queue .chooser, .patch .chooser, .draft .chooser, .roster .chooser { display: grid; grid-template-columns: repeat(2, 1fr) }
+.draft table { margin-top: 21px }
+.draft [data-delivery="blocked"] { color: #a33b08 }
+.draft [data-delivery="caption"], .draft [data-delivery="separate"] { color: #006a50 }
+.people {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  padding: 0;
+  margin: 18px 0 0;
+  list-style: none;
+}
+.people li {
+  padding: 13px 3px;
+  text-align: center;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: .73rem;
+  line-height: 1.4;
+}
+.people b { display: block; font: 600 1.12rem/1.35 var(--mono); margin-bottom: 5px }
+.people .excluded { border-color: #d7dce4; color: #636978 }
+.people .waiting { background: #e9ebf2; color: #434a61 }
+.people .active { background: #fff1d9; color: #844000 }
+.people .complete { background: #e1f6ed; color: #075d44 }
+@media (max-width: 430px), (min-width: 881px) and (max-width: 1060px) {
+  .people { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .people li { display: flex; padding: 10px 6px; justify-content: center; gap: 6px; align-items: baseline; font-size: .69rem }
+  .people b { margin-bottom: 0; font-size: .89rem }
+}
+@media (forced-colors: active) {
+  .people .selected { border: 2px solid Highlight }
+  .people .excluded { border: 1px dashed GrayText }
+}
 .patch pre {
   margin: 16px 0;
   padding: 14px;

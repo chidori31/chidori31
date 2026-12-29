@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CI and data checks · chidori31</title>
-  <meta name="description" content="Six examples by chidori31. Replay a Vite build, reconcile orders, compare contracts, export CSV, follow a waitlist and check API writes.">
+  <meta name="description" content="Eight projects by chidori31. Replay a Vite build, reconcile orders, check a contract or follow a queue. Try 30 cases with links to the code.">
   <link rel="canonical" href="https://chidori31.github.io/chidori31/">
   <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/">
   <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chidori31.github.io/chidori31/">
   <meta property="og:title" content="CI and data checks · chidori31">
-  <meta property="og:description" content="Six examples by chidori31. Replay a Vite build, reconcile orders, compare contracts, export CSV, follow a waitlist and check API writes.">
+  <meta property="og:description" content="Eight projects by chidori31. Replay a Vite build, reconcile orders, check a contract or follow a queue. Try 30 cases with links to the code.">
   <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/preview.png">
-  <meta property="og:image:alt" content="Runbend · SyncGuard · Document Intelligence · Buyer cabinet · Training · CampusOps">
+  <meta property="og:image:alt" content="Runbend · SyncGuard · Document Intelligence · Buyer cabinet · Training · CampusOps · University News · VSM Training">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f7f8fb">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -31,13 +31,15 @@
     <div class="intro">
       <h1>Developer tools<br>for <em>CI and data.</em></h1>
       <div class="index">
-        <p>Explore six projects in your browser. Switch between scenarios, check the results and follow the links to the code.</p>
+        <p>Eight projects, 30 examples. Change a scenario, inspect the result and follow the link to the code.</p>
         <nav aria-label="Projects"><a href="#runbend"><span>01</span>Runbend</a>
 <a href="#syncguard"><span>02</span>SyncGuard</a>
 <a href="#documents"><span>03</span>Document Intelligence</a>
 <a href="#buyer"><span>04</span>Buyer cabinet</a>
 <a href="#training"><span>05</span>Training</a>
-<a href="#campusops"><span>06</span>CampusOps</a></nav>
+<a href="#campusops"><span>06</span>CampusOps</a>
+<a href="#news"><span>07</span>University News</a>
+<a href="#vsm"><span>08</span>VSM Training</a></nav>
       </div>
     </div>
     <section class="project" id="runbend" aria-labelledby="runbend-title">
@@ -45,7 +47,7 @@
         <p class="project-label"><span>01</span> Runbend</p>
         <h2 id="runbend-title">Which CI job is worth speeding up?</h2>
         <p>Halve a job in a recorded Vite build, or halve the same step across six jobs. Compare elapsed time with the work removed.</p>
-        <div class="actions"><a class="button" href="https://chidori31.github.io/runbend/">Open Runbend <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/runbend">Source <span aria-hidden="true">↗</span></a></div>
+        <div class="actions"><a class="button" href="https://chidori31.github.io/runbend/#demo=vite&amp;job=161260266265&amp;cut=50&amp;a_job=161260266313&amp;a_cut=50">Compare two jobs <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/runbend">Source <span aria-hidden="true">↗</span></a></div>
         <p class="tech">TypeScript · GitHub Actions · MIT</p>
         <div class="source"><a class="" href="https://github.com/chidori31/runbend/blob/main/docs/field-notes.md">Reproduce the calculation <span aria-hidden="true">↗</span></a> · Recorded start delays stay fixed.</div>
       </div>
@@ -436,6 +438,172 @@
           </table>
         </div>
           <p class="note">Another device uses LAB-2. The database rejects the edit and the owner stays assigned.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+<section class="project" id="news" aria-labelledby="news-title">
+      <div class="copy">
+        <p class="project-label"><span>07</span> University News</p>
+        <h2 id="news-title">Can one character split a post?</h2>
+        <p>Change the attachment or the length of a workshop announcement. These are decisions made by the editor before any network request.</p>
+        <div class="actions"><a class="button" download href="assets/workshop.html">Offline report (RU) <span aria-hidden="true">↓</span></a><a class="code" href="https://github.com/chidori31/university-news-crossposter">Source <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">Python · FastAPI · SQLite</p>
+        <div class="source"><a class="" href="https://github.com/chidori31/university-news-crossposter/blob/main/README.en.md">Try the offline CLI <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="lab draft" data-replay>
+      <nav class="chooser" aria-label="Draft and attachment">
+        <a href="#draft-photo" aria-controls="draft-photo">One photo</a>
+<a href="#draft-text" aria-controls="draft-text">Text only</a>
+<a href="#draft-limit" aria-controls="draft-limit">1,024 chars</a>
+<a href="#draft-separate" aria-controls="draft-separate">1,025 chars</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="draft-photo">
+          <h3 class="mode">One photo</h3>
+          <div data-summary>
+        <div class="small-head"><span>HTML · 281</span><span>Photos · 1</span></div>
+        <table>
+          <caption class="sr">Immediate posting rules</caption>
+          <thead><tr><th>Channel</th><th>Characters</th><th>Editor decision</th></tr></thead>
+          <tbody><tr><th scope="row">Telegram</th><td>281</td><td data-delivery="caption">Photo caption</td></tr>
+<tr><th scope="row">MAX</th><td>281</td><td data-delivery="with_media">Text + media</td></tr>
+<tr><th scope="row">VK</th><td>251</td><td data-delivery="blocked">Blocked</td></tr></tbody>
+        </table>
+      </div>
+          <p class="note">The editor attaches this short caption in Telegram. An immediate VK post with media is disabled in this client.</p>
+        </div>
+<div class="screen" id="draft-text">
+          <h3 class="mode">Text only</h3>
+          <div data-summary>
+        <div class="small-head"><span>HTML · 281</span><span>Photos · 0</span></div>
+        <table>
+          <caption class="sr">Immediate posting rules</caption>
+          <thead><tr><th>Channel</th><th>Characters</th><th>Editor decision</th></tr></thead>
+          <tbody><tr><th scope="row">Telegram</th><td>281</td><td data-delivery="text">Text</td></tr>
+<tr><th scope="row">MAX</th><td>281</td><td data-delivery="text">Text</td></tr>
+<tr><th scope="row">VK</th><td>251</td><td data-delivery="text">Text</td></tr></tbody>
+        </table>
+      </div>
+          <p class="note">The VK version expands the link into a label and URL. The other two clients keep the HTML.</p>
+        </div>
+<div class="screen" id="draft-limit">
+          <h3 class="mode">1,024 chars</h3>
+          <div data-summary>
+        <div class="small-head"><span>HTML · 1,024</span><span>Photos · 1</span></div>
+        <table>
+          <caption class="sr">Immediate posting rules</caption>
+          <thead><tr><th>Channel</th><th>Characters</th><th>Editor decision</th></tr></thead>
+          <tbody><tr><th scope="row">Telegram</th><td>1,024</td><td data-delivery="caption">Photo caption</td></tr>
+<tr><th scope="row">MAX</th><td>1,024</td><td data-delivery="with_media">Text + media</td></tr>
+<tr><th scope="row">VK</th><td>994</td><td data-delivery="blocked">Blocked</td></tr></tbody>
+        </table>
+      </div>
+          <p class="note">At exactly 1,024 characters including markup, this Telegram client still uses a caption.</p>
+        </div>
+<div class="screen" id="draft-separate">
+          <h3 class="mode">1,025 chars</h3>
+          <div data-summary>
+        <div class="small-head"><span>HTML · 1,025</span><span>Photos · 1</span></div>
+        <table>
+          <caption class="sr">Immediate posting rules</caption>
+          <thead><tr><th>Channel</th><th>Characters</th><th>Editor decision</th></tr></thead>
+          <tbody><tr><th scope="row">Telegram</th><td>1,025</td><td data-delivery="separate">Text first</td></tr>
+<tr><th scope="row">MAX</th><td>1,025</td><td data-delivery="with_media">Text + media</td></tr>
+<tr><th scope="row">VK</th><td>995</td><td data-delivery="blocked">Blocked</td></tr></tbody>
+        </table>
+      </div>
+          <p class="note">One more character moves the text into its own Telegram message before the photo. The VK rule still depends on the attachment.</p>
+        </div>
+      </div>
+      <span class="sr" role="status"></span>
+    </div>
+    </section>
+<section class="project" id="vsm" aria-labelledby="vsm-title">
+      <div class="copy">
+        <p class="project-label"><span>08</span> VSM Training</p>
+        <h2 id="vsm-title">Which attempts are ready for review?</h2>
+        <p>Filter a fictional training group by progress. Numbers 01–08 track the same people as you switch filters.</p>
+        <div class="actions"><a class="button" href="https://github.com/chidori31/vsm-training-platform/blob/main/docs/GROUP_REVIEW.md">Instructor guide <span aria-hidden="true">↗</span></a><a class="code" href="https://github.com/chidori31/vsm-training-platform">Source <span aria-hidden="true">↗</span></a></div>
+        <p class="tech">React · TypeScript · FastAPI · PostgreSQL</p>
+        <div class="source"><a class="" href="https://github.com/chidori31/vsm-training-platform/blob/main/frontend/src/training/Roster.test.tsx">Search and filter tests <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="lab roster" data-replay>
+      <nav class="chooser" aria-label="Filter by assignment status">
+        <a href="#roster-all" aria-controls="roster-all">Everyone</a>
+<a href="#roster-waiting" aria-controls="roster-waiting">Not started</a>
+<a href="#roster-active" aria-controls="roster-active">In progress</a>
+<a href="#roster-complete" aria-controls="roster-complete">Completed</a>
+      </nav>
+      <div class="screens">
+        <div class="screen" id="roster-all">
+          <h3 class="mode">Everyone</h3>
+          <div data-summary>
+        <div class="small-head"><span>Visible · 8/8</span><span>Reviewable · 4</span></div>
+        <ol class="people" aria-label="Eight participants">
+          <li class="selected complete"><b>01</b><span>Completed</span></li>
+<li class="selected active"><b>02</b><span>In progress</span></li>
+<li class="selected waiting"><b>03</b><span>Not started</span></li>
+<li class="selected complete"><b>04</b><span>Completed</span></li>
+<li class="selected active"><b>05</b><span>In progress</span></li>
+<li class="selected waiting"><b>06</b><span>Not started</span></li>
+<li class="selected complete"><b>07</b><span>Completed</span></li>
+<li class="selected complete"><b>08</b><span>Completed</span></li>
+        </ol>
+      </div>
+          <p class="note">Four of eight participants have a completed run to review. Two are working and two have yet to start.</p>
+        </div>
+<div class="screen" id="roster-waiting">
+          <h3 class="mode">Not started</h3>
+          <div data-summary>
+        <div class="small-head"><span>Visible · 2/8</span><span>Reviewable · 0</span></div>
+        <ol class="people" aria-label="Eight participants">
+          <li class="excluded"><b>01</b><span>Hidden</span></li>
+<li class="excluded"><b>02</b><span>Hidden</span></li>
+<li class="selected waiting"><b>03</b><span>Not started</span></li>
+<li class="excluded"><b>04</b><span>Hidden</span></li>
+<li class="excluded"><b>05</b><span>Hidden</span></li>
+<li class="selected waiting"><b>06</b><span>Not started</span></li>
+<li class="excluded"><b>07</b><span>Hidden</span></li>
+<li class="excluded"><b>08</b><span>Hidden</span></li>
+        </ol>
+      </div>
+          <p class="note">Participants 03 and 06 have yet to start. Their scores are missing, so the interface leaves them ungraded.</p>
+        </div>
+<div class="screen" id="roster-active">
+          <h3 class="mode">In progress</h3>
+          <div data-summary>
+        <div class="small-head"><span>Visible · 2/8</span><span>Reviewable · 0</span></div>
+        <ol class="people" aria-label="Eight participants">
+          <li class="excluded"><b>01</b><span>Hidden</span></li>
+<li class="selected active"><b>02</b><span>In progress</span></li>
+<li class="excluded"><b>03</b><span>Hidden</span></li>
+<li class="excluded"><b>04</b><span>Hidden</span></li>
+<li class="selected active"><b>05</b><span>In progress</span></li>
+<li class="excluded"><b>06</b><span>Hidden</span></li>
+<li class="excluded"><b>07</b><span>Hidden</span></li>
+<li class="excluded"><b>08</b><span>Hidden</span></li>
+        </ol>
+      </div>
+          <p class="note">Two participants are still working. Their attempts are not available for instructor review yet.</p>
+        </div>
+<div class="screen" id="roster-complete">
+          <h3 class="mode">Completed</h3>
+          <div data-summary>
+        <div class="small-head"><span>Visible · 4/8</span><span>Reviewable · 4</span></div>
+        <ol class="people" aria-label="Eight participants">
+          <li class="selected complete"><b>01</b><span>Completed</span></li>
+<li class="excluded"><b>02</b><span>Hidden</span></li>
+<li class="excluded"><b>03</b><span>Hidden</span></li>
+<li class="selected complete"><b>04</b><span>Completed</span></li>
+<li class="excluded"><b>05</b><span>Hidden</span></li>
+<li class="excluded"><b>06</b><span>Hidden</span></li>
+<li class="selected complete"><b>07</b><span>Completed</span></li>
+<li class="selected complete"><b>08</b><span>Completed</span></li>
+        </ol>
+      </div>
+          <p class="note">All four visible attempts have a review button. Changing filters keeps the difficulty summary for the whole group.</p>
         </div>
       </div>
       <span class="sr" role="status"></span>

@@ -2,15 +2,15 @@
 
 Пишу на Python и TypeScript. Разбираюсь, где тормозит CI, почему пропадают заказы и как проверить расхождения в документах.
 
-[**Попробовать шесть примеров в браузере →**](https://chidori31.github.io/chidori31/ru/) · [Данные и методика](https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md) · [English](https://github.com/chidori31)
+[**Открыть восемь проектов в браузере →**](https://chidori31.github.io/chidori31/ru/) · [Данные и методика](https://github.com/chidori31/chidori31/blob/main/EXAMPLES.md) · [English](https://github.com/chidori31)
 
 ### [Runbend](https://github.com/chidori31/runbend) · Какую задачу CI ускорить первой?
 
-В [одном из запусков Vite](https://github.com/vitejs/vite/actions/runs/52150544006) шаг `Test serve` встречается в шести задачах. Если ускорить его вдвое во всех шести, суммарное время работы сократится на **172 секунды**. Результат сборки появится на **51 секунду** раньше. Остальное время задачи выполняются параллельно.
+В [одном из запусков Vite](https://github.com/vitejs/vite/actions/runs/52150544006) ускорение шага `Test serve` вдвое во всех шести задачах убрало бы 172 секунды работы и 51 секунду ожидания. Если сократить время двух задач на 136 секунд, сборка уложится в **4 минуты**. Выигрыш по сравнению с первым вариантом составит **85 секунд**.
 
-[![Прогноз Runbend при ускорении Test serve вдвое. Время сборки меняется с 6 мин 16 с до 5 мин 25 с.](docs/assets/runbend.png)](https://chidori31.github.io/runbend/#demo=vite&step=Test+serve&cut=50)
+[![Прогноз Runbend на одном запуске Vite. Первый вариант даёт 5:25, второй — 4:00.](docs/assets/runbend.png)](https://chidori31.github.io/runbend/#demo=vite&target=240&cap=50&a_step=Test+serve&a_cut=50)
 
-[Повторить расчёт](https://chidori31.github.io/runbend/#demo=vite&step=Test+serve&cut=50) · [Ускорить только Windows](https://chidori31.github.io/runbend/#demo=vite&job=161260266313&cut=50) · [Запустить из терминала](https://github.com/chidori31/runbend/blob/main/docs/cli.md)
+[**Сравнить оба варианта**](https://chidori31.github.io/runbend/#demo=vite&target=240&cap=50&a_step=Test+serve&a_cut=50) · [Windows и macOS](https://chidori31.github.io/runbend/#demo=vite&job=161260266265&cut=50&a_job=161260266313&a_cut=50) · [Автономная версия и CLI](https://github.com/chidori31/runbend/releases/latest)
 
 ### Другие проекты
 
@@ -21,6 +21,8 @@
 | [Кабинет покупателя](https://github.com/chidori31/buyer-cabinet) | [Открыть заявку](https://chidori31.github.io/buyer-cabinet/), найти `тройник` и выгрузить две найденные строки в CSV. |
 | [Training](https://github.com/chidori31/training-booking-system) | [Проследить за очередью](https://chidori31.github.io/chidori31/ru/#queue-promoted) из трёх участников и узнать, кому достанется единственное место после отмены. |
 | [CampusOps](https://github.com/chidori31/campusops-infrastructure-lab) | [Воспроизвести конфликт в PATCH](https://chidori31.github.io/chidori31/ru/#patch-conflict) и проверить, какие поля сохранились после ответа 409. |
+| [University News](https://github.com/chidori31/university-news-crossposter) | [Добавить один знак](https://chidori31.github.io/chidori31/ru/#draft-separate) и узнать, когда редактор вынесет подпись к фото в отдельное сообщение. |
+| [Тренажёр ВСМ](https://github.com/chidori31/vsm-training-platform) | [Показать только завершённые попытки](https://chidori31.github.io/chidori31/ru/#roster-complete) и проверить, какие решения может разобрать инструктор. |
 
 Для CI показан прогноз по записи реального запуска. В остальных примерах использованы учебные данные.
 
