@@ -12,7 +12,9 @@
 
 [**Сравнить оба варианта**](https://chidori31.github.io/runbend/#demo=vite&target=240&cap=50&a_step=Test+serve&a_cut=50) · [Windows и macOS](https://chidori31.github.io/runbend/#demo=vite&job=161260266265&cut=50&a_job=161260266313&a_cut=50) · [Автономная версия и CLI](https://github.com/chidori31/runbend/releases/latest)
 
-Повторится ли результат? В [следующих 11 сопоставимых запусках Vite](https://chidori31.github.io/runbend/series/ru/) сокращение шага `Test serve` вдвое дало бы от 31 до 46 секунд выигрыша в каждом запуске. Там же можно сравнить свои сборки или [запустить оба примера в терминале без сети](https://chidori31.github.io/chidori31/ru/runbend/#cli).
+Повторится ли результат? В [следующих 11 сопоставимых запусках Vite](https://chidori31.github.io/runbend/series/ru/) сокращение шага `Test serve` вдвое дало бы от 31 до 46 секунд выигрыша в каждом запуске. Там же можно сравнить свои сборки или [запустить три примера в терминале без сети](https://chidori31.github.io/chidori31/ru/runbend/#cli).
+
+[**А если финиш не меняется?**](https://chidori31.github.io/runbend/series/ru/#work) В запуске № 34840 сборка всё равно ждёт Windows и заканчивается за 4:30. Если сократить работу на macOS на 105 секунд, сумма минут по задачам после округления уменьшится с 23 до 21.
 
 ### Другие проекты
 
@@ -28,11 +30,11 @@
 
 Для CI показан прогноз по записи реального запуска. В остальных примерах использованы учебные данные. В [демо](https://chidori31.github.io/chidori31/ru/) можно скопировать ссылку на выбранный результат или сохранить его в PNG.
 
-### Что предложили участники
+### Вклад участников
 
-В [первом внешнем PR для Runbend](https://github.com/chidori31/runbend/pull/3) показано, как сокращение работы на 12 секунд даёт больший выигрыш, чем на 40. В [примере и тесте CLI](https://github.com/chidori31/runbend/pull/3/files) четыре учебные задачи и три шага с одним именем.
+В Runbend вошли три внешних PR. [Hiue259](https://github.com/chidori31/runbend/pull/3) показал, [как сокращение на 12 секунд даёт больший выигрыш, чем на 40](https://github.com/chidori31/runbend/blob/main/docs/snapshot.md#compare-a-repeated-step-across-parallel-jobs). [ame-ml-ai](https://github.com/chidori31/runbend/pull/5) убрал предупреждение Firefox на страницах сравнения. [Debykyl88](https://github.com/chidori31/runbend/pull/7) исправил подсказку при лимите 100 %.
 
-Во [втором PR для Runbend](https://github.com/chidori31/runbend/pull/5) предложили использовать встроенную иконку на обеих страницах сравнения. В Firefox это убирает предупреждение без изменений политики загрузки ресурсов.
+[Задачи для первого вклада](https://github.com/chidori31/runbend/labels/good%20first%20issue). В [примере из четырёх задач](https://github.com/chidori31/runbend/issues/8) нужно объяснить, как одна из них может завершиться раньше, если её длительность менять нельзя.
 
 В [PR для SyncGuard](https://github.com/chidori31/SyncGuard/pull/2) предложили экспорт сверки в JSON. В учебном примере при отсутствии расхождений сумма равна `"0.00"`, а при недоступности источника — `null`.
 

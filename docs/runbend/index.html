@@ -145,7 +145,7 @@
     <section class="terminal" id="cli" aria-labelledby="cli-heading">
       <div>
         <h2 id="cli-heading">Try it offline</h2>
-        <p>Download <a href="https://github.com/chidori31/runbend/releases/download/v0.3.0/runbend.mjs" lang="en">runbend.mjs</a> and run either command from that folder with Node.js 22.18 or later. Each demo includes its own Vite data.</p>
+        <p>Download <a href="https://github.com/chidori31/runbend/releases/download/v0.4.0/runbend.mjs" lang="en">runbend.mjs</a> and run any command below from that folder with Node.js 22.18 or later. Each demo includes its own Vite data.</p>
         <h3>Two plans on one run</h3>
         <div class="snippet">
           <code data-command><span>node runbend.mjs</span> <span>--demo</span> <span>--step</span> <span>"Test serve"</span> <span>--vs</span> <span>--target</span> 4m</code>
@@ -156,15 +156,21 @@
           <code data-command><span>node runbend.mjs</span> <span>--series</span> <span>--demo</span> <span>--step</span> <span>"Test serve"</span></code>
           <button type="button" data-copy-command hidden aria-label="Copy the series command">Copy</button>
         </div>
+        <h3>Less work, same finish</h3>
+        <div class="snippet">
+          <code data-command><span>node runbend.mjs</span> <span>--series</span> <span>--demo</span> <span>--job</span> <span>"Build&amp;Test:</span> <span>node-26,</span> <span>macos-latest"</span> <span>--explain</span></code>
+          <button type="button" data-copy-command hidden aria-label="Copy the runner minutes command">Copy</button>
+        </div>
         <p class="copy-feedback" role="status"></p>
         <p>In the first case, plan B would finish 85 seconds sooner than A. In the next 11 runs, halving the step would save 31–46 seconds on each run.</p>
+        <p><a class="" href="https://chidori31.github.io/runbend/series/#work">Explore #34840 <span aria-hidden="true">↗</span></a> The third example shows how Windows keeps CI at 4:30 while runner minutes drop from 23 to 21.</p>
       </div>
       <figure>
         <a href="../assets/runbend-cli.png"><img src="../assets/runbend-cli.png" width="1152" height="805" loading="lazy" alt="Enlarge the CLI output. Plan A finishes in 5:25 and plan B in 4:00."></a>
         <figcaption>
           <a href="../assets/runbend-cli-series.png">11-run output</a>
-          <a href="../assets/runbend-cli.gif">Both commands · GIF, 18s</a>
-          <a class="" href="https://github.com/chidori31/runbend/blob/v0.3.0/docs/cli.md">CLI guide <span aria-hidden="true">↗</span></a>
+          <a href="../assets/runbend-cli.gif">First two commands · GIF, 18s</a>
+          <a class="" href="https://github.com/chidori31/runbend/blob/v0.4.0/docs/cli.md">CLI guide <span aria-hidden="true">↗</span></a>
         </figcaption>
       </figure>
     </section>

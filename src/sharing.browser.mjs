@@ -114,7 +114,7 @@ export async function checkSharing(chromium, channel) {
       assert.ok(top >= 0 && top < 200, 'terminal heading ' + top)
       assert.equal(await page.locator('#language').evaluate(a => a.hash), '#cli')
       const commands = await page.locator('#cli .snippet').all()
-      assert.equal(commands.length, 2)
+      assert.equal(commands.length, 3)
       for (const snippet of commands) {
         const expected = await snippet.locator('code').textContent()
         const copy = snippet.locator('button')

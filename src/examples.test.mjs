@@ -355,18 +355,19 @@ test('standalone guides link to a reviewed example for further reading', () => {
   }
 })
 
-test('the offline CLI walkthrough has two exact commands, a versioned download and static previews', () => {
+test('the offline CLI walkthrough has three exact commands, a versioned download and static previews', () => {
   const commands = [
     'node runbend.mjs --demo --step "Test serve" --vs --target 4m',
-    'node runbend.mjs --series --demo --step "Test serve"'
+    'node runbend.mjs --series --demo --step "Test serve"',
+    'node runbend.mjs --series --demo --job "Build&Test: node-26, macos-latest" --explain'
   ]
   for (const lang of ['en', 'ru']) {
     const html = render(lang, 'runbend')
     assert.ok(html.includes('id="cli"'))
-    assert.ok(html.includes('https://github.com/chidori31/runbend/releases/download/v0.3.0/runbend.mjs'))
+    assert.ok(html.includes('https://github.com/chidori31/runbend/releases/download/v0.4.0/runbend.mjs'))
     const snippets = [...html.matchAll(/<code data-command>(.*?)<\/code>/g)]
-    assert.deepEqual(snippets.map(m => m[1].replace(/<\/?span>/g, '')), commands)
-    assert.equal((html.match(/data-copy-command hidden/g) || []).length, 2)
+    assert.deepEqual(snippets.map(m => m[1].replace(/<\/?span>/g, '').replaceAll('&amp;', '&')), commands)
+    assert.equal((html.match(/data-copy-command hidden/g) || []).length, 3)
     assert.ok(html.includes('assets/runbend-cli.png"'))
     assert.ok(html.includes('assets/runbend-cli.gif"'))
     assert.ok(html.includes('assets/runbend-cli-series.png"'))
@@ -374,7 +375,11 @@ test('the offline CLI walkthrough has two exact commands, a versioned download a
     assert.ok(!render(lang, 'syncguard').includes('data-copy-command'))
     const profile = read(lang === 'en' ? '../README.md' : '../README.ru.md')
     assert.ok(profile.includes(pageUrl(lang, 'runbend') + '#cli'))
-    assert.ok(profile.includes('https://github.com/chidori31/runbend/pull/5'))
+    for (const n of [3,5,7]) assert.ok(profile.includes('https://github.com/chidori31/runbend/pull/' + n))
+    assert.ok(profile.includes('https://github.com/chidori31/runbend/issues/8'))
+    const demo='https://chidori31.github.io/runbend/series/'+(lang==='ru'?'ru/':'')+'#work'
+    assert.ok(profile.includes(demo))
+    assert.ok(html.includes(demo))
   }
   for (const name of ['runbend-cli.png', 'runbend-cli-series.png']) {
     const png = readFileSync(new URL('assets/' + name, publicDir))

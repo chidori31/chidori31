@@ -145,7 +145,7 @@
     <section class="terminal" id="cli" aria-labelledby="cli-heading">
       <div>
         <h2 id="cli-heading">Проверить без сети</h2>
-        <p>Скачайте <a href="https://github.com/chidori31/runbend/releases/download/v0.3.0/runbend.mjs" lang="en">runbend.mjs</a> и выполните любую команду в папке с файлом. Нужен Node.js 22.18 или новее. Данные Vite уже внутри.</p>
+        <p>Скачайте <a href="https://github.com/chidori31/runbend/releases/download/v0.4.0/runbend.mjs" lang="en">runbend.mjs</a> и выполните любую команду в папке с файлом. Нужен Node.js 22.18 или новее. Данные Vite уже внутри.</p>
         <h3>Два плана на одном запуске</h3>
         <div class="snippet">
           <code data-command><span>node runbend.mjs</span> <span>--demo</span> <span>--step</span> <span>"Test serve"</span> <span>--vs</span> <span>--target</span> 4m</code>
@@ -156,15 +156,21 @@
           <code data-command><span>node runbend.mjs</span> <span>--series</span> <span>--demo</span> <span>--step</span> <span>"Test serve"</span></code>
           <button type="button" data-copy-command hidden aria-label="Копировать команду для серии">Копировать</button>
         </div>
+        <h3>Когда ускорение задачи не меняет финиш</h3>
+        <div class="snippet">
+          <code data-command><span>node runbend.mjs</span> <span>--series</span> <span>--demo</span> <span>--job</span> <span>"Build&amp;Test:</span> <span>node-26,</span> <span>macos-latest"</span> <span>--explain</span></code>
+          <button type="button" data-copy-command hidden aria-label="Копировать команду для расчёта минут">Копировать</button>
+        </div>
         <p class="copy-feedback" role="status"></p>
         <p>В первом примере план B выигрывает у плана A 85 секунд. В следующих 11 запусках ускорение шага вдвое дало бы от 31 до 46 секунд экономии каждый раз.</p>
+        <p><a class="" href="https://chidori31.github.io/runbend/series/ru/#work">Разобрать № 34840 <span aria-hidden="true">↗</span></a> В третьем примере Windows по-прежнему определяет финиш на 4:30, а сумма минут на раннерах сокращается с 23 до 21.</p>
       </div>
       <figure>
         <a href="../../assets/runbend-cli.png"><img src="../../assets/runbend-cli.png" width="1152" height="805" loading="lazy" alt="Увеличить вывод CLI. План A даёт 5:25, план B даёт 4:00."></a>
         <figcaption>
           <a href="../../assets/runbend-cli-series.png">Таблица 11 запусков</a>
-          <a href="../../assets/runbend-cli.gif">Обе команды · GIF, 18 с</a>
-          <a class="" href="https://github.com/chidori31/runbend/blob/v0.3.0/docs/cli.md">Инструкция <span aria-hidden="true">↗</span></a>
+          <a href="../../assets/runbend-cli.gif">Первые две команды · GIF, 18 с</a>
+          <a class="" href="https://github.com/chidori31/runbend/blob/v0.4.0/docs/cli.md">Инструкция <span aria-hidden="true">↗</span></a>
         </figcaption>
       </figure>
     </section>

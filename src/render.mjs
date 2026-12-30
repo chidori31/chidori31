@@ -339,7 +339,7 @@ export function render(lang, only = '') {
     <section class="terminal" id="cli" aria-labelledby="cli-heading">
       <div>
         <h2 id="cli-heading">${t('Try it offline', 'Проверить без сети')}</h2>
-        <p>${t('Download', 'Скачайте')} <a href="${repo}/runbend/releases/download/v0.3.0/runbend.mjs" lang="en">runbend.mjs</a>${t(' and run either command from that folder with Node.js 22.18 or later. Each demo includes its own Vite data.', ' и выполните любую команду в папке с файлом. Нужен Node.js 22.18 или новее. Данные Vite уже внутри.')}</p>
+        <p>${t('Download', 'Скачайте')} <a href="${repo}/runbend/releases/download/v0.4.0/runbend.mjs" lang="en">runbend.mjs</a>${t(' and run any command below from that folder with Node.js 22.18 or later. Each demo includes its own Vite data.', ' и выполните любую команду в папке с файлом. Нужен Node.js 22.18 или новее. Данные Vite уже внутри.')}</p>
         <h3>${t('Two plans on one run', 'Два плана на одном запуске')}</h3>
         <div class="snippet">
           <code data-command><span>node runbend.mjs</span> <span>--demo</span> <span>--step</span> <span>"Test serve"</span> <span>--vs</span> <span>--target</span> 4m</code>
@@ -350,15 +350,21 @@ export function render(lang, only = '') {
           <code data-command><span>node runbend.mjs</span> <span>--series</span> <span>--demo</span> <span>--step</span> <span>"Test serve"</span></code>
           <button type="button" data-copy-command hidden aria-label="${t('Copy the series command', 'Копировать команду для серии')}">${t('Copy', 'Копировать')}</button>
         </div>
+        <h3>${t('Less work, same finish', 'Когда ускорение задачи не меняет финиш')}</h3>
+        <div class="snippet">
+          <code data-command><span>node runbend.mjs</span> <span>--series</span> <span>--demo</span> <span>--job</span> <span>"Build&amp;Test:</span> <span>node-26,</span> <span>macos-latest"</span> <span>--explain</span></code>
+          <button type="button" data-copy-command hidden aria-label="${t('Copy the runner minutes command', 'Копировать команду для расчёта минут')}">${t('Copy', 'Копировать')}</button>
+        </div>
         <p class="copy-feedback" role="status"></p>
         <p>${t('In the first case, plan B would finish 85 seconds sooner than A. In the next 11 runs, halving the step would save 31–46 seconds on each run.', 'В первом примере план B выигрывает у плана A 85 секунд. В следующих 11 запусках ускорение шага вдвое дало бы от 31 до 46 секунд экономии каждый раз.')}</p>
+        <p>${link(site + '/runbend/series/' + t('', 'ru/') + '#work', t('Explore #34840','Разобрать № 34840'))} ${t('The third example shows how Windows keeps CI at 4:30 while runner minutes drop from 23 to 21.', 'В третьем примере Windows по-прежнему определяет финиш на 4:30, а сумма минут на раннерах сокращается с 23 до 21.')}</p>
       </div>
       <figure>
         <a href="${assets}runbend-cli.png"><img src="${assets}runbend-cli.png" width="1152" height="805" loading="lazy" alt="${t('Enlarge the CLI output. Plan A finishes in 5:25 and plan B in 4:00.', 'Увеличить вывод CLI. План A даёт 5:25, план B даёт 4:00.')}"></a>
         <figcaption>
           <a href="${assets}runbend-cli-series.png">${t('11-run output', 'Таблица 11 запусков')}</a>
-          <a href="${assets}runbend-cli.gif">${t('Both commands · GIF, 18s', 'Обе команды · GIF, 18 с')}</a>
-          ${link(repo + '/runbend/blob/v0.3.0/docs/cli.md', t('CLI guide', 'Инструкция'))}
+          <a href="${assets}runbend-cli.gif">${t('First two commands · GIF, 18s', 'Первые две команды · GIF, 18 с')}</a>
+          ${link(repo + '/runbend/blob/v0.4.0/docs/cli.md', t('CLI guide', 'Инструкция'))}
         </figcaption>
       </figure>
     </section>` : ''

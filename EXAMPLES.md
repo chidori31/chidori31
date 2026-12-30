@@ -24,18 +24,21 @@ The figure shows three of the nine timed jobs. Each row in [the data](src/observ
 
 The [next 11 Vite runs](https://chidori31.github.io/runbend/series/) share the reference workflow's nine timed jobs and dependency edges. Their median projected saving for halving the macOS job was 52 seconds. Halving the exact `Test serve` step across all six jobs saved a projected 31–46 seconds on each run. See the [complete selection window, normalized snapshots and independent timing checks](https://github.com/chidori31/runbend/tree/ec02baf/docs/series).
 
-### Replay two examples offline
+### Replay three examples offline
 
-Download [the v0.3.0 CLI](https://github.com/chidori31/runbend/releases/download/v0.3.0/runbend.mjs) and run either command from that folder with Node.js 22.18 or newer. The first example compares two possible changes to the original Vite run. The second applies one change to the next 11 comparable runs. Both datasets are inside the file.
+Download [the v0.4.0 CLI](https://github.com/chidori31/runbend/releases/download/v0.4.0/runbend.mjs) and run any of the three commands from that folder with Node.js 22.18 or newer. The first example compares two possible changes to the original Vite run. The second applies one change to the next 11 comparable runs. Both datasets are inside the file.
 
 ```sh
 node runbend.mjs --demo --step "Test serve" --vs --target 4m
 node runbend.mjs --series --demo --step "Test serve"
+node runbend.mjs --series --demo --job "Build&Test: node-26, macos-latest" --explain
 ```
+
+In the third output, find [#34840](https://chidori31.github.io/runbend/series/#work). The macOS job drops from 210 to 105 seconds. Windows finishes 24 seconds later than the original macOS job and still has zero slack after the cut. The sum of durations rounded up separately falls from 23 to 21 minutes. CI stays at 4:30. This is a timing estimate. Runbend has no billing information.
 
 [Two plans](docs/assets/runbend-cli.png) · [Results for 11 runs](docs/assets/runbend-cli-series.png) · [18-second GIF](docs/assets/runbend-cli.gif)
 
-The previews render the CLI output with added highlighting. The GIF animates the commands being entered. It does not measure execution time.
+The previews show the first two commands with added highlighting. They were recorded on v0.3.0. Their output was checked against v0.4.0. The GIF animates the commands being entered. It does not measure execution time.
 
 ### What if the runner never starts?
 
