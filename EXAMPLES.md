@@ -110,6 +110,16 @@ The snapshots come from `upcomingWorkouts` after each group of `changeBooking` c
 
 The [confirmation example](https://chidori31.github.io/chidori31/#queue-confirmed) includes a [calendar file](docs/assets/workout.ics) saved from a separate two-account test of [Training at 4357e00](https://github.com/chidori31/training-booking-system/tree/4357e00). After the first participant cancelled, the second confirmed the promoted reservation. The file captures the 45-minute class on 30 December 2026 at 09:00 Moscow time. Only the class is identified. There is no attendee or calendar subscription.
 
+## PostgreSQL and the booking deadline
+
+[Explore the first run](https://chidori31.github.io/chidori31/training/clock/#crossed-1) or [set the deadline exactly at the check](https://chidori31.github.io/chidori31/training/clock/#try-1-6638). The transaction clock stays at zero. The wall clock reads 6.638 ms in this run. Move the start one microsecond later to allow the booking.
+
+The [CSV](docs/assets/booking-clock.csv) contains 20 pairs recorded with [the two-session SQL example at cbce9a8](https://github.com/chidori31/training-booking-system/tree/cbce9a815483af8adf3d5f3589d382e65c0adf5e/examples/booking-clock) on PostgreSQL 16.16. All data is synthetic. From that repository, run `docker compose -f examples/booking-clock/compose.yaml run --rm clock` once per pair. The first session checks PostgreSQL's lock table for the blocked request. The second runs the time predicates after it acquires the row.
+
+Preserve each pair in output order with a shared pair number. The three offsets are decimal milliseconds since the start of the second transaction. [The build](src/clock.mjs) converts them to integer microseconds and checks the event order and both SQL answers. Fresh timing values will vary. Use the results to check event ordering. They say little about production latency.
+
+The page shows recorded values by default. **Move the start** holds both clock readings from the crossed trial fixed and moves only the class start. This is a hypothetical comparison. The browser does not run PostgreSQL. [The application tests](https://github.com/chidori31/training-booking-system/blob/cbce9a815483af8adf3d5f3589d382e65c0adf5e/tests/booking.test.mjs#L190-L243) verify actual seat counts.
+
 ## Device updates
 
 Use the isolated [CampusOps tests at 0a68efb](https://github.com/chidori31/campusops-infrastructure-lab/blob/0a68efbfc50aaeec63179d44190d3f6a52aed403/tests/test_patch.py). The starting laptop has serial `LAB-PATCH`, status `active` and an assigned employee. A second device has serial `LAB-2`. Start each case from that same state.
@@ -172,8 +182,14 @@ To regenerate the two SyncGuard deadline previews from the same rendered chart, 
 node --input-type=module -e "import { makeDeadlineCards } from './src/deadline-card.mjs'; import { chromium } from 'playwright'; await makeDeadlineCards(chromium)"
 ```
 
+To rebuild the booking example previews, run the following command with the same Playwright installation.
+
+```sh
+node --input-type=module -e "import { makeClockCards } from './src/clock-card.mjs'; import { chromium } from 'playwright'; await makeClockCards(chromium)"
+```
+
 ## Search and link previews
 
-The [sitemap](https://chidori31.github.io/chidori31/sitemap.xml) lists the English and Russian pages. Each project has one walkthrough per language. The two SyncGuard deadline explorers have their own addresses. The fragment at the end of a shared URL selects a scenario on that page.
+The [sitemap](https://chidori31.github.io/chidori31/sitemap.xml) lists the English and Russian pages. Each project has one walkthrough per language. SyncGuard deadlines and the PostgreSQL clock example each have dedicated pages in both languages. The fragment at the end of a shared URL selects a scenario on that page.
 
 The short text file beside the sitemap is the public [IndexNow verification file](https://www.indexnow.org/documentation) for this site directory. It contains only the public identifier. Building these pages makes no submissions.

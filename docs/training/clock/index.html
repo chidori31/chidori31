@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can I still book this class? · PostgreSQL · Training Booking</title>
+  <meta name="description" content="A PostgreSQL request waits for a row lock. Explore two clocks and 20 recorded pairs of transactions, then move the booking deadline yourself.">
+  <link rel="canonical" href="https://chidori31.github.io/chidori31/training/clock/">
+  <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/training/clock/">
+  <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/training/clock/">
+  <link rel="alternate" hreflang="x-default" href="https://chidori31.github.io/chidori31/training/clock/">
+  <meta property="og:url" content="https://chidori31.github.io/chidori31/training/clock/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="chidori31">
+  <meta property="og:title" content="Can I still book this class? · PostgreSQL">
+  <meta property="og:description" content="A PostgreSQL request waits for a row lock. Explore two clocks and 20 recorded pairs of transactions, then move the booking deadline yourself.">
+  <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/clock-en.png">
+  <meta property="og:image:alt" content="Two PostgreSQL clocks disagree after a lock wait.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/clock.css">
+  <script type="application/json" id="traces">[[1729,59973314,7594],[1477,4379,6638],[1985,59969711,9119],[1858,6105,7975],[1459,59960003,5499],[1384,6302,8947],[1513,59973084,7059],[1574,4864,6960],[1667,59973723,6437],[1603,6179,8803],[1733,59961477,8826],[2017,6050,8141],[1603,59962843,7927],[1901,4641,6903],[2004,59962921,7319],[1825,7290,9296],[1591,59962912,6522],[2247,7246,8947],[1848,59972253,7095],[1451,6310,8289],[1513,59973834,6776],[1495,4034,6377],[1645,59973797,6623],[1522,6226,8917],[1558,59974004,6968],[1723,7581,9541],[1678,59973047,6947],[1753,4987,7688],[1568,59974095,8024],[2972,5967,10045],[1600,59960274,5971],[1675,5981,8662],[1463,59974097,7224],[2213,6322,9421],[1490,59962379,6521],[1707,5091,6926],[1416,59973441,5273],[1453,5520,7150],[1957,59973443,6581],[1446,6209,7996]]</script>
+  <script defer src="../../assets/clock.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../../"><span aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a id="language" lang="ru" href="../../ru/training/clock/">Русский</a>
+    <a href="https://github.com/chidori31/training-booking-system">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <div id="experiment">
+      <div class="intro">
+        <p class="kicker">POSTGRESQL 16.16 <b>/</b> TRAINING BOOKING</p>
+        <h1>Can I still book this class?</h1>
+        <p>The request began on time. Another transaction held the row. Which clock should decide?</p>
+      </div>
+      <div id="controls" hidden>
+        <div class="options" role="group" aria-label="Class start">
+          <button type="button" data-mode="crossed" aria-pressed="true">During the wait</button>
+          <button type="button" data-mode="future" aria-pressed="false">Still ahead</button>
+          <button type="button" data-mode="try" aria-pressed="false">Move the start</button>
+        </div>
+        <div class="runs">
+          <button type="button" id="prev" aria-label="Previous run">←</button>
+          <select id="run" aria-label="Recorded run">
+            <option value="1">Run 01 / 20</option><option value="2">Run 02 / 20</option><option value="3">Run 03 / 20</option><option value="4">Run 04 / 20</option><option value="5">Run 05 / 20</option><option value="6">Run 06 / 20</option><option value="7">Run 07 / 20</option><option value="8">Run 08 / 20</option><option value="9">Run 09 / 20</option><option value="10">Run 10 / 20</option><option value="11">Run 11 / 20</option><option value="12">Run 12 / 20</option><option value="13">Run 13 / 20</option><option value="14">Run 14 / 20</option><option value="15">Run 15 / 20</option><option value="16">Run 16 / 20</option><option value="17">Run 17 / 20</option><option value="18">Run 18 / 20</option><option value="19">Run 19 / 20</option><option value="20">Run 20 / 20</option>
+          </select>
+          <button type="button" id="next" aria-label="Next run">→</button>
+        </div>
+      </div>
+      <div id="adjust" hidden>
+        <label for="cut">Class start <b id="cutLabel"></b></label>
+        <input type="range" id="cut" min="0" step="1" aria-describedby="sandbox">
+        <p id="quick" aria-hidden="true"><span><code>now()</code> <b></b></span><span><code>clock_timestamp()</code> <b></b></span></p>
+        <div class="presets">
+          <button type="button" data-cut="before">Just before</button>
+          <button type="button" data-cut="equal">At the check</button>
+          <button type="button" data-cut="after">Just after</button>
+        </div>
+        <p id="sandbox">Only the start moves. Both clocks use the first scenario. Arrow keys move the start by one microsecond.</p>
+      </div>
+      <section class="plot" aria-labelledby="origin">
+        <div class="plot-title">
+          <h2 id="origin">Time since BEGIN</h2>
+          <span id="kind">Recorded</span>
+        </div>
+        <div class="tracks">
+          <div class="lane" id="begin">
+        <span>Transaction begins</span>
+        <div class="rail" aria-hidden="true"><i style="width:0.0000%"></i></div>
+        <b>0.000 ms</b>
+      </div>
+          <div class="lane" id="wait">
+        <span>Lock wait begins</span>
+        <div class="rail" aria-hidden="true"><i style="width:22.2507%"></i></div>
+        <b>1.477 ms</b>
+      </div>
+          <div class="lane" id="start">
+        <span>Class starts</span>
+        <div class="rail" aria-hidden="true"><i style="width:65.9687%"></i></div>
+        <b>4.379 ms</b>
+      </div>
+          <div class="lane" id="check">
+        <span>Time checked</span>
+        <div class="rail" aria-hidden="true"><i style="width:100.0000%"></i></div>
+        <b>6.638 ms</b>
+      </div>
+        </div>
+        <p id="beyond" hidden>The arrow marks a start beyond the time scale.</p>
+        <p class="rule">Booking is open when the start is later than the clock reading.</p>
+        <div class="answers">
+          <div class="decision tx" id="tx">
+        <code>now()</code><strong>Open</strong>
+        <span>4.379 &gt; 0.000 → yes</span>
+      </div>
+          <div class="decision wall closed" id="wall">
+        <code>clock_timestamp()</code><strong>Closed</strong>
+        <span>4.379 &gt; 6.638 → no</span>
+      </div>
+        </div>
+      </section>
+      <div class="summary">
+        <p id="reason" role="status">The class started while the request waited. The post-lock check closes booking.</p>
+        <button id="copy" type="button" hidden>Copy link</button>
+      </div>
+      <input id="fallback" readonly hidden aria-label="Link to this comparison">
+      <noscript><p>Showing the first recorded run. Enable JavaScript to switch runs or download all 20 pairs below.</p></noscript>
+    </div>
+    <div class="method">
+      <section>
+        <h2>What the two clocks read</h2>
+        <p><code>now()</code> returns the transaction start time. It stays at zero in this chart. The app reads <code>clock_timestamp()</code> in a separate statement after acquiring the row lock.</p>
+        <p>The rule applies at the check. The transaction can commit later.</p>
+        <a href="https://github.com/chidori31/training-booking-system/blob/cbce9a815483af8adf3d5f3589d382e65c0adf5e/src/lib/booking.ts#L49-L65">Booking code</a> · <a href="https://www.postgresql.org/docs/16/functions-datetime.html#FUNCTIONS-DATETIME-CURRENT">PostgreSQL clocks</a>
+      </section>
+      <section>
+        <h2>20 pairs of real transactions</h2>
+        <p>Each pair uses synthetic classes. One starts in the future. For the other, the lock holder waits for PostgreSQL to confirm the blocked request before setting the start time and committing.</p>
+        <p>Both checks allowed all 20 future classes. Only the post-lock clock closed all 20 bookings when the deadline passed during the wait.</p>
+        <a download href="../../assets/booking-clock.csv">Download CSV</a> · <a href="https://www.postgresql.org/docs/16/view-pg-locks.html">pg_locks</a>
+      </section>
+    </div>
+    <section class="try">
+      <h2>Run the SQL example</h2>
+      <p>Open the repository root with Docker Compose and Linux containers. The two sessions share a temporary in-memory database. Each run produces fresh timings.</p>
+      <pre><code>cd examples/booking-clock
+docker compose run --rm clock</code></pre>
+      <div class="links"><a href="https://github.com/chidori31/training-booking-system/tree/cbce9a815483af8adf3d5f3589d382e65c0adf5e/examples/booking-clock">SQL on GitHub ↗</a><a href="https://github.com/chidori31/training-booking-system/blob/cbce9a815483af8adf3d5f3589d382e65c0adf5e/tests/booking.test.mjs#L190-L243">Application tests ↗</a></div>
+    </section>
+  </main>
+  <footer>
+    <a href="../">← Training waitlist</a>
+    <a href="../../">All projects →</a>
+  </footer>
+</body>
+</html>

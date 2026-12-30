@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 
 import { guides } from './guides.mjs'
 import { deadlinesUrl } from './deadlines.mjs'
+import { clockUrl } from './clock.mjs'
 
 const data = JSON.parse(readFileSync(new URL('./observations.json', import.meta.url), 'utf8'))
 const samples = JSON.parse(readFileSync(new URL('./samples.json', import.meta.url), 'utf8'))
@@ -224,7 +225,8 @@ export function render(lang, only = '') {
     t('Three people sign up for a one-seat class. Follow a cancellation, a confirmation and a new booking using snapshots from three synthetic accounts.',
       'Три человека записываются на занятие с одним местом. Проследите за отменой, подтверждением и новой записью на примере трёх тестовых аккаунтов.'),
     link(booking + '/blob/main/' + t('README.en.md', 'README.md'), t('Try in two windows', 'Демо в двух окнах'), 'button') + code('training-booking-system'),
-    link(booking + '/blob/main/tests/booking.test.mjs', t('Ten simultaneous requests for one place', 'Тест с десятью заявками на одно место')),
+    link(clockUrl(lang), t('Can a booking expire while waiting for a row lock?', 'Срок записи истёк во время блокировки. Что покажет PostgreSQL?')) + '<br>' +
+      link(booking + '/blob/main/tests/booking.test.mjs', t('Ten simultaneous requests for one place', 'Тест с десятью заявками на одно место')),
     choices('queue', t('Waitlist timeline', 'Изменения очереди'), queueStates, id => {
       const state = data.queue[id]
       const labels = {

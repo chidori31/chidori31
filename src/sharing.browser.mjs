@@ -2,11 +2,12 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
+import { clockUrl } from './clock.mjs'
 import { deadlinesUrl } from './deadlines.mjs'
 import { pageUrl } from './render.mjs'
 
 const pages = new URL('../docs/', import.meta.url)
-const types = { zip: 'application/zip', html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css',
+const types = { csv: 'text/csv', zip: 'application/zip', html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css',
   png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2' }
 
 export async function checkSharing(chromium, channel) {
@@ -15,7 +16,7 @@ export async function checkSharing(chromium, channel) {
   const server = createServer(async (req, res) => {
     try {
       const path = new URL(req.url, 'http://127.0.0.1').pathname.slice(1).replace(/\/$/, '/index.html')
-      const valid = /^(?:(?:ru\/)?(?:runbend\/|syncguard\/deadlines\/)?index\.html|assets\/syncguard\.zip|assets\/(?:cards\/)?[a-z0-9_-]+\.(?:png|svg|js|css|woff2))$/
+      const valid = /^(?:(?:ru\/)?(?:runbend\/|syncguard\/deadlines\/|training\/clock\/)?index\.html|assets\/syncguard\.zip|assets\/booking-clock\.csv|assets\/(?:cards\/)?[a-z0-9_-]+\.(?:png|svg|js|css|woff2))$/
       if (req.method !== 'GET' || !valid.test(path)) throw new Error('Unlisted asset')
       const content = await readFile(new URL(path, pages))
       res.writeHead(200, { 'Content-Type': types[path.split('.').pop()], 'Content-Length': content.length })
@@ -159,6 +160,39 @@ export async function checkSharing(chromium, channel) {
       const zipped = await readFile(await archive.path())
       assert.ok(zipped.equals(await readFile(new URL('assets/syncguard.zip', pages))))
       await archive.delete()
+
+      // Copy a one-microsecond boundary and replay it in the other language.
+      await page.goto(root + prefix + 'training/clock/#crossed-1')
+      const opens = id => page.locator('#' + id).evaluate(el => !el.classList.contains('closed'))
+      assert.equal(await opens('tx'), true)
+      assert.equal(await opens('wall'), false)
+      await page.locator('[data-mode="future"]').press('Enter')
+      assert.equal(await opens('wall'), true)
+      await page.locator('[data-mode="try"]').press('Enter')
+      const cut = page.locator('#cut')
+      assert.equal(await cut.inputValue(), '6638')
+      assert.equal(await opens('wall'), false)
+      await cut.press('ArrowRight')
+      assert.equal(await opens('wall'), true)
+      await page.locator('#copy').press('Enter')
+      assert.equal(await page.evaluate(() => window.lastCopy), clockUrl(lang) + '#try-1-6639')
+      await page.locator('#language').click()
+      await page.locator('html[lang="' + other + '"] #cut').waitFor()
+      assert.equal(await cut.inputValue(), '6639')
+      await cut.press('Home')
+      assert.equal(await opens('tx'), false)
+      assert.equal(await opens('wall'), false)
+      await page.locator('[data-mode="crossed"]').click()
+      await page.locator('#prev').press('Enter')
+      assert.equal(await page.locator('#run').inputValue(), '20')
+      await page.evaluate(() => { window.deny = true })
+      await page.locator('#copy').press('Enter')
+      assert.equal(await page.locator('#fallback').inputValue(), clockUrl(other) + '#crossed-20')
+      const [csv] = await Promise.all([
+        page.waitForEvent('download'), page.locator('a[download][href$="booking-clock.csv"]').click(),
+      ])
+      assert.ok((await readFile(await csv.path())).equals(await readFile(new URL('assets/booking-clock.csv', pages))))
+      await csv.delete()
       await page.setViewportSize(size)
     }
     assert.deepEqual(errors, [])

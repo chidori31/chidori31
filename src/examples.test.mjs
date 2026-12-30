@@ -321,6 +321,7 @@ test('the sitemap lists the two indexes and each localized case exactly once', (
     site + prefix,
     ...slugs.map(slug => site + prefix + slug + '/'),
     site + prefix + 'syncguard/deadlines/',
+    site + prefix + 'training/clock/',
   ])
   assert.deepEqual(urls.sort(), expected.sort())
   assert.throws(() => render('en', 'missing'), RangeError)

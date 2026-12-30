@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Можно ли ещё записаться? · PostgreSQL · Training Booking</title>
+  <meta name="description" content="Как влияет ожидание блокировки на запись в PostgreSQL? Сравните показания двух часов на 20 парах измерений и измените время начала занятия.">
+  <link rel="canonical" href="https://chidori31.github.io/chidori31/ru/training/clock/">
+  <link rel="alternate" hreflang="en" href="https://chidori31.github.io/chidori31/training/clock/">
+  <link rel="alternate" hreflang="ru" href="https://chidori31.github.io/chidori31/ru/training/clock/">
+  <link rel="alternate" hreflang="x-default" href="https://chidori31.github.io/chidori31/training/clock/">
+  <meta property="og:url" content="https://chidori31.github.io/chidori31/ru/training/clock/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="chidori31">
+  <meta property="og:title" content="Можно ли ещё записаться? · PostgreSQL">
+  <meta property="og:description" content="Как влияет ожидание блокировки на запись в PostgreSQL? Сравните показания двух часов на 20 парах измерений и измените время начала занятия.">
+  <meta property="og:image" content="https://chidori31.github.io/chidori31/assets/clock-ru.png">
+  <meta property="og:image:alt" content="После ожидания блокировки две проверки в PostgreSQL дают разные ответы.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/clock.css">
+  <script type="application/json" id="traces">[[1729,59973314,7594],[1477,4379,6638],[1985,59969711,9119],[1858,6105,7975],[1459,59960003,5499],[1384,6302,8947],[1513,59973084,7059],[1574,4864,6960],[1667,59973723,6437],[1603,6179,8803],[1733,59961477,8826],[2017,6050,8141],[1603,59962843,7927],[1901,4641,6903],[2004,59962921,7319],[1825,7290,9296],[1591,59962912,6522],[2247,7246,8947],[1848,59972253,7095],[1451,6310,8289],[1513,59973834,6776],[1495,4034,6377],[1645,59973797,6623],[1522,6226,8917],[1558,59974004,6968],[1723,7581,9541],[1678,59973047,6947],[1753,4987,7688],[1568,59974095,8024],[2972,5967,10045],[1600,59960274,5971],[1675,5981,8662],[1463,59974097,7224],[2213,6322,9421],[1490,59962379,6521],[1707,5091,6926],[1416,59973441,5273],[1453,5520,7150],[1957,59973443,6581],[1446,6209,7996]]</script>
+  <script defer src="../../../assets/clock.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../../"><span aria-hidden="true"><i></i><i></i><i></i></span>chidori31</a>
+    <a id="language" lang="en" href="../../../training/clock/">English</a>
+    <a href="https://github.com/chidori31/training-booking-system">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <div id="experiment">
+      <div class="intro">
+        <p class="kicker">POSTGRESQL 16.16 <b>/</b> TRAINING BOOKING</p>
+        <h1>Можно ли ещё записаться?</h1>
+        <p>Запрос пришёл вовремя, но строку заняла другая транзакция. По каким часам решать, открыта ли запись?</p>
+      </div>
+      <div id="controls" hidden>
+        <div class="options" role="group" aria-label="Начало занятия">
+          <button type="button" data-mode="crossed" aria-pressed="true">Во время ожидания</button>
+          <button type="button" data-mode="future" aria-pressed="false">Позже</button>
+          <button type="button" data-mode="try" aria-pressed="false">Сдвинуть старт</button>
+        </div>
+        <div class="runs">
+          <button type="button" id="prev" aria-label="Предыдущий прогон">←</button>
+          <select id="run" aria-label="Записанный прогон">
+            <option value="1">Прогон 01 / 20</option><option value="2">Прогон 02 / 20</option><option value="3">Прогон 03 / 20</option><option value="4">Прогон 04 / 20</option><option value="5">Прогон 05 / 20</option><option value="6">Прогон 06 / 20</option><option value="7">Прогон 07 / 20</option><option value="8">Прогон 08 / 20</option><option value="9">Прогон 09 / 20</option><option value="10">Прогон 10 / 20</option><option value="11">Прогон 11 / 20</option><option value="12">Прогон 12 / 20</option><option value="13">Прогон 13 / 20</option><option value="14">Прогон 14 / 20</option><option value="15">Прогон 15 / 20</option><option value="16">Прогон 16 / 20</option><option value="17">Прогон 17 / 20</option><option value="18">Прогон 18 / 20</option><option value="19">Прогон 19 / 20</option><option value="20">Прогон 20 / 20</option>
+          </select>
+          <button type="button" id="next" aria-label="Следующий прогон">→</button>
+        </div>
+      </div>
+      <div id="adjust" hidden>
+        <label for="cut">Начало занятия <b id="cutLabel"></b></label>
+        <input type="range" id="cut" min="0" step="1" aria-describedby="sandbox">
+        <p id="quick" aria-hidden="true"><span><code>now()</code> <b></b></span><span><code>clock_timestamp()</code> <b></b></span></p>
+        <div class="presets">
+          <button type="button" data-cut="before">До проверки</button>
+          <button type="button" data-cut="equal">В момент проверки</button>
+          <button type="button" data-cut="after">После проверки</button>
+        </div>
+        <p id="sandbox">Меняется только начало занятия. Обе отметки времени из первого сценария. Шаг стрелки на клавиатуре равен 1 мкс.</p>
+      </div>
+      <section class="plot" aria-labelledby="origin">
+        <div class="plot-title">
+          <h2 id="origin">Время от BEGIN</h2>
+          <span id="kind">Измерение</span>
+        </div>
+        <div class="tracks">
+          <div class="lane" id="begin">
+        <span>Начало транзакции</span>
+        <div class="rail" aria-hidden="true"><i style="width:0.0000%"></i></div>
+        <b>0,000 мс</b>
+      </div>
+          <div class="lane" id="wait">
+        <span>Запрос ждёт строку</span>
+        <div class="rail" aria-hidden="true"><i style="width:22.2507%"></i></div>
+        <b>1,477 мс</b>
+      </div>
+          <div class="lane" id="start">
+        <span>Начало занятия</span>
+        <div class="rail" aria-hidden="true"><i style="width:65.9687%"></i></div>
+        <b>4,379 мс</b>
+      </div>
+          <div class="lane" id="check">
+        <span>Проверка времени</span>
+        <div class="rail" aria-hidden="true"><i style="width:100.0000%"></i></div>
+        <b>6,638 мс</b>
+      </div>
+        </div>
+        <p id="beyond" hidden>Стрелка показывает, что занятие начнётся за пределами шкалы.</p>
+        <p class="rule">Запись открыта, пока время начала больше показания часов.</p>
+        <div class="answers">
+          <div class="decision tx" id="tx">
+        <code>now()</code><strong>Открыто</strong>
+        <span>4,379 &gt; 0,000 → да</span>
+      </div>
+          <div class="decision wall closed" id="wall">
+        <code>clock_timestamp()</code><strong>Закрыто</strong>
+        <span>4,379 &gt; 6,638 → нет</span>
+      </div>
+        </div>
+      </section>
+      <div class="summary">
+        <p id="reason" role="status">Занятие началось во время ожидания. После получения блокировки запись уже закрыта.</p>
+        <button id="copy" type="button" hidden>Скопировать ссылку</button>
+      </div>
+      <input id="fallback" readonly hidden aria-label="Ссылка на это сравнение">
+      <noscript><p>Показан первый прогон. Для выбора прогона включите JavaScript. Все 20 пар можно скачать ниже.</p></noscript>
+    </div>
+    <div class="method">
+      <section>
+        <h2>Что показывают эти часы</h2>
+        <p><code>now()</code> возвращает время начала транзакции. На этой шкале это всегда ноль. После получения блокировки приложение отдельным запросом читает <code>clock_timestamp()</code>.</p>
+        <p>Решение принимается в момент проверки. Сама транзакция может завершиться позже.</p>
+        <a href="https://github.com/chidori31/training-booking-system/blob/cbce9a815483af8adf3d5f3589d382e65c0adf5e/src/lib/booking.ts#L49-L65">Код записи</a> · <a href="https://www.postgresql.org/docs/16/functions-datetime.html#FUNCTIONS-DATETIME-CURRENT">Функции PostgreSQL</a>
+      </section>
+      <section>
+        <h2>20 пар реальных транзакций</h2>
+        <p>В каждой паре два вымышленных занятия. Первое оставили в будущем. Для второго владелец строки дождался подтверждения блокировки, выставил время начала и завершил транзакцию.</p>
+        <p>Обе проверки разрешили запись на все 20 будущих занятий. Для всех 20 занятий, начавшихся за время ожидания, отказ дала только проверка после блокировки.</p>
+        <a download href="../../../assets/booking-clock.csv">Скачать CSV</a> · <a href="https://www.postgresql.org/docs/16/view-pg-locks.html">pg_locks</a>
+      </section>
+    </div>
+    <section class="try">
+      <h2>Повторить на PostgreSQL</h2>
+      <p>Выполните из корня репозитория в Docker Compose с Linux-контейнерами. Две сессии работают с временной базой в памяти. При новом запуске числа изменятся.</p>
+      <pre><code>cd examples/booking-clock
+docker compose run --rm clock</code></pre>
+      <div class="links"><a href="https://github.com/chidori31/training-booking-system/tree/cbce9a815483af8adf3d5f3589d382e65c0adf5e/examples/booking-clock">SQL на GitHub ↗</a><a href="https://github.com/chidori31/training-booking-system/blob/cbce9a815483af8adf3d5f3589d382e65c0adf5e/tests/booking.test.mjs#L190-L243">Тесты приложения ↗</a></div>
+    </section>
+  </main>
+  <footer>
+    <a href="../">← Очередь на занятие</a>
+    <a href="../../">Все проекты →</a>
+  </footer>
+</body>
+</html>
