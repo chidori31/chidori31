@@ -390,3 +390,31 @@ test('the offline CLI walkthrough has three exact commands, a versioned download
   assert.equal(gif.toString('ascii', 0, 6), 'GIF89a')
   assert.deepEqual([gif.readUInt16LE(6), gif.readUInt16LE(8)], [1152, 805])
 })
+
+test('five public builds compare publication and a parallel job with start gaps held fixed', () => {
+  const cases = JSON.parse(read('../docs/assets/runbend-five.json'))
+  const attempts = ['52609141706','52844853122','52848910711','52850348045','52854067007']
+  assert.deepEqual(cases.map(item => item.source), attempts.map(id => `https://github.com/chidori31/runbend/actions/runs/${id}/attempts/1`))
+  const gains = cases.map(run => {
+    assert.equal(run.format, 'runbend/v1')
+    assert.equal(run.model, 'needs')
+    assert.equal(run.skipped, 0)
+    const deploy = run.jobs.find(job => job.name === 'Publish viewer')
+    const checks = run.jobs.filter(job => job !== deploy)
+    assert.equal(checks.length, 4)
+    assert.deepEqual(new Set(deploy.needs), new Set(checks.map(job => job.id)))
+    assert.ok(checks.every(job => job.needs.length === 0))
+    const mac = checks.find(job => job.name === 'Tests on macos-latest with Node 26')
+    const gate = Math.max(...checks.map(job => job.start + job.duration))
+    const earlier = Math.max(...checks.map(job => job.start + job.duration - (job === mac ? Math.floor(job.duration / 2) : 0)))
+    assert.ok(deploy.start >= gate)
+    return [deploy.start + deploy.duration, Math.floor(deploy.duration / 2), gate - earlier]
+  })
+  assert.deepEqual(gains, [[346,4,12],[58,5,0],[347,5,7],[348,5,12],[81,4,0]])
+  for (const lang of ['en','ru']) {
+    const url = 'https://chidori31.github.io/runbend/rank/' + (lang === 'ru' ? 'ru/' : '')
+    assert.ok(render(lang).includes(`href="${url}"`))
+    assert.ok(render(lang, 'runbend').includes(`href="${url}"`))
+    assert.ok(render(lang, 'runbend').includes('assets/runbend-five.json" download'))
+  }
+})

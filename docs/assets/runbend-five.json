@@ -1,0 +1,826 @@
+[
+  {
+    "format": "runbend/v1",
+    "title": "CI",
+    "model": "needs",
+    "notes": [],
+    "skipped": 0,
+    "jobs": [
+      {
+        "id": "162794544157",
+        "name": "Tests on windows-latest with Node 24",
+        "start": 4,
+        "duration": 38,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 1
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 8
+          },
+          {
+            "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "duration": 5
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 15
+          },
+          {
+            "name": "Run npm run verify",
+            "duration": 4
+          },
+          {
+            "name": "Run node dist/runbend.mjs dist/data.json --step \"Test serve\" --markdown",
+            "duration": 1
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 2
+          }
+        ]
+      },
+      {
+        "id": "162794543488",
+        "name": "Offline browser",
+        "start": 7,
+        "duration": 32,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 3
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 3
+          },
+          {
+            "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "duration": 2
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 4
+          },
+          {
+            "name": "Check responsive layout, exports and accessibility",
+            "duration": 14
+          },
+          {
+            "name": "Prepare the static site",
+            "duration": 2
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 1
+          }
+        ]
+      },
+      {
+        "id": "162794543840",
+        "name": "Tests on ubuntu-latest with Node 22",
+        "start": 22,
+        "duration": 19,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 2
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 1
+          },
+          {
+            "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "duration": 5
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 3
+          },
+          {
+            "name": "Run npm run verify",
+            "duration": 3
+          }
+        ]
+      },
+      {
+        "id": "162794543856",
+        "name": "Tests on macos-latest with Node 26",
+        "start": 304,
+        "duration": 24,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 2
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 2
+          },
+          {
+            "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "duration": 7
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 3
+          },
+          {
+            "name": "Run npm run verify",
+            "duration": 4
+          },
+          {
+            "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "duration": 1
+          },
+          {
+            "name": "Complete job",
+            "duration": 1
+          }
+        ]
+      },
+      {
+        "id": "162797771927",
+        "name": "Publish viewer",
+        "start": 337,
+        "duration": 9,
+        "needs": [
+          "162794544157",
+          "162794543840",
+          "162794543856",
+          "162794543488"
+        ],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 1
+          },
+          {
+            "name": "Run actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346",
+            "duration": 6
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/chidori31/runbend/actions/runs/52609141706/attempts/1"
+  },
+  {
+    "format": "runbend/v1",
+    "title": "CI",
+    "model": "needs",
+    "notes": [],
+    "skipped": 0,
+    "jobs": [
+      {
+        "id": "163587413158",
+        "name": "Tests on macos-latest with Node 26",
+        "start": 3,
+        "duration": 15,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 1
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 2
+          },
+          {
+            "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "duration": 5
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 1
+          },
+          {
+            "name": "Run npm run verify",
+            "duration": 2
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 1
+          }
+        ]
+      },
+      {
+        "id": "163587413317",
+        "name": "Tests on windows-latest with Node 24",
+        "start": 3,
+        "duration": 28,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 1
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 7
+          },
+          {
+            "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "duration": 4
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 6
+          },
+          {
+            "name": "Run npm run verify",
+            "duration": 5
+          },
+          {
+            "name": "Run node dist/runbend.mjs dist/data.json --step \"Test serve\" --markdown",
+            "duration": 1
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 2
+          }
+        ]
+      },
+      {
+        "id": "163587413211",
+        "name": "Tests on ubuntu-latest with Node 22",
+        "start": 7,
+        "duration": 10,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 1
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 1
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 2
+          },
+          {
+            "name": "Run npm run verify",
+            "duration": 2
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 1
+          }
+        ]
+      },
+      {
+        "id": "163587412716",
+        "name": "Offline browser",
+        "start": 8,
+        "duration": 33,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 2
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 1
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 3
+          },
+          {
+            "name": "Check responsive layout, exports and accessibility",
+            "duration": 21
+          },
+          {
+            "name": "Prepare the static site",
+            "duration": 2
+          }
+        ]
+      },
+      {
+        "id": "163587783235",
+        "name": "Publish viewer",
+        "start": 48,
+        "duration": 10,
+        "needs": [
+          "163587413158",
+          "163587413317",
+          "163587413211",
+          "163587412716"
+        ],
+        "steps": [
+          {
+            "name": "Run actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346",
+            "duration": 7
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/chidori31/runbend/actions/runs/52844853122/attempts/1"
+  },
+  {
+    "format": "runbend/v1",
+    "title": "CI",
+    "model": "needs",
+    "notes": [],
+    "skipped": 0,
+    "jobs": [
+      {
+        "id": "163601303045",
+        "name": "Tests on windows-latest with Node 24",
+        "start": 3,
+        "duration": 24,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 1
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 6
+          },
+          {
+            "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "duration": 4
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 6
+          },
+          {
+            "name": "Run npm run verify",
+            "duration": 3
+          },
+          {
+            "name": "Test the actual CLI bundle",
+            "duration": 1
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 1
+          }
+        ]
+      },
+      {
+        "id": "163601302980",
+        "name": "Offline browser",
+        "start": 6,
+        "duration": 26,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 1
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 1
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 2
+          },
+          {
+            "name": "Check responsive layout, exports and accessibility",
+            "duration": 18
+          },
+          {
+            "name": "Prepare the static site",
+            "duration": 1
+          }
+        ]
+      },
+      {
+        "id": "163601302549",
+        "name": "Tests on ubuntu-latest with Node 22",
+        "start": 7,
+        "duration": 11,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 2
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 1
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 2
+          },
+          {
+            "name": "Run npm run verify",
+            "duration": 3
+          }
+        ]
+      },
+      {
+        "id": "163601303028",
+        "name": "Tests on macos-latest with Node 26",
+        "start": 303,
+        "duration": 15,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 2
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 1
+          },
+          {
+            "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "duration": 5
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 2
+          },
+          {
+            "name": "Run npm run verify",
+            "duration": 2
+          }
+        ]
+      },
+      {
+        "id": "163604171035",
+        "name": "Publish viewer",
+        "start": 337,
+        "duration": 10,
+        "needs": [
+          "163601303045",
+          "163601302549",
+          "163601303028",
+          "163601302980"
+        ],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 2
+          },
+          {
+            "name": "Run actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346",
+            "duration": 6
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/chidori31/runbend/actions/runs/52848910711/attempts/1"
+  },
+  {
+    "format": "runbend/v1",
+    "title": "CI",
+    "model": "needs",
+    "notes": [],
+    "skipped": 0,
+    "jobs": [
+      {
+        "id": "163606135596",
+        "name": "Tests on windows-latest with Node 24",
+        "start": 3,
+        "duration": 31,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 1
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 7
+          },
+          {
+            "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "duration": 4
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 7
+          },
+          {
+            "name": "Run npm run verify",
+            "duration": 6
+          },
+          {
+            "name": "Test the actual CLI bundle",
+            "duration": 1
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 2
+          }
+        ]
+      },
+      {
+        "id": "163606135012",
+        "name": "Offline browser",
+        "start": 8,
+        "duration": 31,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 2
+          },
+          {
+            "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "duration": 1
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 2
+          },
+          {
+            "name": "Run npm run build",
+            "duration": 1
+          },
+          {
+            "name": "Check responsive layout, exports and accessibility",
+            "duration": 22
+          },
+          {
+            "name": "Prepare the static site",
+            "duration": 1
+          },
+          {
+            "name": "Complete job",
+            "duration": 1
+          }
+        ]
+      },
+      {
+        "id": "163606135609",
+        "name": "Tests on ubuntu-latest with Node 22",
+        "start": 8,
+        "duration": 14,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 1
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 1
+          },
+          {
+            "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "duration": 1
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 3
+          },
+          {
+            "name": "Run npm run verify",
+            "duration": 3
+          }
+        ]
+      },
+      {
+        "id": "163606135696",
+        "name": "Tests on macos-latest with Node 26",
+        "start": 305,
+        "duration": 25,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 2
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 3
+          },
+          {
+            "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "duration": 8
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 3
+          },
+          {
+            "name": "Run npm run verify",
+            "duration": 4
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 1
+          }
+        ]
+      },
+      {
+        "id": "163609151999",
+        "name": "Publish viewer",
+        "start": 338,
+        "duration": 10,
+        "needs": [
+          "163606135596",
+          "163606135609",
+          "163606135696",
+          "163606135012"
+        ],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 1
+          },
+          {
+            "name": "Run actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346",
+            "duration": 7
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/chidori31/runbend/actions/runs/52850348045/attempts/1"
+  },
+  {
+    "format": "runbend/v1",
+    "title": "CI",
+    "model": "needs",
+    "notes": [],
+    "skipped": 0,
+    "jobs": [
+      {
+        "id": "163618701463",
+        "name": "Tests on windows-latest with Node 24",
+        "start": 3,
+        "duration": 31,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 1
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 7
+          },
+          {
+            "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "duration": 4
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 9
+          },
+          {
+            "name": "Run npm run verify",
+            "duration": 5
+          },
+          {
+            "name": "Test the actual CLI bundle",
+            "duration": 1
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 2
+          }
+        ]
+      },
+      {
+        "id": "163618701037",
+        "name": "Tests on macos-latest with Node 26",
+        "start": 4,
+        "duration": 29,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 2
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 4
+          },
+          {
+            "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "duration": 11
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 3
+          },
+          {
+            "name": "Run npm run verify",
+            "duration": 5
+          },
+          {
+            "name": "Run node dist/runbend.mjs dist/data.json --step \"Test serve\" --markdown",
+            "duration": 1
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 1
+          }
+        ]
+      },
+      {
+        "id": "163618701588",
+        "name": "Offline browser",
+        "start": 8,
+        "duration": 56,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 2
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 2
+          },
+          {
+            "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "duration": 5
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 5
+          },
+          {
+            "name": "Run npm run build",
+            "duration": 1
+          },
+          {
+            "name": "Check responsive layout, exports and accessibility",
+            "duration": 35
+          },
+          {
+            "name": "Prepare the static site",
+            "duration": 2
+          }
+        ]
+      },
+      {
+        "id": "163618701583",
+        "name": "Tests on ubuntu-latest with Node 22",
+        "start": 9,
+        "duration": 13,
+        "needs": [],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 1
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "duration": 1
+          },
+          {
+            "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "duration": 1
+          },
+          {
+            "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "duration": 2
+          },
+          {
+            "name": "Run npm run verify",
+            "duration": 3
+          },
+          {
+            "name": "Complete job",
+            "duration": 1
+          }
+        ]
+      },
+      {
+        "id": "163619262324",
+        "name": "Publish viewer",
+        "start": 72,
+        "duration": 9,
+        "needs": [
+          "163618701463",
+          "163618701037",
+          "163618701583",
+          "163618701588"
+        ],
+        "steps": [
+          {
+            "name": "Set up job",
+            "duration": 1
+          },
+          {
+            "name": "Run actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346",
+            "duration": 5
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/chidori31/runbend/actions/runs/52854067007/attempts/1"
+  }
+]

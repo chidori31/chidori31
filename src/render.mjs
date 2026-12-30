@@ -116,7 +116,8 @@ export function render(lang, only = '') {
     t('Halve a job in a recorded Vite build, or halve the same step across six jobs. Compare elapsed time with the work removed.',
       'Сократите вдвое одну задачу или общий шаг шести задач в записи сборки Vite. Сравните экономию машинного времени с тем, на сколько раньше закончится сборка.'),
     link(rb + '#demo=vite&amp;job=161260266265&amp;cut=50&amp;a_job=161260266313&amp;a_cut=50', t('Compare two jobs', 'Сравнить задачи'), 'button') + code('runbend'),
-    link(rb + 'series/' + t('', 'ru/'), t('Compare the next 11 runs', 'Сравнить следующие 11 запусков')) +
+    link(rb + 'rank/' + t('', 'ru/'), t('Try your CI from one public link', 'Проверить свой CI по ссылке')) + ' · ' +
+      link(rb + 'series/' + t('', 'ru/'), t('Next 11 Vite runs', 'Следующие 11 запусков Vite')) +
       t(' · Recorded delays stay fixed. ', ' · Модель сохраняет задержки старта. ') +
       link(repo + '/runbend/blob/main/docs/field-notes.md', t('Method', 'Методика')),
     choices('ci', t('Halve one job, two jobs or a step', 'Ускорить вдвое задачу, две задачи или шаг'), runs, id => {
@@ -357,6 +358,7 @@ export function render(lang, only = '') {
         </div>
         <p class="copy-feedback" role="status"></p>
         <p>${t('In the first case, plan B would finish 85 seconds sooner than A. In the next 11 runs, halving the step would save 31–46 seconds on each run.', 'В первом примере план B выигрывает у плана A 85 секунд. В следующих 11 запусках ускорение шага вдвое дало бы от 31 до 46 секунд экономии каждый раз.')}</p>
+        <p><a href="${assets}runbend-five.json" download>${t('Five Runbend builds · JSON', 'Пять сборок Runbend · JSON')}</a> ${t('Halving publication saves 4–5 seconds in all five. Halving macOS saves up to 12 seconds, but twice saves nothing.', 'Ускорение публикации вдвое даёт 4–5 секунд во всех пяти сборках. Ускорение macOS вдвое даёт до 12 секунд, дважды выигрыш нулевой.')} ${link(repo + '/chidori31/blob/main/EXAMPLES.md#five-runbend-builds', t('Check the numbers','Проверить расчёт'))}</p>
         <p>${link(site + '/runbend/series/' + t('', 'ru/') + '#work', t('Explore #34840','Разобрать № 34840'))} ${t('The third example shows how Windows keeps CI at 4:30 while runner minutes drop from 23 to 21.', 'В третьем примере Windows по-прежнему определяет финиш на 4:30, а сумма минут на раннерах сокращается с 23 до 21.')}</p>
       </div>
       <figure>

@@ -7,7 +7,7 @@ import { deadlinesUrl } from './deadlines.mjs'
 import { pageUrl } from './render.mjs'
 
 const pages = new URL('../docs/', import.meta.url)
-const types = { csv: 'text/csv', zip: 'application/zip', html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css',
+const types = { json: 'application/json', csv: 'text/csv', zip: 'application/zip', html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css',
   png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2' }
 
 export async function checkSharing(chromium, channel) {
@@ -16,7 +16,7 @@ export async function checkSharing(chromium, channel) {
   const server = createServer(async (req, res) => {
     try {
       const path = new URL(req.url, 'http://127.0.0.1').pathname.slice(1).replace(/\/$/, '/index.html')
-      const valid = /^(?:(?:ru\/)?(?:runbend\/|syncguard\/deadlines\/|training\/clock\/)?index\.html|assets\/syncguard\.zip|assets\/booking-clock\.csv|assets\/(?:cards\/)?[a-z0-9_-]+\.(?:png|svg|js|css|woff2))$/
+      const valid = /^(?:(?:ru\/)?(?:runbend\/|syncguard\/deadlines\/|training\/clock\/)?index\.html|assets\/runbend-five\.json|assets\/syncguard\.zip|assets\/booking-clock\.csv|assets\/(?:cards\/)?[a-z0-9_-]+\.(?:png|svg|js|css|woff2))$/
       if (req.method !== 'GET' || !valid.test(path)) throw new Error('Unlisted asset')
       const content = await readFile(new URL(path, pages))
       res.writeHead(200, { 'Content-Type': types[path.split('.').pop()], 'Content-Length': content.length })
@@ -125,6 +125,12 @@ export async function checkSharing(chromium, channel) {
         assert.equal(await page.evaluate(() => getSelection().toString()), expected)
         await page.evaluate(() => { window.deny = false })
       }
+
+      const [runs] = await Promise.all([
+        page.waitForEvent('download'), page.locator('#cli a[download][href$="runbend-five.json"]').click(),
+      ])
+      assert.equal(runs.suggestedFilename(), 'runbend-five.json')
+      assert.deepEqual(await readFile(await runs.path()), await readFile(new URL('assets/runbend-five.json', pages)))
 
       // Changing the deadline by one minute should affect both the deal
       // and the shared URL. A failed health check has no new total.

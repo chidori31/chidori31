@@ -12,7 +12,7 @@
 
 [**Сравнить оба варианта**](https://chidori31.github.io/runbend/#demo=vite&target=240&cap=50&a_step=Test+serve&a_cut=50) · [Windows и macOS](https://chidori31.github.io/runbend/#demo=vite&job=161260266265&cut=50&a_job=161260266313&a_cut=50) · [Автономная версия и CLI](https://github.com/chidori31/runbend/releases/latest)
 
-Повторится ли результат? В [следующих 11 сопоставимых запусках Vite](https://chidori31.github.io/runbend/series/ru/) сокращение шага `Test serve` вдвое дало бы от 31 до 46 секунд выигрыша в каждом запуске. Там же можно сравнить свои сборки или [запустить три примера в терминале без сети](https://chidori31.github.io/chidori31/ru/runbend/#cli).
+Повторится ли результат? В [следующих 11 сопоставимых запусках Vite](https://chidori31.github.io/runbend/series/ru/) сокращение шага `Test serve` вдвое дало бы от 31 до 46 секунд выигрыша в каждом запуске. Можно [сравнить свои сборки по одной публичной ссылке](https://chidori31.github.io/runbend/rank/ru/) или [запустить три примера в терминале без сети](https://chidori31.github.io/chidori31/ru/runbend/#cli).
 
 [**А если финиш не меняется?**](https://chidori31.github.io/runbend/series/ru/#work) В запуске № 34840 сборка всё равно ждёт Windows и заканчивается за 4:30. Если сократить работу на macOS на 105 секунд, сумма минут по задачам после округления уменьшится с 23 до 21.
 

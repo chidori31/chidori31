@@ -40,6 +40,24 @@ In the third output, find [#34840](https://chidori31.github.io/runbend/series/#w
 
 The previews show the first two commands with added highlighting. They were recorded on v0.3.0. Their output was checked against v0.4.0. The GIF animates the commands being entered. It does not measure execution time.
 
+### Five Runbend builds
+
+[Compare from one public link](https://chidori31.github.io/runbend/rank/) or download [the five timing snapshots](https://chidori31.github.io/chidori31/assets/runbend-five.json) to reproduce the result offline. These are first-attempt successes for Runbend's CI on `main`, collected on 30 December 2026 using [#21](https://github.com/chidori31/runbend/actions/runs/52854067007/attempts/1) as the starting point. Each snapshot includes its own attempt URL. [Run selection and exclusions](https://github.com/chidori31/runbend/blob/c46b0f2ae51efdc07b990ab3fb658b1f48e63916/docs/ranking.md).
+
+Use the same [v0.4.0 CLI](https://github.com/chidori31/runbend/releases/download/v0.4.0/runbend.mjs) as above, in the folder containing `runbend-five.json`.
+
+```sh
+node runbend.mjs --series runbend-five.json --job "Publish viewer" --explain
+node runbend.mjs --series runbend-five.json --job "Tests on macos-latest with Node 26" --explain
+```
+
+| Time saved in seconds | #13 | #17 | #19 | #20 | #21 | Median |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Halve publication | 4 | 5 | 5 | 5 | 4 | 5 |
+| Halve macOS tests | 12 | 0 | 7 | 12 | 0 | 7 |
+
+Publication runs after four checks. In #21, macOS finishes at 33s. Browser tests finish at 64s. Publication starts 8s later and takes 9s. Cutting that last job by 4 whole seconds moves the finish from 81s to 77s. Someone waiting only for test results would still wait 64s. Both projections keep recorded start gaps fixed.
+
 ### What if the runner never starts?
 
 [Runbend's own build](https://github.com/chidori31/runbend/actions/runs/52544963177/attempts/1) spent 902 seconds waiting for a macOS runner. Its timestamped job had no runner and no steps. Three other jobs ran for 26, 26 and 11 seconds. The 63 seconds of work overlap with the wait.
