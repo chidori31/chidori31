@@ -198,3 +198,54 @@ pre { margin-block: 18px; padding: 16px 21px; border-radius: 10px; background: #
   .options button[aria-pressed=true], .decision { outline: 2px solid currentColor }
   .rail i { background: CanvasText }
 }
+
+#statements { border-top: 1px solid var(--rule); padding: 34px 0 42px; scroll-margin-top: 8px }
+#practice-title { font-size: clamp(1.48rem,3vw,2.1rem); margin-block: 9px 14px; max-width: 860px }
+#statements > p:not(.kicker), #statements details p, #statements noscript p { color: var(--muted); max-width: 810px; margin-block: 12px }
+#practice-controls, .scoreline, .answers, #command-events p { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px }
+#practice-controls { margin-top: 22px }
+#practice-controls label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .9rem; font-weight: 600 }
+#practice-controls select { max-width: 100%; font-size: .95rem }
+#command-events { margin: 18px 0; padding: 19px 24px; border-radius: 16px; background: var(--ink); color: white; font-variant-numeric: tabular-nums }
+#command-events p { justify-content: space-between; gap: 6px 12px }
+#origin-label { color: var(--mint); font-weight: 650; font-size: .91rem }
+#deadline { display: inline-block; font: 700 1.1rem var(--mono); background: var(--mint); color: var(--ink); border-radius: 6px; padding: 1px 9px; margin-left: 4px }
+#command-events ol { margin: 15px 0 0; padding: 15px 0 0; border-top: 1px solid #494b65; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; list-style: none }
+#command-events li { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; color: #d3d5eb; font-size: .85rem; overflow-wrap: anywhere }
+#command-events li b { font: 600 1rem var(--mono); color: white }
+.questions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px }
+.questions fieldset { margin: 0; padding: 18px; border: 1px solid var(--rule); border-radius: 15px; background: white; min-inline-size: 0 }
+.questions legend { float: left; width: 100%; font-size: .86rem; font-weight: 600; color: var(--muted); padding: 0 0 12px }
+.questions code { color: var(--ink); display: block; font-size: 1.05rem; font-weight: bold; margin-top: 4px; overflow-wrap: anywhere }
+.answers { clear: both; gap: 6px 10px }
+.answers label { display: inline-flex; gap: 8px; align-items: center; justify-content: center; padding: 7px 12px; min-height: 43px; border-radius: 10px; color: var(--ink); background: #f0effb; cursor: pointer; font-size: .95rem; font-weight: 550 }
+.answers label:hover { background: #e6e2fc }
+.answers label:has(:checked) { background: #ded8ff; color: var(--plum) }
+.answers input { accent-color: var(--blue); cursor: pointer; margin: 0; width: 17px; height: 17px; flex-shrink: 0 }
+.feedback:not(:empty) { font-size: .94rem; border-left: 4px solid var(--coral); padding-left: 12px; margin-top: 14px; color: var(--plum); overflow-wrap: anywhere }
+[data-right=yes] .feedback { border-color: #43801d }
+.scoreline { margin-block: 17px; justify-content: space-between; font-weight: 600; color: var(--plum) }
+#statements details { border-top: 1px solid var(--rule); padding-block: 18px }
+#statements summary { color: var(--plum); font-weight: 650; cursor: pointer }
+#statements .links { font-size: .94rem }
+@media (max-width: 780px) {
+  #command-events ol { grid-template-columns: 1fr; gap: 6px }
+  #command-events li { flex-direction: row; align-items: baseline }
+  #command-events li b { white-space: nowrap; font-size: .93rem }
+  .questions { grid-template-columns: 1fr; gap: 10px }
+}
+@media (max-width: 510px) {
+  #statements { padding-block: 24px }
+  #practice-controls { display: grid; gap: 12px; grid-template-columns: minmax(0,1fr) }
+  #practice-controls label { display: grid; grid-template-columns: minmax(0,1fr); gap: 4px }
+  #practice-controls select { padding-inline: 8px; width: 100%; font-size: .875rem }
+  #command-events { padding: 16px }
+  #command-events p { font-size: .9rem }
+  #deadline { font-size: .98rem; margin-left: 0 }
+  .questions code { font-size: .97rem }
+  .questions fieldset { padding: 13px 12px }
+  .answers { gap: 7px }
+  .answers label { padding: 6px 9px; font-size: .91rem }
+  .scoreline { gap: 9px }
+  #statements .links { gap: 10px }
+}

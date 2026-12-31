@@ -36,7 +36,7 @@
       <div class="intro">
         <p class="kicker">POSTGRESQL 16.16 <b>/</b> TRAINING BOOKING</p>
         <h1>Can I still book this class?</h1>
-        <p>The request began on time. Another transaction held the row. Which clock should decide?</p>
+        <p>The request began on time. Another transaction held the row. Which clock should decide? <a href="#statements">Try four predictions ↓</a></p>
       </div>
       <div id="controls" hidden>
         <div class="options" role="group" aria-label="Class start">
@@ -115,7 +115,7 @@
         <h2>What the two clocks read</h2>
         <p><code>now()</code> returns the transaction start time. It stays at zero in this chart. The app reads <code>clock_timestamp()</code> in a separate statement after acquiring the row lock.</p>
         <p>The rule applies at the check. The transaction can commit later.</p>
-        <a href="https://github.com/chidori31/training-booking-system/blob/cbce9a815483af8adf3d5f3589d382e65c0adf5e/src/lib/booking.ts#L49-L65">Booking code</a> · <a href="https://www.postgresql.org/docs/16/functions-datetime.html#FUNCTIONS-DATETIME-CURRENT">PostgreSQL clocks</a>
+        <a href="https://github.com/chidori31/training-booking-system/blob/185450124de8096f63a4b4176721505fd08c8fb4/src/lib/booking.ts#L49-L65">Booking code</a> · <a href="https://www.postgresql.org/docs/16/functions-datetime.html#FUNCTIONS-DATETIME-CURRENT">PostgreSQL clocks</a>
       </section>
       <section>
         <h2>20 pairs of real transactions</h2>
@@ -124,12 +124,81 @@
         <a download href="../../assets/booking-clock.csv">Download CSV</a> · <a href="https://www.postgresql.org/docs/16/view-pg-locks.html">pg_locks</a>
       </section>
     </div>
+
+    <section id="statements" aria-labelledby="practice-title">
+      <p class="kicker">Practice <b>/</b> PostgreSQL 16.16</p>
+      <h2 id="practice-title">When does PostgreSQL set the statement timestamp?</h2>
+      <p>Try a new set of 20 recorded pairs. The client sends a SELECT … FOR UPDATE. It sends the next command only after receiving the locked row. Predict each decision. Booking is open if the class starts strictly later than the clock reading.</p>
+      <script type="application/json" id="commands">[[404,2661,59938355,7433,8568],[422,2230,2502,4134,4787],[326,2164,59946299,5146,5948],[425,1793,6740,8331,8987],[322,2045,59956749,4160,4952],[375,2011,5346,6905,7732],[383,2068,59958021,5935,6776],[275,1484,6612,7603,8327],[404,2033,59955157,5532,6348],[366,1991,3887,4951,5752],[350,2034,59954025,4636,5558],[376,2201,7004,8147,9035],[349,2077,59957278,7094,8004],[371,1987,6183,7426,8161],[429,2253,59957111,4835,5607],[352,2055,3575,5026,5794],[355,2270,59957590,8231,9059],[357,1999,2012,3157,3876],[341,1963,59947447,3943,4761],[278,2068,8035,9377,10293],[349,1966,59949662,6065,6847],[349,2028,3198,4812,5506],[393,2121,59955318,3161,4003],[352,2094,5197,7037,7818],[378,2092,59958690,9114,10232],[403,2089,7609,8692,9437],[362,2008,59957055,6690,8598],[276,1490,6660,7776,9016],[316,1974,59957476,7945,8754],[344,1851,7069,8401,9244],[271,1876,59959624,4405,5450],[340,2068,2315,3547,4330],[382,2073,59957580,7599,8533],[349,1959,3577,4649,5423],[374,2233,59951173,8096,8945],[559,2397,4073,5226,6152],[399,2158,59948972,4832,5684],[368,2254,7968,9028,9878],[340,2358,59949736,5964,6968],[374,2086,3188,5048,5870]]</script>
+      <div id="practice-controls" hidden>
+        <label>Class starts
+          <select id="when"><option value="crossed">During the wait</option><option value="future">Still ahead</option><option value="first">What if · At the SELECT</option><option value="check">What if · At the check</option></select>
+        </label>
+        <label>Recording
+          <select id="recording"><option value="1">01 / 20</option><option value="2">02 / 20</option><option value="3">03 / 20</option><option value="4">04 / 20</option><option value="5">05 / 20</option><option value="6">06 / 20</option><option value="7">07 / 20</option><option value="8">08 / 20</option><option value="9">09 / 20</option><option value="10">10 / 20</option><option value="11">11 / 20</option><option value="12">12 / 20</option><option value="13">13 / 20</option><option value="14">14 / 20</option><option value="15">15 / 20</option><option value="16">16 / 20</option><option value="17">17 / 20</option><option value="18">18 / 20</option><option value="19">19 / 20</option><option value="20">20 / 20</option></select>
+        </label>
+      </div>
+      <div id="command-events">
+        <p><span id="origin-label">Recorded</span> <strong>Class starts <b id="deadline">2.502 ms</b></strong></p>
+        <ol>
+          <li>BEGIN <b>0.000 ms</b></li>
+          <li>SELECT received <b>0.422 ms</b></li>
+          <li>Wait begins <b>2.230 ms</b></li>
+          <li>Next command <b>4.134 ms</b></li>
+          <li>Clock read <b>4.787 ms</b></li>
+        </ol>
+      </div>
+      <div id="predict" hidden>
+        <div class="questions">
+        <fieldset>
+          <legend><span>Second command</span> <code>now()</code></legend>
+          <div class="answers">
+            <label><input type="radio" name="answer-0" value="yes"> Open</label>
+            <label><input type="radio" name="answer-0" value="no"> Closed</label>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </fieldset>
+        <fieldset>
+          <legend><span>Locking SELECT</span> <code>statement_timestamp()</code></legend>
+          <div class="answers">
+            <label><input type="radio" name="answer-1" value="yes"> Open</label>
+            <label><input type="radio" name="answer-1" value="no"> Closed</label>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </fieldset>
+        <fieldset>
+          <legend><span>Second command</span> <code>statement_timestamp()</code></legend>
+          <div class="answers">
+            <label><input type="radio" name="answer-2" value="yes"> Open</label>
+            <label><input type="radio" name="answer-2" value="no"> Closed</label>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </fieldset>
+        <fieldset>
+          <legend><span>Second command</span> <code>clock_timestamp()</code></legend>
+          <div class="answers">
+            <label><input type="radio" name="answer-3" value="yes"> Open</label>
+            <label><input type="radio" name="answer-3" value="no"> Closed</label>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </fieldset>
+        </div>
+        <div class="scoreline"><p id="score" role="status"></p><button id="restart" type="button">Try again</button></div>
+      </div>
+      <noscript><p>The first two readings allow booking. The last two close it. Enable JavaScript to try other cases.</p></noscript>
+      <details>
+        <summary>Why the same function can give two answers</summary>
+        <p>The server records when it receives each command. A lock wait delays the result, but the SELECT keeps its original statement timestamp. The next command gets its own. Sending several statements in one client message would change the experiment.</p>
+        <p>This exercise uses 20 new pairs of recordings, separate from the chart above. Both what-if cases change just the deadline in the waiting trial. Times in the CSV are microseconds since BEGIN. The last four columns use 1 for open and 0 for closed.</p>
+      </details>
+      <div class="links"><a download href="../../assets/booking-statements.csv">Download 40 new trials · CSV</a><a href="https://github.com/chidori31/training-booking-system/blob/185450124de8096f63a4b4176721505fd08c8fb4/examples/booking-clock/request.sql">Both SQL commands ↗</a></div>
+    </section>
     <section class="try">
       <h2>Run the SQL example</h2>
       <p>Open the repository root with Docker Compose and Linux containers. The two sessions share a temporary in-memory database. Each run produces fresh timings.</p>
       <pre><code>cd examples/booking-clock
 docker compose run --rm clock</code></pre>
-      <div class="links"><a href="https://github.com/chidori31/training-booking-system/tree/cbce9a815483af8adf3d5f3589d382e65c0adf5e/examples/booking-clock">SQL on GitHub ↗</a><a href="https://github.com/chidori31/training-booking-system/blob/cbce9a815483af8adf3d5f3589d382e65c0adf5e/tests/booking.test.mjs#L190-L243">Application tests ↗</a></div>
+      <div class="links"><a href="https://github.com/chidori31/training-booking-system/tree/185450124de8096f63a4b4176721505fd08c8fb4/examples/booking-clock">SQL on GitHub ↗</a><a href="https://github.com/chidori31/training-booking-system/blob/185450124de8096f63a4b4176721505fd08c8fb4/tests/booking.test.mjs#L190-L243">Application tests ↗</a></div>
     </section>
   </main>
   <footer>

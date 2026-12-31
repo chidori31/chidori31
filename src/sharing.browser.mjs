@@ -16,7 +16,7 @@ export async function checkSharing(chromium, channel) {
   const server = createServer(async (req, res) => {
     try {
       const path = new URL(req.url, 'http://127.0.0.1').pathname.slice(1).replace(/\/$/, '/index.html')
-      const valid = /^(?:(?:ru\/)?(?:runbend\/|syncguard\/deadlines\/|training\/clock\/)?index\.html|assets\/runbend-five\.json|assets\/syncguard\.zip|assets\/booking-clock\.csv|assets\/(?:cards\/)?[a-z0-9_-]+\.(?:png|svg|js|css|woff2))$/
+      const valid = /^(?:(?:ru\/)?(?:runbend\/|syncguard\/deadlines\/|training\/clock\/)?index\.html|assets\/runbend-five\.json|assets\/syncguard\.zip|assets\/booking-(?:clock|statements)\.csv|assets\/(?:cards\/)?[a-z0-9_-]+\.(?:png|svg|js|css|woff2))$/
       if (req.method !== 'GET' || !valid.test(path)) throw new Error('Unlisted asset')
       const content = await readFile(new URL(path, pages))
       res.writeHead(200, { 'Content-Type': types[path.split('.').pop()], 'Content-Length': content.length })
@@ -199,6 +199,26 @@ export async function checkSharing(chromium, channel) {
       ])
       assert.ok((await readFile(await csv.path())).equals(await readFile(new URL('assets/booking-clock.csv', pages))))
       await csv.delete()
+
+      await page.locator('a[href="#statements"]').click()
+      await page.waitForFunction(() => document.getElementById('language').hash === '#statements')
+      assert.equal(await page.locator('#run').inputValue(), '20')
+      const decisions = page.locator('#predict fieldset')
+      for (const [mode, mask] of [['crossed','1100'], ['future','1111'], ['first','1000'], ['check','1110']]) {
+        await page.locator('#when').selectOption(mode)
+        assert.equal(await page.locator('#predict :checked').count(), 0)
+        for (const [i, allowed] of [...mask].entries()) {
+          await decisions.nth(i).locator('input').nth(allowed === '1' ? 0 : 1).check()
+        }
+        assert.equal(await page.locator('#predict [data-right=yes]').count(), 4)
+      }
+      await page.locator('#restart').click()
+      assert.equal(await page.locator('#predict :checked').count(), 0)
+      const [trials] = await Promise.all([
+        page.waitForEvent('download'), page.locator('a[download][href$="booking-statements.csv"]').click(),
+      ])
+      assert.ok((await readFile(await trials.path())).equals(await readFile(new URL('assets/booking-statements.csv', pages))))
+      await trials.delete()
       await page.setViewportSize(size)
     }
     assert.deepEqual(errors, [])

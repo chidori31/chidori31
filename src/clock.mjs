@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs'
+import { practice } from './clock-practice.mjs'
 
 const site = 'https://chidori31.github.io/chidori31/'
 const repo = 'https://github.com/chidori31/training-booking-system'
-const revision = 'cbce9a815483af8adf3d5f3589d382e65c0adf5e'
+const revision = '185450124de8096f63a4b4176721505fd08c8fb4'
 const pg = 'https://www.postgresql.org/docs/16/'
 export const clockUrl = lang => site + (lang === 'ru' ? 'ru/' : '') + 'training/clock/'
 
@@ -93,7 +94,7 @@ export function bookingClock(lang) {
       <div class="intro">
         <p class="kicker">POSTGRESQL 16.16 <b>/</b> TRAINING BOOKING</p>
         <h1>${title}</h1>
-        <p>${t('The request began on time. Another transaction held the row. Which clock should decide?', 'Запрос пришёл вовремя, но строку заняла другая транзакция. По каким часам решать, открыта ли запись?')}</p>
+        <p>${t('The request began on time. Another transaction held the row. Which clock should decide?', 'Запрос пришёл вовремя, но строку заняла другая транзакция. По каким часам решать, открыта ли запись?')} <a href="#statements">${t('Try four predictions', 'Проверьте себя')} ↓</a></p>
       </div>
       <div id="controls" hidden>
         <div class="options" role="group" aria-label="${t('Class start', 'Начало занятия')}">
@@ -159,6 +160,7 @@ export function bookingClock(lang) {
         <a download href="${prefix}booking-clock.csv">${t('Download CSV','Скачать CSV')}</a> · <a href="${pg}view-pg-locks.html">pg_locks</a>
       </section>
     </div>
+${practice(t, prefix, blob)}
     <section class="try">
       <h2>${t('Run the SQL example','Повторить на PostgreSQL')}</h2>
       <p>${t('Open the repository root with Docker Compose and Linux containers. The two sessions share a temporary in-memory database. Each run produces fresh timings.', 'Выполните из корня репозитория в Docker Compose с Linux-контейнерами. Две сессии работают с временной базой в памяти. При новом запуске числа изменятся.')}</p>

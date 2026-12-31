@@ -141,6 +141,14 @@ Preserve each pair in output order with a shared pair number. The three offsets 
 
 The page shows recorded values by default. **Move the start** holds both clock readings from the crossed trial fixed and moves only the class start. This is a hypothetical comparison. The browser does not run PostgreSQL. [The application tests](https://github.com/chidori31/training-booking-system/blob/cbce9a815483af8adf3d5f3589d382e65c0adf5e/tests/booking.test.mjs#L190-L243) verify actual seat counts.
 
+### Which readings include the wait?
+
+In the [four predictions exercise](https://chidori31.github.io/chidori31/training/clock/#statements), compare the statement clock from the locking `SELECT` with the one from the next command. The new [40 trials](docs/assets/booking-statements.csv) were recorded separately with [the two-command example at 1854501](https://github.com/chidori31/training-booking-system/tree/185450124de8096f63a4b4176721505fd08c8fb4/examples/booking-clock). Use the same Docker Compose command above. Each run prints two tables covering the same pair of trials.
+
+Join the rows by trial name within each pair. The six offsets are **integer microseconds** since `BEGIN`. For the first crossed trial, the locking command arrived at 422 µs, the wait began at 2230 µs, the class started at 2502 µs and the next command arrived at 4134 µs. Its final time check was at 4787 µs. Thus `now()` and the first `statement_timestamp()` both allow the booking. The second `statement_timestamp()` and the final `clock_timestamp()` both close it.
+
+The last four CSV columns contain these decisions in order, with 1 for open and 0 for closed. [The build](src/clock-practice.mjs) checks all four decisions against the recorded times. The two **What if** options use the crossed trace and move only the deadline to test strict inequality. Predictions stay in the page.
+
 ## Device updates
 
 Use the isolated [CampusOps tests at 0a68efb](https://github.com/chidori31/campusops-infrastructure-lab/blob/0a68efbfc50aaeec63179d44190d3f6a52aed403/tests/test_patch.py). The starting laptop has serial `LAB-PATCH`, status `active` and an assigned employee. A second device has serial `LAB-2`. Start each case from that same state.

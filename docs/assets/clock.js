@@ -101,11 +101,17 @@
   }
 
   function restore() {
+    if (location.hash === '#statements' && run) {
+      clearTimeout(pendingUrl)
+      get('language').hash = 'statements'
+      return
+    }
     const parts = /^#(future|crossed|try)-([1-9]|1\d|20)(?:-(\d{1,6}))?$/.exec(location.hash)
     run = parts ? Number(parts[2]) : 1
     mode = parts ? parts[1] : 'crossed'
     start = Number(parts?.[3])
     paint(false)
+    if (location.hash === '#statements') get('language').hash = 'statements'
   }
 
   function choose(n) {
@@ -149,6 +155,64 @@
       input.select()
     }
   })
+  // This exercise uses a new recording, independent of the two-clock chart.
+  const recordings = JSON.parse(get('commands').textContent)
+  const recording = get('recording')
+  const when = get('when')
+  const questions = [...get('predict').querySelectorAll('fieldset')]
+  const stamps = get('command-events').querySelectorAll('li b')
+  const reasons = [
+    t('now() keeps the time of BEGIN.', 'now() сохраняет время BEGIN.'),
+    t('The server received the SELECT before waiting.', 'Сервер получил SELECT до ожидания.'),
+    t('The next command arrived after the SELECT returned.', 'Новая команда пришла после ответа на SELECT.'),
+    t('The database read the time while running the second command.', 'Часы показывают момент вычисления выражения во второй команде.'),
+  ]
+  let times, deadline
+  function score() {
+    const n = questions.filter(q => q.hasAttribute('data-right')).length
+    const right = questions.filter(q => q.dataset.right === 'yes').length
+    get('score').textContent = t('Answered ', 'Ответов ') + n + '/4 · ' + t('Correct ', 'Верно ') + right
+  }
+  function round() {
+    const scenario = when.value
+    const offset = scenario === 'future' ? 0 : 1
+    const [first, wait, actual, next, end] = recordings[(Number(recording.value) - 1) * 2 + offset]
+    times = [0, first, next, end]
+    deadline = scenario === 'first' ? first : scenario === 'check' ? end : actual
+    get('origin-label').textContent = ['check','first'].includes(scenario)
+      ? t('What if', 'Модель') : t('Recorded', 'Измерение')
+    get('deadline').textContent = format(deadline) + ms
+    for (const [i, value] of [0, first, wait, next, end].entries()) stamps[i].textContent = format(value) + ms
+    for (const q of questions) {
+      for (const input of q.querySelectorAll('input')) input.checked = false
+      q.querySelector('.feedback').textContent = ''
+      delete q.dataset.right
+    }
+    score()
+  }
+  for (const [i, q] of questions.entries()) {
+    q.addEventListener('change', e => {
+      const expected = deadline > times[i]
+      const right = (e.target.value === 'yes') === expected
+      const result = expected ? t('Booking is open','Запись открыта') : t('Booking is closed','Запись закрыта')
+      q.dataset.right = right ? 'yes' : 'no'
+      const sign = deadline === times[i] ? ' = ' : expected ? ' > ' : ' < '
+      q.querySelector('.feedback').textContent =
+        (right ? t('Correct. ', 'Верно. ') : t('Check the time. ', 'Сверьте время. ')) + result + ' · ' +
+        format(deadline) + sign + format(times[i]) + ms + '. ' +
+        (deadline === times[i] ? t('Equality closes booking. ', 'При равенстве запись закрыта. ') : '') + reasons[i]
+      score()
+    })
+  }
+  recording.addEventListener('change', round)
+  when.addEventListener('change', round)
+  get('restart').addEventListener('click', () => {
+    round()
+    questions[0].querySelector('input').focus()
+  })
+  get('practice-controls').hidden = get('predict').hidden = false
+  round()
+
   window.addEventListener('hashchange', restore)
   restore()
   get('controls').hidden = get('copy').hidden = false

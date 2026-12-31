@@ -36,7 +36,7 @@
       <div class="intro">
         <p class="kicker">POSTGRESQL 16.16 <b>/</b> TRAINING BOOKING</p>
         <h1>Можно ли ещё записаться?</h1>
-        <p>Запрос пришёл вовремя, но строку заняла другая транзакция. По каким часам решать, открыта ли запись?</p>
+        <p>Запрос пришёл вовремя, но строку заняла другая транзакция. По каким часам решать, открыта ли запись? <a href="#statements">Проверьте себя ↓</a></p>
       </div>
       <div id="controls" hidden>
         <div class="options" role="group" aria-label="Начало занятия">
@@ -115,7 +115,7 @@
         <h2>Что показывают эти часы</h2>
         <p><code>now()</code> возвращает время начала транзакции. На этой шкале это всегда ноль. После получения блокировки приложение отдельным запросом читает <code>clock_timestamp()</code>.</p>
         <p>Решение принимается в момент проверки. Сама транзакция может завершиться позже.</p>
-        <a href="https://github.com/chidori31/training-booking-system/blob/cbce9a815483af8adf3d5f3589d382e65c0adf5e/src/lib/booking.ts#L49-L65">Код записи</a> · <a href="https://www.postgresql.org/docs/16/functions-datetime.html#FUNCTIONS-DATETIME-CURRENT">Функции PostgreSQL</a>
+        <a href="https://github.com/chidori31/training-booking-system/blob/185450124de8096f63a4b4176721505fd08c8fb4/src/lib/booking.ts#L49-L65">Код записи</a> · <a href="https://www.postgresql.org/docs/16/functions-datetime.html#FUNCTIONS-DATETIME-CURRENT">Функции PostgreSQL</a>
       </section>
       <section>
         <h2>20 пар реальных транзакций</h2>
@@ -124,12 +124,81 @@
         <a download href="../../../assets/booking-clock.csv">Скачать CSV</a> · <a href="https://www.postgresql.org/docs/16/view-pg-locks.html">pg_locks</a>
       </section>
     </div>
+
+    <section id="statements" aria-labelledby="practice-title">
+      <p class="kicker">Практика <b>/</b> PostgreSQL 16.16</p>
+      <h2 id="practice-title">Когда PostgreSQL ставит отметку времени запроса?</h2>
+      <p>Перед вами ещё 20 пар замеров. Клиент отправляет SELECT … FOR UPDATE и только после получения строки отправляет следующую команду. Предскажите результат каждой проверки. Запись открыта, если занятие начинается строго позже показания часов.</p>
+      <script type="application/json" id="commands">[[404,2661,59938355,7433,8568],[422,2230,2502,4134,4787],[326,2164,59946299,5146,5948],[425,1793,6740,8331,8987],[322,2045,59956749,4160,4952],[375,2011,5346,6905,7732],[383,2068,59958021,5935,6776],[275,1484,6612,7603,8327],[404,2033,59955157,5532,6348],[366,1991,3887,4951,5752],[350,2034,59954025,4636,5558],[376,2201,7004,8147,9035],[349,2077,59957278,7094,8004],[371,1987,6183,7426,8161],[429,2253,59957111,4835,5607],[352,2055,3575,5026,5794],[355,2270,59957590,8231,9059],[357,1999,2012,3157,3876],[341,1963,59947447,3943,4761],[278,2068,8035,9377,10293],[349,1966,59949662,6065,6847],[349,2028,3198,4812,5506],[393,2121,59955318,3161,4003],[352,2094,5197,7037,7818],[378,2092,59958690,9114,10232],[403,2089,7609,8692,9437],[362,2008,59957055,6690,8598],[276,1490,6660,7776,9016],[316,1974,59957476,7945,8754],[344,1851,7069,8401,9244],[271,1876,59959624,4405,5450],[340,2068,2315,3547,4330],[382,2073,59957580,7599,8533],[349,1959,3577,4649,5423],[374,2233,59951173,8096,8945],[559,2397,4073,5226,6152],[399,2158,59948972,4832,5684],[368,2254,7968,9028,9878],[340,2358,59949736,5964,6968],[374,2086,3188,5048,5870]]</script>
+      <div id="practice-controls" hidden>
+        <label>Начало занятия
+          <select id="when"><option value="crossed">Во время ожидания</option><option value="future">В будущем</option><option value="first">Модель · В начале SELECT</option><option value="check">Модель · В момент проверки</option></select>
+        </label>
+        <label>Пара замеров
+          <select id="recording"><option value="1">01 / 20</option><option value="2">02 / 20</option><option value="3">03 / 20</option><option value="4">04 / 20</option><option value="5">05 / 20</option><option value="6">06 / 20</option><option value="7">07 / 20</option><option value="8">08 / 20</option><option value="9">09 / 20</option><option value="10">10 / 20</option><option value="11">11 / 20</option><option value="12">12 / 20</option><option value="13">13 / 20</option><option value="14">14 / 20</option><option value="15">15 / 20</option><option value="16">16 / 20</option><option value="17">17 / 20</option><option value="18">18 / 20</option><option value="19">19 / 20</option><option value="20">20 / 20</option></select>
+        </label>
+      </div>
+      <div id="command-events">
+        <p><span id="origin-label">Измерение</span> <strong>Начало занятия <b id="deadline">2,502 мс</b></strong></p>
+        <ol>
+          <li>BEGIN <b>0,000 мс</b></li>
+          <li>Получен SELECT <b>0,422 мс</b></li>
+          <li>Начало ожидания <b>2,230 мс</b></li>
+          <li>Вторая команда <b>4,134 мс</b></li>
+          <li>Проверка времени <b>4,787 мс</b></li>
+        </ol>
+      </div>
+      <div id="predict" hidden>
+        <div class="questions">
+        <fieldset>
+          <legend><span>Вторая команда</span> <code>now()</code></legend>
+          <div class="answers">
+            <label><input type="radio" name="answer-0" value="yes"> Открыта</label>
+            <label><input type="radio" name="answer-0" value="no"> Закрыта</label>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </fieldset>
+        <fieldset>
+          <legend><span>SELECT с блокировкой</span> <code>statement_timestamp()</code></legend>
+          <div class="answers">
+            <label><input type="radio" name="answer-1" value="yes"> Открыта</label>
+            <label><input type="radio" name="answer-1" value="no"> Закрыта</label>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </fieldset>
+        <fieldset>
+          <legend><span>Вторая команда</span> <code>statement_timestamp()</code></legend>
+          <div class="answers">
+            <label><input type="radio" name="answer-2" value="yes"> Открыта</label>
+            <label><input type="radio" name="answer-2" value="no"> Закрыта</label>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </fieldset>
+        <fieldset>
+          <legend><span>Вторая команда</span> <code>clock_timestamp()</code></legend>
+          <div class="answers">
+            <label><input type="radio" name="answer-3" value="yes"> Открыта</label>
+            <label><input type="radio" name="answer-3" value="no"> Закрыта</label>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </fieldset>
+        </div>
+        <div class="scoreline"><p id="score" role="status"></p><button id="restart" type="button">Сбросить ответы</button></div>
+      </div>
+      <noscript><p>Первые две проверки открывают запись, последние две её закрывают. Для других примеров включите JavaScript.</p></noscript>
+      <details>
+        <summary>Почему одна функция даёт разные ответы</summary>
+        <p>Сервер отмечает время получения каждой команды. Ожидание задерживает ответ, но у SELECT сохраняется исходное время поступления. Следующая команда получает свою отметку. Если отправить несколько выражений в одном сообщении, условия опыта изменятся.</p>
+        <p>Для упражнения записаны ещё 20 пар отдельно от графика выше. В двух моделях меняется только срок в опыте с началом занятия во время ожидания. В CSV время указано в микросекундах от BEGIN. В последних четырёх столбцах 1 означает открытую запись, 0 — закрытую.</p>
+      </details>
+      <div class="links"><a download href="../../../assets/booking-statements.csv">Скачать 40 новых замеров · CSV</a><a href="https://github.com/chidori31/training-booking-system/blob/185450124de8096f63a4b4176721505fd08c8fb4/examples/booking-clock/request.sql">Обе команды SQL ↗</a></div>
+    </section>
     <section class="try">
       <h2>Повторить на PostgreSQL</h2>
       <p>Выполните из корня репозитория в Docker Compose с Linux-контейнерами. Две сессии работают с временной базой в памяти. При новом запуске числа изменятся.</p>
       <pre><code>cd examples/booking-clock
 docker compose run --rm clock</code></pre>
-      <div class="links"><a href="https://github.com/chidori31/training-booking-system/tree/cbce9a815483af8adf3d5f3589d382e65c0adf5e/examples/booking-clock">SQL на GitHub ↗</a><a href="https://github.com/chidori31/training-booking-system/blob/cbce9a815483af8adf3d5f3589d382e65c0adf5e/tests/booking.test.mjs#L190-L243">Тесты приложения ↗</a></div>
+      <div class="links"><a href="https://github.com/chidori31/training-booking-system/tree/185450124de8096f63a4b4176721505fd08c8fb4/examples/booking-clock">SQL на GitHub ↗</a><a href="https://github.com/chidori31/training-booking-system/blob/185450124de8096f63a4b4176721505fd08c8fb4/tests/booking.test.mjs#L190-L243">Тесты приложения ↗</a></div>
     </section>
   </main>
   <footer>
